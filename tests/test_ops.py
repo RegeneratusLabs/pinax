@@ -25,16 +25,17 @@ def load_toml(text):
     if tomllib is not None:
         return tomllib.loads(text)
     out = {}
-    section = None
+    current = out
     for raw in text.splitlines():
         line = raw.strip()
         if not line or line.startswith("#"):
             continue
         if line.startswith("[") and line.endswith("]"):
-            section = line[1:-1].strip()
-            out.setdefault(section, {})
+            current = out
+            for part in line[1:-1].strip().split("."):
+                current = current.setdefault(part, {})
             continue
-        if section is None or "=" not in line:
+        if "=" not in line:
             continue
         key, value = line.split("=", 1)
         key, value = key.strip(), value.strip()
@@ -53,7 +54,7 @@ def load_toml(text):
                 parsed = int(value)
             except ValueError:
                 parsed = value
-        out[section][key] = parsed
+        current[key] = parsed
     return out
 
 
@@ -73,6 +74,9 @@ class ScaffoldTests(unittest.TestCase):
         self.assertEqual(data["project"]["license"], {"file": "LICENSE"})
         self.assertEqual(data["project"]["authors"], [{"name": "Regeneratus Labs"}])
         self.assertIn("License :: OSI Approved :: Apache Software License", data["project"]["classifiers"])
+        self.assertEqual(data["project"]["scripts"], {"pinax": "pinax.server:main"})
+        self.assertEqual(data["project"]["urls"]["Repository"], "https://github.com/RegeneratusLabs/pinax")
+        self.assertEqual(data["build-system"]["build-backend"], "setuptools.build_meta")
 
     def test_pyproject_metadata(self):
         data = load_toml((REPO / "pyproject.toml").read_text())
