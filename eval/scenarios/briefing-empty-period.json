@@ -1,0 +1,43 @@
+{
+  "schema": 1,
+  "id": "briefing-empty-period",
+  "kind": "briefing",
+  "title": "No reports in the period",
+  "agent_ids": [
+    "augury-narrator",
+    "phyllomancy-vision"
+  ],
+  "evidence": {
+    "F:augury-narrator:summary": {
+      "id": "F:augury-narrator:summary",
+      "type": "fact",
+      "agent": "augury-narrator",
+      "text": "augury-narrator: 0 report(s) in the period (none); stale; never reported",
+      "values": [
+        0.0,
+        0.0
+      ]
+    },
+    "F:cross_agent": {
+      "id": "F:cross_agent",
+      "type": "fact",
+      "agent": null,
+      "text": "Across 2 registered agent(s): 0 report(s) in the period; 2 stale agent(s) (augury-narrator, phyllomancy-vision); no shared error codes; 0 report(s) referenced earlier feedback",
+      "values": [
+        0.0,
+        2.0,
+        0.0
+      ]
+    },
+    "F:phyllomancy-vision:summary": {
+      "id": "F:phyllomancy-vision:summary",
+      "type": "fact",
+      "agent": "phyllomancy-vision",
+      "text": "phyllomancy-vision: 0 report(s) in the period (none); stale; never reported",
+      "values": [
+        0.0,
+        0.0
+      ]
+    }
+  }
+}

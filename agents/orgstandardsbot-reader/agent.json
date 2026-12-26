@@ -1,0 +1,26 @@
+{
+  "schema": 1,
+  "id": "orgstandardsbot-reader",
+  "name": "OrgStandardsBot reader",
+  "description": "Answers organic-standards questions from retrieved clauses.",
+  "pack": "orgstandardsbot",
+  "model": {
+    "family": "minicpm5",
+    "name": "MiniCPM5-1B",
+    "version": "stock + OrgStandardsBot prompt",
+    "quantization": "GGUF",
+    "runtime": "Ollama"
+  },
+  "metrics": {
+    "latency_s": {"unit": "seconds", "direction": "down"}
+  },
+  "tags": ["standards", "compliance"],
+  "stage": {
+    "id": "standards-qa",
+    "name": "Standards Q&A",
+    "accepts": ["question"],
+    "order": 30,
+    "handler": "orgstandards.query",
+    "bundle": {"pack": "orgstandardsbot", "memory_mb": 3000}
+  }
+}

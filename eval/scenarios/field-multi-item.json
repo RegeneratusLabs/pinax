@@ -1,0 +1,66 @@
+{
+  "schema": 1,
+  "id": "field-multi-item",
+  "kind": "field",
+  "title": "Multi-item case with a stage result",
+  "evidence": {
+    "D:intake": {
+      "id": "D:intake",
+      "type": "derived",
+      "agent": null,
+      "text": "Case case-demo contains 3 data point(s): satellite 1, soil_test 1, weather 1. Stage results: Soil interpretation: ok.",
+      "values": [
+        3.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    "I:item-sat": {
+      "id": "I:item-sat",
+      "type": "item",
+      "agent": null,
+      "text": "Satellite (satellite) — data: {\"ndvi\": 0.54}",
+      "values": [
+        0.54
+      ],
+      "label": "Satellite",
+      "kind": "satellite"
+    },
+    "I:item-soil": {
+      "id": "I:item-soil",
+      "type": "item",
+      "agent": null,
+      "text": "Soil test (soil_test) — data: {\"ph\": 5.8, \"nitrate\": 14}",
+      "values": [
+        5.8,
+        14.0
+      ],
+      "label": "Soil test",
+      "kind": "soil_test"
+    },
+    "I:item-weather": {
+      "id": "I:item-weather",
+      "type": "item",
+      "agent": null,
+      "text": "Weather (weather) — data: {\"rainfall_mm\": 28.5, \"temp_min_c\": 9}",
+      "values": [
+        28.5,
+        9.0
+      ],
+      "label": "Weather",
+      "kind": "weather"
+    },
+    "S:run-003": {
+      "id": "S:run-003",
+      "type": "stage",
+      "agent": "augury-narrator",
+      "text": "Soil interpretation by augury-narrator — ok. Finding: acidic soil with adequate nitrate",
+      "values": [
+        14.0
+      ],
+      "status": "ok",
+      "run_id": "run-003"
+    }
+  }
+}

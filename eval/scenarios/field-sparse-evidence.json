@@ -1,0 +1,27 @@
+{
+  "schema": 1,
+  "id": "field-sparse-evidence",
+  "kind": "field",
+  "title": "Sparse evidence: one note only",
+  "evidence": {
+    "D:intake": {
+      "id": "D:intake",
+      "type": "derived",
+      "agent": null,
+      "text": "Case case-demo contains 1 data point(s): note 1. Stage results: none.",
+      "values": [
+        1.0,
+        1.0
+      ]
+    },
+    "I:item-note": {
+      "id": "I:item-note",
+      "type": "item",
+      "agent": null,
+      "text": "Note (note) — data: {\"text\": \"Seedlings look pale in the north corner; no leaf photo or soil test yet.\"}",
+      "values": [],
+      "label": "Field note",
+      "kind": "note"
+    }
+  }
+}

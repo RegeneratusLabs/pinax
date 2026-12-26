@@ -1,0 +1,36 @@
+# Install as /etc/systemd/system/pinax.service (system unit).
+# The env file lives OUTSIDE the repository at /etc/pinax/pinax.env, owned by
+# root:pinax with mode 0600. It is read by systemd before dropping privileges.
+# Pinax binds loopback only; expose it with Tailscale Serve or a reverse proxy,
+# never by binding a public interface. Pinax has no authentication layer yet.
+[Unit]
+Description=Pinax local fieldbook and model harness
+Documentation=file:/opt/pinax/docs/deployment.md
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=pinax
+Group=pinax
+WorkingDirectory=/opt/pinax
+EnvironmentFile=/etc/pinax/pinax.env
+Environment=PYTHONUNBUFFERED=1
+ExecStart=/usr/bin/env python3 -m pinax.server --root /opt/pinax --host 127.0.0.1 --port 8100
+Restart=on-failure
+RestartSec=5
+TimeoutStopSec=30
+# Hardening: the checkout is read-only except the runtime data directory.
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+ProtectKernelTunables=true
+ProtectKernelModules=true
+ProtectControlGroups=true
+ReadWritePaths=/opt/pinax/data
+RestrictSUIDSGID=true
+LockPersonality=true
+
+[Install]
+WantedBy=multi-user.target

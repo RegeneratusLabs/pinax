@@ -1,0 +1,11 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Report a security vulnerability privately
+    url: https://github.com/RegeneratusLabs/pinax/security/advisories/new
+    about: Please do not report security issues in public issues.
+  - name: Read the Pinax harness guide
+    url: https://github.com/RegeneratusLabs/pinax/blob/main/docs/harness.md
+    about: Manifests, reports, evidence rules, evaluation and model selection.
+  - name: Read the deployment runbook
+    url: https://github.com/RegeneratusLabs/pinax/blob/main/docs/deployment.md
+    about: Local, limited-hardware API and optional API-evaluator profiles, and Tailscale exposure.

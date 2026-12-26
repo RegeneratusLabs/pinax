@@ -1,0 +1,25 @@
+# Runtime state: jobs, process logs, downloads in progress
+data/
+*.part
+
+# Evaluation outputs and private fixtures are never committed
+eval/results/
+eval/private/
+*.env
+!*.env.example
+
+# Backups made by scripts/backup-data.sh
+pinax-data-*.tar.gz
+
+# Browser/tooling dependencies and artifacts (development only)
+node_modules/
+playwright-report/
+e2e/test-results/
+e2e/artifacts/
+test-results/
+
+# Python
+__pycache__/
+*.pyc
+.pytest_cache/
+.venv/

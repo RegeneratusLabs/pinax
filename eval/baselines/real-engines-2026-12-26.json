@@ -1,0 +1,63 @@
+{
+  "schema": 1,
+  "kind": "pinax-real-engine-validation",
+  "captured_at": "2026-12-26T05:56:01.760659Z",
+  "note": "Sanitized summary of real engine stages run through the Pinax hub on this development host. Raw photos, inputs and full evidence packets stay local under the gitignored eval/private/; no curator model was installed, so each field report was facts-only and no benchmark/model-quality claim is made. Each stage auto-submitted one agent report and one case run; raw evidence stays local.",
+  "environment": {
+    "root": "temporary disposable roots",
+    "curator_model_id": null,
+    "remote_roles": []
+  },
+  "runs": [
+    {
+      "engine": "augury",
+      "agent": "augury-narrator",
+      "stage_id": "weed-reading",
+      "status": "ok",
+      "latency_s": 21.875,
+      "finding_count": 1,
+      "finding_titles": [
+        "Parkinsonia"
+      ],
+      "errors": [],
+      "detail": "answered from the shared local engine; evidence linked in the stage report"
+    },
+    {
+      "engine": "phyllomancy",
+      "agent": "phyllomancy-vision",
+      "stage_id": "leaf-diagnosis",
+      "status": "ok",
+      "latency_s": 40.174,
+      "finding_count": 1,
+      "finding_titles": [
+        "Late blight"
+      ],
+      "errors": [],
+      "detail": "answered from the shared local engine; evidence linked in the stage report"
+    },
+    {
+      "engine": "orgstandardsbot",
+      "agent": "orgstandardsbot-reader",
+      "stage_id": "standards-qa",
+      "status": "refused",
+      "latency_s": 48.155,
+      "finding_count": 1,
+      "finding_titles": [
+        "Standards refusal"
+      ],
+      "errors": [],
+      "detail": "refused: citation verifier could not attribute the quoted clause; retrieved sources kept in the local report"
+    }
+  ],
+  "field_report": "facts-only for all three runs (no curator model installed; skipped model reasons recorded in the local reports)",
+  "provenance": {
+    "augury": "local AUGURY web-session plant photo (kept local, not committed)",
+    "phyllomancy": "Phyllomancy repo sample web/samples/tomato_late_blight.jpg with crop tomato",
+    "orgstandardsbot": "synthetic question on organic transition periods; local Ollama reader (orgstandardsbot) and local standards corpus"
+  },
+  "agent_reports_auto_submitted": {
+    "augury-narrator": 1,
+    "phyllomancy-vision": 1,
+    "orgstandardsbot-reader": 1
+  }
+}

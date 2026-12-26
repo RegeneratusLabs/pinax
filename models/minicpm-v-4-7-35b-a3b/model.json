@@ -1,0 +1,254 @@
+{
+  "schema": 1,
+  "id": "minicpm-v-4-7-35b-a3b",
+  "name": "MiniCPM-V 4.7 35B-A3B",
+  "family": "minicpm-v",
+  "served_as": "MiniCPM-V-4.7-35B-A3B",
+  "version": "35B-A3B",
+  "license": "Apache-2.0",
+  "memory_mb": 76000,
+  "prestaged": true,
+  "artifacts": [
+    {
+      "id": "chat-template-jinja",
+      "label": "chat_template.jinja",
+      "kind": "config",
+      "path": "chat_template.jinja",
+      "bytes": 7249,
+      "sha256": "49c37bcc86c7f7f20ed2ebf79e9f872be41ba2b5f9d0d51e6712cc038ef51d6c"
+    },
+    {
+      "id": "config-json",
+      "label": "config.json",
+      "kind": "config",
+      "path": "config.json",
+      "bytes": 3132,
+      "sha256": "3a47edeb5fdd3e0c7b95fee2b8a3d7dfcd3c193ca6c185ef54142134c53e0097"
+    },
+    {
+      "id": "generation-config-json",
+      "label": "generation_config.json",
+      "kind": "config",
+      "path": "generation_config.json",
+      "bytes": 186,
+      "sha256": "7fa47217744f0e0918f6cf846e7541e4f322e6bc66917044cf2ad580699216c8"
+    },
+    {
+      "id": "shard-00001",
+      "label": "Model shard 1",
+      "kind": "model",
+      "path": "model-00001-of-00016.safetensors",
+      "bytes": 4379857664,
+      "sha256": "d18506daa7024f5d304173ca081e9f0653d68f8ff8bf8c8f31cf938494ea1ace"
+    },
+    {
+      "id": "shard-00002",
+      "label": "Model shard 2",
+      "kind": "model",
+      "path": "model-00002-of-00016.safetensors",
+      "bytes": 4806251232,
+      "sha256": "0faf6a19754d3f27c7db4a64fcd98048ad88aec6534d347f1539c9841b68f4b0"
+    },
+    {
+      "id": "shard-00003",
+      "label": "Model shard 3",
+      "kind": "model",
+      "path": "model-00003-of-00016.safetensors",
+      "bytes": 4443502024,
+      "sha256": "4ead0feb1c1af567ec57dced54ae8654f67f035824e9970607d531a382fe362e"
+    },
+    {
+      "id": "shard-00004",
+      "label": "Model shard 4",
+      "kind": "model",
+      "path": "model-00004-of-00016.safetensors",
+      "bytes": 4506427472,
+      "sha256": "5c8187cad70034459003453fb080db3d2f01a4385abf09b76fd7a513c3f2b8d7"
+    },
+    {
+      "id": "shard-00005",
+      "label": "Model shard 5",
+      "kind": "model",
+      "path": "model-00005-of-00016.safetensors",
+      "bytes": 5037002424,
+      "sha256": "93178ccc1e5257ecf0350705c1457a7aee6f02dbb1b37d4e06a595c1456a9362"
+    },
+    {
+      "id": "shard-00006",
+      "label": "Model shard 6",
+      "kind": "model",
+      "path": "model-00006-of-00016.safetensors",
+      "bytes": 4513785088,
+      "sha256": "6ccef011073b5261b85f69c17c39f460b5a3c8891fc092204a9ee1658e1783e4"
+    },
+    {
+      "id": "shard-00007",
+      "label": "Model shard 7",
+      "kind": "model",
+      "path": "model-00007-of-00016.safetensors",
+      "bytes": 4443502056,
+      "sha256": "4fadc87dce477398a4fd43478db13b06a3c9fb603785415037ec7bb79b44a6af"
+    },
+    {
+      "id": "shard-00008",
+      "label": "Model shard 8",
+      "kind": "model",
+      "path": "model-00008-of-00016.safetensors",
+      "bytes": 4506427472,
+      "sha256": "c26852668bc6b34f593ecdda026f8a16b33271b81e368ff00779973c336b8246"
+    },
+    {
+      "id": "shard-00009",
+      "label": "Model shard 9",
+      "kind": "model",
+      "path": "model-00009-of-00016.safetensors",
+      "bytes": 4451908336,
+      "sha256": "fa5e5e55cd5a2ce80ef4a4fc59992e2de17e790ffa51be3efbb834d753466f44"
+    },
+    {
+      "id": "shard-00010",
+      "label": "Model shard 10",
+      "kind": "model",
+      "path": "model-00010-of-00016.safetensors",
+      "bytes": 4499078520,
+      "sha256": "c1f8b6978e4f898f4cd7485f70f44036075ef69d2d11118b2709f8711688143d"
+    },
+    {
+      "id": "shard-00011",
+      "label": "Model shard 11",
+      "kind": "model",
+      "path": "model-00011-of-00016.safetensors",
+      "bytes": 5043302744,
+      "sha256": "2e9ddf18f64f89cec2b499f6638059174242d3be7cd9321eb7e21a515fc55ab2"
+    },
+    {
+      "id": "shard-00012",
+      "label": "Model shard 12",
+      "kind": "model",
+      "path": "model-00012-of-00016.safetensors",
+      "bytes": 4451899712,
+      "sha256": "02e5c5be45ec5e145af491ee8f47e068d0a2cda55d7adeacc6903e3a505b9e4b"
+    },
+    {
+      "id": "shard-00013",
+      "label": "Model shard 13",
+      "kind": "model",
+      "path": "model-00013-of-00016.safetensors",
+      "bytes": 4573874192,
+      "sha256": "8544bf1e580efc79ddd3b56058de244d90170724e78375d6f7e83f6810bbfa5a"
+    },
+    {
+      "id": "shard-00014",
+      "label": "Model shard 14",
+      "kind": "model",
+      "path": "model-00014-of-00016.safetensors",
+      "bytes": 4431640400,
+      "sha256": "a556eb58d01b3c544e0d4b79f9ab0c46fb83036fdbdcced2c8bbb61f78850079"
+    },
+    {
+      "id": "shard-00015",
+      "label": "Model shard 15",
+      "kind": "model",
+      "path": "model-00015-of-00016.safetensors",
+      "bytes": 4387206632,
+      "sha256": "36b73bac7d4789c007e0276dcc4e1b97391d48ef878516692b24671adc5a2342"
+    },
+    {
+      "id": "shard-00016",
+      "label": "Model shard 16",
+      "kind": "model",
+      "path": "model-00016-of-00016.safetensors",
+      "bytes": 1950237480,
+      "sha256": "cc1fa9ec457fbb76c77b5d30726094f4a91e12a0ff003bd7a8e8199394361cf4"
+    },
+    {
+      "id": "model-safetensors-index-json",
+      "label": "model.safetensors.index.json",
+      "kind": "config",
+      "path": "model.safetensors.index.json",
+      "bytes": 115011,
+      "sha256": "b210e236caec3c09790dd74659c0bcaa22d4957fcd0174010dccdccb7932a6c0"
+    },
+    {
+      "id": "preprocessor-config-json",
+      "label": "preprocessor_config.json",
+      "kind": "config",
+      "path": "preprocessor_config.json",
+      "bytes": 148,
+      "sha256": "c64289d04f36e48d9d059e3a0069f54062b2ef6044a807adb448b98449cb54de"
+    },
+    {
+      "id": "processor-config-json",
+      "label": "processor_config.json",
+      "kind": "config",
+      "path": "processor_config.json",
+      "bytes": 2,
+      "sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+    },
+    {
+      "id": "tokenizer-json",
+      "label": "tokenizer.json",
+      "kind": "config",
+      "path": "tokenizer.json",
+      "bytes": 20001935,
+      "sha256": "e4608c5d7b3f4f30ba83be16a82cdac856b2e7191d40f0a08cbacc76c2a926ee"
+    },
+    {
+      "id": "tokenizer-config-json",
+      "label": "tokenizer_config.json",
+      "kind": "config",
+      "path": "tokenizer_config.json",
+      "bytes": 1465,
+      "sha256": "9c3033c8e5b0274b09cde7b73df789b5e405f7b285ed2f4eb6b3a64af65c584e"
+    }
+  ],
+  "launch": {
+    "api": "http://127.0.0.1:8091/v1",
+    "sampling": {
+      "temperature": 0.7,
+      "top_p": 0.95,
+      "top_k": 100,
+      "min_p": 0.0,
+      "presence_penalty": 0.0,
+      "repetition_penalty": 1.03,
+      "max_tokens": 2000,
+      "chat_template_kwargs": {
+        "enable_thinking": false
+      }
+    },
+    "processes": [
+      {
+        "name": "server",
+        "argv": [
+          "{vllm}",
+          "serve",
+          "{model_dir}",
+          "--served-model-name",
+          "MiniCPM-V-4.7-35B-A3B",
+          "--host",
+          "127.0.0.1",
+          "--port",
+          "8091",
+          "--max-model-len",
+          "16384",
+          "--gpu-memory-utilization",
+          "0.9",
+          "--trust-remote-code"
+        ],
+        "health": "http://127.0.0.1:8091/health",
+        "verify": [
+          {
+            "url": "http://127.0.0.1:8091/v1/models",
+            "contains": "MiniCPM-V-4.7-35B-A3B"
+          }
+        ],
+        "startup_timeout_s": 600
+      }
+    ]
+  },
+  "roles": [
+    "curator",
+    "evaluator"
+  ],
+  "priority": 200
+}

@@ -1,0 +1,59 @@
+{
+  "schema": 1,
+  "kind": "pinax-benchmark-environment",
+  "captured_at": "2026-12-26T05:56:01.760659Z",
+  "note": "Historical environment/unrun snapshot captured before a ModelBest API key was supplied. A later live ModelBest API self-review baseline is modelbest-api-2026-12-26.json; local model/vLLM checks remained unrun. Real engine stages were validated separately.",
+  "host": {
+    "python": "3.12.3",
+    "platform": "linux",
+    "cpu_count": 6,
+    "memory_gb": 15,
+    "gpu": "none (no GPU, no nvidia-smi)",
+    "vllm": "absent",
+    "llama_server": "absent on PATH (engines use their own bundled llama.cpp builds)",
+    "local_vllm_weights_installed": false,
+    "local_curator_gguf_installed": false,
+    "modelbest_api_key_present": false,
+    "engine_checkouts": {
+      "AUGURY": "~/projects/AUGURY",
+      "phyllomancy": "~/projects/pest-disease",
+      "orgstandardsbot": "~/projects/orgstandardsbot"
+    }
+  },
+  "checks_run": [
+    "./scripts/check: 150 unit/fake-provider tests at capture (152 after subsequent Tailscale host-security tests), compileall, node --check web/app.js, git diff --check",
+    "python3 e2e/smoke.py: headless browser smoke at 1440 px and 390 px against a throwaway no-engine root",
+    "real engine stages through the hub on 2026-12-26: AUGURY weed photo -> Parkinsonia (ok), Phyllomancy leaf sample -> Late blight (ok), OrgStandardsBot local Ollama question -> honest citation-verifier refusal with sources; no curator model installed, so field reports were facts-only (sanitized snapshot in real-engines-2026-12-26.json)"
+  ],
+  "checks_not_run": [
+    "live ModelBest API curation/evaluation baseline (no PINAX_MODELBEST_API_KEY present)",
+    "real local curator/evaluator model run on local MiniCPM5-2B (weights not installed; no llama-server on PATH)",
+    "local MiniCPM-V 4.7 35B-A3B vLLM startup and baseline (no GPU, no vllm, weights not staged); 1B vLLM startup likewise not run",
+    "target-box systemd service validation (needs the target host)",
+    "browser smoke with a real model review / self-review caveat (the no-engine smoke and fake-model benchmark ran; the real stage runs were headless)"
+  ],
+  "expected_commands_on_target": [
+    "python3 -m pinax.benchmark --root /opt/pinax --tag local-high",
+    "PINAX_REMOTE_ROLES=curator,evaluator PINAX_MODELBEST_API_KEY=... python3 -m pinax.benchmark --root /opt/pinax --tag modelbest-api",
+    "curl -s http://127.0.0.1:8100/api/health",
+    "curl -s http://127.0.0.1:8100/api/harness"
+  ],
+  "environment_only_run": {
+    "candidate_selection": "no available model declares role curator; skipped minicpm5-15b-a2-5b (policy), minicpm-v-4-7-35b-a3b / minicpm-v-4-7-1b / minicpm5-2b (not installed)",
+    "summary": {
+      "scenarios": 18,
+      "synthesised": 0,
+      "partial": 0,
+      "facts-only": 0,
+      "error": 0,
+      "unavailable": 18,
+      "judged": 0,
+      "self_review": 0
+    },
+    "interpretation": "Every benchmark scenario is 'unavailable' because no candidate model is installed; this is not a quality score."
+  },
+  "follow_up": {
+    "live_modelbest_api_baseline": "modelbest-api-2026-12-26.json",
+    "note": "API judge == candidate; self-review only, not independent quality."
+  }
+}

@@ -1,0 +1,68 @@
+name: Bug report
+description: Report a reproducible problem in Pinax
+title: "[bug] "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for reporting a bug. Do not include API keys, private case data, uploaded photos, or model files in this issue. For a security vulnerability, use SECURITY.md instead.
+  - type: textarea
+    id: summary
+    attributes:
+      label: Summary
+      description: What went wrong?
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Reproduction steps
+      description: Include a minimal case or test if possible.
+      placeholder: |
+        1. ...
+        2. ...
+        3. ...
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected and actual behaviour
+    validations:
+      required: true
+  - type: dropdown
+    id: area
+    attributes:
+      label: Area
+      options:
+        - Capability shelf / packs
+        - Fieldbook / case pipeline
+        - Agents / reports / briefings / evaluations
+        - Models / providers / egress policy
+        - Web shell
+        - Benchmark / docs / deployment
+        - Other
+    validations:
+      required: true
+  - type: textarea
+    id: environment
+    attributes:
+      label: Environment
+      description: OS, Python version, deployment profile (local / testing API / optional API evaluator), browser if relevant.
+    validations:
+      required: true
+  - type: textarea
+    id: logs
+    attributes:
+      label: Relevant logs or output (redacted)
+      description: Remove paths, keys, private data and model output you do not want public.
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Checklist
+      options:
+        - label: I have removed API keys, private case data and third-party model files from this report.
+          required: true
+        - label: I have checked the existing issues and docs/harness.md or docs/testing.md first.
+          required: true

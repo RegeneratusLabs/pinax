@@ -1,0 +1,47 @@
+{
+  "schema": 1,
+  "id": "field-case-id-date-quoting",
+  "kind": "field",
+  "title": "Case id, date and numeric quoting",
+  "evidence": {
+    "D:intake": {
+      "id": "D:intake",
+      "type": "derived",
+      "agent": null,
+      "text": "Case case-7f3a9b2c contains 2 data point(s): satellite 1, weather 1. Stage results: none.",
+      "values": [
+        2.0,
+        1.0,
+        1.0,
+        7.0
+      ]
+    },
+    "I:item-satellite": {
+      "id": "I:item-satellite",
+      "type": "item",
+      "agent": null,
+      "text": "Satellite (satellite) — data: {\"date\": \"2026-12-20\", \"ndvi\": 0.62}",
+      "values": [
+        0.62,
+        2026.0,
+        12.0,
+        20.0
+      ],
+      "label": "Sentinel-2",
+      "kind": "satellite"
+    },
+    "I:item-weather": {
+      "id": "I:item-weather",
+      "type": "item",
+      "agent": null,
+      "text": "Weather (weather) — data: {\"date\": \"2026-12-20\", \"rainfall_mm\": 12.5}",
+      "values": [
+        12.5,
+        2026.0,
+        20.0
+      ],
+      "label": "Weather",
+      "kind": "weather"
+    }
+  }
+}

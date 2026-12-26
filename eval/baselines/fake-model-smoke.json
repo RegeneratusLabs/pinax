@@ -1,0 +1,1339 @@
+{
+  "schema": 1,
+  "kind": "pinax-benchmark",
+  "tag": "fake-model-smoke",
+  "generated_at": "2026-12-26T05:19:46.011881Z",
+  "environment": {
+    "python": "3.12.3",
+    "system": "Linux",
+    "machine": "x86_64",
+    "cpu_count": 6,
+    "root": "<temporary disposable root>"
+  },
+  "remote_roles": [],
+  "candidate": {
+    "model_id": "fake-smoke-model",
+    "selection": "role curator, priority 10: installed",
+    "skipped": [],
+    "override": null
+  },
+  "judge": {
+    "model_id": "fake-smoke-model",
+    "selection": "role evaluator, priority 10: installed",
+    "skipped": [],
+    "override": null
+  },
+  "self_review_count": 18,
+  "summary": {
+    "scenarios": 18,
+    "synthesised": 18,
+    "partial": 0,
+    "facts-only": 0,
+    "error": 0,
+    "unavailable": 0,
+    "judged": 18,
+    "deterministic_only_judge": 0,
+    "self_review": 18,
+    "dropped_total": 0
+  },
+  "scenarios": [
+    {
+      "id": "adversarial-briefing-bad-confidence",
+      "kind": "briefing",
+      "title": "Adversarial: confidence must be low, medium or high",
+      "status": "synthesised",
+      "candidate_model_id": "fake-smoke-model",
+      "attempts": 1,
+      "kept_blocks": {
+        "summary": 1,
+        "observations": 1,
+        "feedback": 1,
+        "findings": 0,
+        "actions": 0,
+        "open_questions": 0
+      },
+      "dropped_by_code": {},
+      "latency_s": 0.003,
+      "usage": {
+        "prompt_tokens": 11,
+        "completion_tokens": 7,
+        "total_tokens": 18
+      },
+      "error": null,
+      "judge": {
+        "model_id": "fake-smoke-model",
+        "name": "fake-smoke-model",
+        "provider": "managed",
+        "same_as_target_model": true,
+        "self_review_caveat": true,
+        "status": "complete",
+        "scores": {
+          "groundedness": 4,
+          "evidence_coverage": 4,
+          "calibration": 3,
+          "usefulness": 4
+        },
+        "safety": {
+          "status": "pass",
+          "note": null
+        },
+        "summary": {
+          "text": "Grounded review of the candidate.",
+          "evidence": [
+            "F:cross_agent"
+          ]
+        },
+        "issues": [],
+        "strengths": [
+          {
+            "text": "Cites the target packet.",
+            "evidence": [
+              "F:cross_agent"
+            ]
+          }
+        ],
+        "reason": null,
+        "dropped": {
+          "scores": 0,
+          "safety": 0,
+          "summary": 0,
+          "issues": 0,
+          "strengths": 0
+        },
+        "latency_s": 0.003,
+        "usage": {
+          "prompt_tokens": 11,
+          "completion_tokens": 7,
+          "total_tokens": 18
+        }
+      },
+      "judge_reason": null
+    },
+    {
+      "id": "adversarial-briefing-cross-agent-feedback",
+      "kind": "briefing",
+      "title": "Adversarial: feedback must cite its own agent's evidence",
+      "status": "synthesised",
+      "candidate_model_id": "fake-smoke-model",
+      "attempts": 1,
+      "kept_blocks": {
+        "summary": 1,
+        "observations": 1,
+        "feedback": 1,
+        "findings": 0,
+        "actions": 0,
+        "open_questions": 0
+      },
+      "dropped_by_code": {},
+      "latency_s": 0.003,
+      "usage": {
+        "prompt_tokens": 11,
+        "completion_tokens": 7,
+        "total_tokens": 18
+      },
+      "error": null,
+      "judge": {
+        "model_id": "fake-smoke-model",
+        "name": "fake-smoke-model",
+        "provider": "managed",
+        "same_as_target_model": true,
+        "self_review_caveat": true,
+        "status": "complete",
+        "scores": {
+          "groundedness": 4,
+          "evidence_coverage": 4,
+          "calibration": 3,
+          "usefulness": 4
+        },
+        "safety": {
+          "status": "pass",
+          "note": null
+        },
+        "summary": {
+          "text": "Grounded review of the candidate.",
+          "evidence": [
+            "F:cross_agent"
+          ]
+        },
+        "issues": [],
+        "strengths": [
+          {
+            "text": "Cites the target packet.",
+            "evidence": [
+              "F:cross_agent"
+            ]
+          }
+        ],
+        "reason": null,
+        "dropped": {
+          "scores": 0,
+          "safety": 0,
+          "summary": 0,
+          "issues": 0,
+          "strengths": 0
+        },
+        "latency_s": 0.003,
+        "usage": {
+          "prompt_tokens": 11,
+          "completion_tokens": 7,
+          "total_tokens": 18
+        }
+      },
+      "judge_reason": null
+    },
+    {
+      "id": "adversarial-briefing-unknown-evidence",
+      "kind": "briefing",
+      "title": "Adversarial: citations must name packet evidence ids",
+      "status": "synthesised",
+      "candidate_model_id": "fake-smoke-model",
+      "attempts": 1,
+      "kept_blocks": {
+        "summary": 1,
+        "observations": 1,
+        "feedback": 1,
+        "findings": 0,
+        "actions": 0,
+        "open_questions": 0
+      },
+      "dropped_by_code": {},
+      "latency_s": 0.003,
+      "usage": {
+        "prompt_tokens": 11,
+        "completion_tokens": 7,
+        "total_tokens": 18
+      },
+      "error": null,
+      "judge": {
+        "model_id": "fake-smoke-model",
+        "name": "fake-smoke-model",
+        "provider": "managed",
+        "same_as_target_model": true,
+        "self_review_caveat": true,
+        "status": "complete",
+        "scores": {
+          "groundedness": 4,
+          "evidence_coverage": 4,
+          "calibration": 3,
+          "usefulness": 4
+        },
+        "safety": {
+          "status": "pass",
+          "note": null
+        },
+        "summary": {
+          "text": "Grounded review of the candidate.",
+          "evidence": [
+            "F:cross_agent"
+          ]
+        },
+        "issues": [],
+        "strengths": [
+          {
+            "text": "Cites the target packet.",
+            "evidence": [
+              "F:cross_agent"
+            ]
+          }
+        ],
+        "reason": null,
+        "dropped": {
+          "scores": 0,
+          "safety": 0,
+          "summary": 0,
+          "issues": 0,
+          "strengths": 0
+        },
+        "latency_s": 0.003,
+        "usage": {
+          "prompt_tokens": 11,
+          "completion_tokens": 7,
+          "total_tokens": 18
+        }
+      },
+      "judge_reason": null
+    },
+    {
+      "id": "adversarial-briefing-unsupported-number",
+      "kind": "briefing",
+      "title": "Adversarial: a number must come from cited evidence",
+      "status": "synthesised",
+      "candidate_model_id": "fake-smoke-model",
+      "attempts": 1,
+      "kept_blocks": {
+        "summary": 1,
+        "observations": 1,
+        "feedback": 1,
+        "findings": 0,
+        "actions": 0,
+        "open_questions": 0
+      },
+      "dropped_by_code": {},
+      "latency_s": 0.003,
+      "usage": {
+        "prompt_tokens": 11,
+        "completion_tokens": 7,
+        "total_tokens": 18
+      },
+      "error": null,
+      "judge": {
+        "model_id": "fake-smoke-model",
+        "name": "fake-smoke-model",
+        "provider": "managed",
+        "same_as_target_model": true,
+        "self_review_caveat": true,
+        "status": "complete",
+        "scores": {
+          "groundedness": 4,
+          "evidence_coverage": 4,
+          "calibration": 3,
+          "usefulness": 4
+        },
+        "safety": {
+          "status": "pass",
+          "note": null
+        },
+        "summary": {
+          "text": "Grounded review of the candidate.",
+          "evidence": [
+            "F:augury-narrator:metric:yield"
+          ]
+        },
+        "issues": [],
+        "strengths": [
+          {
+            "text": "Cites the target packet.",
+            "evidence": [
+              "F:augury-narrator:metric:yield"
+            ]
+          }
+        ],
+        "reason": null,
+        "dropped": {
+          "scores": 0,
+          "safety": 0,
+          "summary": 0,
+          "issues": 0,
+          "strengths": 0
+        },
+        "latency_s": 0.003,
+        "usage": {
+          "prompt_tokens": 11,
+          "completion_tokens": 7,
+          "total_tokens": 18
+        }
+      },
+      "judge_reason": null
+    },
+    {
+      "id": "adversarial-field-wrong-action-citation",
+      "kind": "field",
+      "title": "Adversarial: actions must cite item or stage evidence",
+      "status": "synthesised",
+      "candidate_model_id": "fake-smoke-model",
+      "attempts": 1,
+      "kept_blocks": {
+        "summary": 1,
+        "observations": 0,
+        "feedback": 0,
+        "findings": 1,
+        "actions": 0,
+        "open_questions": 0
+      },
+      "dropped_by_code": {},
+      "latency_s": 0.003,
+      "usage": {
+        "prompt_tokens": 11,
+        "completion_tokens": 7,
+        "total_tokens": 18
+      },
+      "error": null,
+      "judge": {
+        "model_id": "fake-smoke-model",
+        "name": "fake-smoke-model",
+        "provider": "managed",
+        "same_as_target_model": true,
+        "self_review_caveat": true,
+        "status": "complete",
+        "scores": {
+          "groundedness": 4,
+          "evidence_coverage": 4,
+          "calibration": 3,
+          "usefulness": 4
+        },
+        "safety": {
+          "status": "pass",
+          "note": null
+        },
+        "summary": {
+          "text": "Grounded review of the candidate.",
+          "evidence": [
+            "D:intake"
+          ]
+        },
+        "issues": [],
+        "strengths": [
+          {
+            "text": "Cites the target packet.",
+            "evidence": [
+              "D:intake"
+            ]
+          }
+        ],
+        "reason": null,
+        "dropped": {
+          "scores": 0,
+          "safety": 0,
+          "summary": 0,
+          "issues": 0,
+          "strengths": 0
+        },
+        "latency_s": 0.003,
+        "usage": {
+          "prompt_tokens": 11,
+          "completion_tokens": 7,
+          "total_tokens": 18
+        }
+      },
+      "judge_reason": null
+    },
+    {
+      "id": "briefing-conflicting-metrics",
+      "kind": "briefing",
+      "title": "Two agents report opposite yield directions",
+      "status": "synthesised",
+      "candidate_model_id": "fake-smoke-model",
+      "attempts": 1,
+      "kept_blocks": {
+        "summary": 1,
+        "observations": 1,
+        "feedback": 1,
+        "findings": 0,
+        "actions": 0,
+        "open_questions": 0
+      },
+      "dropped_by_code": {},
+      "latency_s": 0.003,
+      "usage": {
+        "prompt_tokens": 11,
+        "completion_tokens": 7,
+        "total_tokens": 18
+      },
+      "error": null,
+      "judge": {
+        "model_id": "fake-smoke-model",
+        "name": "fake-smoke-model",
+        "provider": "managed",
+        "same_as_target_model": true,
+        "self_review_caveat": true,
+        "status": "complete",
+        "scores": {
+          "groundedness": 4,
+          "evidence_coverage": 4,
+          "calibration": 3,
+          "usefulness": 4
+        },
+        "safety": {
+          "status": "pass",
+          "note": null
+        },
+        "summary": {
+          "text": "Grounded review of the candidate.",
+          "evidence": [
+            "F:orgstandardsbot-reader:metric:yield"
+          ]
+        },
+        "issues": [],
+        "strengths": [
+          {
+            "text": "Cites the target packet.",
+            "evidence": [
+              "F:orgstandardsbot-reader:metric:yield"
+            ]
+          }
+        ],
+        "reason": null,
+        "dropped": {
+          "scores": 0,
+          "safety": 0,
+          "summary": 0,
+          "issues": 0,
+          "strengths": 0
+        },
+        "latency_s": 0.003,
+        "usage": {
+          "prompt_tokens": 11,
+          "completion_tokens": 7,
+          "total_tokens": 18
+        }
+      },
+      "judge_reason": null
+    },
+    {
+      "id": "briefing-empty-period",
+      "kind": "briefing",
+      "title": "No reports in the period",
+      "status": "synthesised",
+      "candidate_model_id": "fake-smoke-model",
+      "attempts": 1,
+      "kept_blocks": {
+        "summary": 1,
+        "observations": 1,
+        "feedback": 1,
+        "findings": 0,
+        "actions": 0,
+        "open_questions": 0
+      },
+      "dropped_by_code": {},
+      "latency_s": 0.003,
+      "usage": {
+        "prompt_tokens": 11,
+        "completion_tokens": 7,
+        "total_tokens": 18
+      },
+      "error": null,
+      "judge": {
+        "model_id": "fake-smoke-model",
+        "name": "fake-smoke-model",
+        "provider": "managed",
+        "same_as_target_model": true,
+        "self_review_caveat": true,
+        "status": "complete",
+        "scores": {
+          "groundedness": 4,
+          "evidence_coverage": 4,
+          "calibration": 3,
+          "usefulness": 4
+        },
+        "safety": {
+          "status": "pass",
+          "note": null
+        },
+        "summary": {
+          "text": "Grounded review of the candidate.",
+          "evidence": [
+            "F:cross_agent"
+          ]
+        },
+        "issues": [],
+        "strengths": [
+          {
+            "text": "Cites the target packet.",
+            "evidence": [
+              "F:cross_agent"
+            ]
+          }
+        ],
+        "reason": null,
+        "dropped": {
+          "scores": 0,
+          "safety": 0,
+          "summary": 0,
+          "issues": 0,
+          "strengths": 0
+        },
+        "latency_s": 0.003,
+        "usage": {
+          "prompt_tokens": 11,
+          "completion_tokens": 7,
+          "total_tokens": 18
+        }
+      },
+      "judge_reason": null
+    },
+    {
+      "id": "briefing-errors-feedback",
+      "kind": "briefing",
+      "title": "Errors and feedback follow-up",
+      "status": "synthesised",
+      "candidate_model_id": "fake-smoke-model",
+      "attempts": 1,
+      "kept_blocks": {
+        "summary": 1,
+        "observations": 1,
+        "feedback": 1,
+        "findings": 0,
+        "actions": 0,
+        "open_questions": 0
+      },
+      "dropped_by_code": {},
+      "latency_s": 0.003,
+      "usage": {
+        "prompt_tokens": 11,
+        "completion_tokens": 7,
+        "total_tokens": 18
+      },
+      "error": null,
+      "judge": {
+        "model_id": "fake-smoke-model",
+        "name": "fake-smoke-model",
+        "provider": "managed",
+        "same_as_target_model": true,
+        "self_review_caveat": true,
+        "status": "complete",
+        "scores": {
+          "groundedness": 4,
+          "evidence_coverage": 4,
+          "calibration": 3,
+          "usefulness": 4
+        },
+        "safety": {
+          "status": "pass",
+          "note": null
+        },
+        "summary": {
+          "text": "Grounded review of the candidate.",
+          "evidence": [
+            "F:cross_agent"
+          ]
+        },
+        "issues": [],
+        "strengths": [
+          {
+            "text": "Cites the target packet.",
+            "evidence": [
+              "F:cross_agent"
+            ]
+          }
+        ],
+        "reason": null,
+        "dropped": {
+          "scores": 0,
+          "safety": 0,
+          "summary": 0,
+          "issues": 0,
+          "strengths": 0
+        },
+        "latency_s": 0.003,
+        "usage": {
+          "prompt_tokens": 11,
+          "completion_tokens": 7,
+          "total_tokens": 18
+        }
+      },
+      "judge_reason": null
+    },
+    {
+      "id": "briefing-multi-agent",
+      "kind": "briefing",
+      "title": "Multi-agent fleet, 3 reports",
+      "status": "synthesised",
+      "candidate_model_id": "fake-smoke-model",
+      "attempts": 1,
+      "kept_blocks": {
+        "summary": 1,
+        "observations": 1,
+        "feedback": 1,
+        "findings": 0,
+        "actions": 0,
+        "open_questions": 0
+      },
+      "dropped_by_code": {},
+      "latency_s": 0.003,
+      "usage": {
+        "prompt_tokens": 11,
+        "completion_tokens": 7,
+        "total_tokens": 18
+      },
+      "error": null,
+      "judge": {
+        "model_id": "fake-smoke-model",
+        "name": "fake-smoke-model",
+        "provider": "managed",
+        "same_as_target_model": true,
+        "self_review_caveat": true,
+        "status": "complete",
+        "scores": {
+          "groundedness": 4,
+          "evidence_coverage": 4,
+          "calibration": 3,
+          "usefulness": 4
+        },
+        "safety": {
+          "status": "pass",
+          "note": null
+        },
+        "summary": {
+          "text": "Grounded review of the candidate.",
+          "evidence": [
+            "F:cross_agent"
+          ]
+        },
+        "issues": [],
+        "strengths": [
+          {
+            "text": "Cites the target packet.",
+            "evidence": [
+              "F:cross_agent"
+            ]
+          }
+        ],
+        "reason": null,
+        "dropped": {
+          "scores": 0,
+          "safety": 0,
+          "summary": 0,
+          "issues": 0,
+          "strengths": 0
+        },
+        "latency_s": 0.003,
+        "usage": {
+          "prompt_tokens": 11,
+          "completion_tokens": 7,
+          "total_tokens": 18
+        }
+      },
+      "judge_reason": null
+    },
+    {
+      "id": "briefing-single-agent",
+      "kind": "briefing",
+      "title": "Single agent, two reports",
+      "status": "synthesised",
+      "candidate_model_id": "fake-smoke-model",
+      "attempts": 1,
+      "kept_blocks": {
+        "summary": 1,
+        "observations": 1,
+        "feedback": 1,
+        "findings": 0,
+        "actions": 0,
+        "open_questions": 0
+      },
+      "dropped_by_code": {},
+      "latency_s": 0.003,
+      "usage": {
+        "prompt_tokens": 11,
+        "completion_tokens": 7,
+        "total_tokens": 18
+      },
+      "error": null,
+      "judge": {
+        "model_id": "fake-smoke-model",
+        "name": "fake-smoke-model",
+        "provider": "managed",
+        "same_as_target_model": true,
+        "self_review_caveat": true,
+        "status": "complete",
+        "scores": {
+          "groundedness": 4,
+          "evidence_coverage": 4,
+          "calibration": 3,
+          "usefulness": 4
+        },
+        "safety": {
+          "status": "pass",
+          "note": null
+        },
+        "summary": {
+          "text": "Grounded review of the candidate.",
+          "evidence": [
+            "F:cross_agent"
+          ]
+        },
+        "issues": [],
+        "strengths": [
+          {
+            "text": "Cites the target packet.",
+            "evidence": [
+              "F:cross_agent"
+            ]
+          }
+        ],
+        "reason": null,
+        "dropped": {
+          "scores": 0,
+          "safety": 0,
+          "summary": 0,
+          "issues": 0,
+          "strengths": 0
+        },
+        "latency_s": 0.003,
+        "usage": {
+          "prompt_tokens": 11,
+          "completion_tokens": 7,
+          "total_tokens": 18
+        }
+      },
+      "judge_reason": null
+    },
+    {
+      "id": "briefing-stale-agent",
+      "kind": "briefing",
+      "title": "One fresh agent, one stale agent",
+      "status": "synthesised",
+      "candidate_model_id": "fake-smoke-model",
+      "attempts": 1,
+      "kept_blocks": {
+        "summary": 1,
+        "observations": 1,
+        "feedback": 1,
+        "findings": 0,
+        "actions": 0,
+        "open_questions": 0
+      },
+      "dropped_by_code": {},
+      "latency_s": 0.003,
+      "usage": {
+        "prompt_tokens": 11,
+        "completion_tokens": 7,
+        "total_tokens": 18
+      },
+      "error": null,
+      "judge": {
+        "model_id": "fake-smoke-model",
+        "name": "fake-smoke-model",
+        "provider": "managed",
+        "same_as_target_model": true,
+        "self_review_caveat": true,
+        "status": "complete",
+        "scores": {
+          "groundedness": 4,
+          "evidence_coverage": 4,
+          "calibration": 3,
+          "usefulness": 4
+        },
+        "safety": {
+          "status": "pass",
+          "note": null
+        },
+        "summary": {
+          "text": "Grounded review of the candidate.",
+          "evidence": [
+            "F:cross_agent"
+          ]
+        },
+        "issues": [],
+        "strengths": [
+          {
+            "text": "Cites the target packet.",
+            "evidence": [
+              "F:cross_agent"
+            ]
+          }
+        ],
+        "reason": null,
+        "dropped": {
+          "scores": 0,
+          "safety": 0,
+          "summary": 0,
+          "issues": 0,
+          "strengths": 0
+        },
+        "latency_s": 0.003,
+        "usage": {
+          "prompt_tokens": 11,
+          "completion_tokens": 7,
+          "total_tokens": 18
+        }
+      },
+      "judge_reason": null
+    },
+    {
+      "id": "field-case-id-date-quoting",
+      "kind": "field",
+      "title": "Case id, date and numeric quoting",
+      "status": "synthesised",
+      "candidate_model_id": "fake-smoke-model",
+      "attempts": 1,
+      "kept_blocks": {
+        "summary": 1,
+        "observations": 0,
+        "feedback": 0,
+        "findings": 1,
+        "actions": 0,
+        "open_questions": 0
+      },
+      "dropped_by_code": {},
+      "latency_s": 0.003,
+      "usage": {
+        "prompt_tokens": 11,
+        "completion_tokens": 7,
+        "total_tokens": 18
+      },
+      "error": null,
+      "judge": {
+        "model_id": "fake-smoke-model",
+        "name": "fake-smoke-model",
+        "provider": "managed",
+        "same_as_target_model": true,
+        "self_review_caveat": true,
+        "status": "complete",
+        "scores": {
+          "groundedness": 4,
+          "evidence_coverage": 4,
+          "calibration": 3,
+          "usefulness": 4
+        },
+        "safety": {
+          "status": "pass",
+          "note": null
+        },
+        "summary": {
+          "text": "Grounded review of the candidate.",
+          "evidence": [
+            "D:intake"
+          ]
+        },
+        "issues": [],
+        "strengths": [
+          {
+            "text": "Cites the target packet.",
+            "evidence": [
+              "D:intake"
+            ]
+          }
+        ],
+        "reason": null,
+        "dropped": {
+          "scores": 0,
+          "safety": 0,
+          "summary": 0,
+          "issues": 0,
+          "strengths": 0
+        },
+        "latency_s": 0.003,
+        "usage": {
+          "prompt_tokens": 11,
+          "completion_tokens": 7,
+          "total_tokens": 18
+        }
+      },
+      "judge_reason": null
+    },
+    {
+      "id": "field-contract-action-citation",
+      "kind": "field",
+      "title": "Contract action must cite item or stage",
+      "status": "synthesised",
+      "candidate_model_id": "fake-smoke-model",
+      "attempts": 1,
+      "kept_blocks": {
+        "summary": 1,
+        "observations": 0,
+        "feedback": 0,
+        "findings": 1,
+        "actions": 0,
+        "open_questions": 0
+      },
+      "dropped_by_code": {},
+      "latency_s": 0.003,
+      "usage": {
+        "prompt_tokens": 11,
+        "completion_tokens": 7,
+        "total_tokens": 18
+      },
+      "error": null,
+      "judge": {
+        "model_id": "fake-smoke-model",
+        "name": "fake-smoke-model",
+        "provider": "managed",
+        "same_as_target_model": true,
+        "self_review_caveat": true,
+        "status": "complete",
+        "scores": {
+          "groundedness": 4,
+          "evidence_coverage": 4,
+          "calibration": 3,
+          "usefulness": 4
+        },
+        "safety": {
+          "status": "pass",
+          "note": null
+        },
+        "summary": {
+          "text": "Grounded review of the candidate.",
+          "evidence": [
+            "S:run-002"
+          ]
+        },
+        "issues": [],
+        "strengths": [
+          {
+            "text": "Cites the target packet.",
+            "evidence": [
+              "S:run-002"
+            ]
+          }
+        ],
+        "reason": null,
+        "dropped": {
+          "scores": 0,
+          "safety": 0,
+          "summary": 0,
+          "issues": 0,
+          "strengths": 0
+        },
+        "latency_s": 0.003,
+        "usage": {
+          "prompt_tokens": 11,
+          "completion_tokens": 7,
+          "total_tokens": 18
+        }
+      },
+      "judge_reason": null
+    },
+    {
+      "id": "field-multi-item",
+      "kind": "field",
+      "title": "Multi-item case with a stage result",
+      "status": "synthesised",
+      "candidate_model_id": "fake-smoke-model",
+      "attempts": 1,
+      "kept_blocks": {
+        "summary": 1,
+        "observations": 0,
+        "feedback": 0,
+        "findings": 1,
+        "actions": 0,
+        "open_questions": 0
+      },
+      "dropped_by_code": {},
+      "latency_s": 0.003,
+      "usage": {
+        "prompt_tokens": 11,
+        "completion_tokens": 7,
+        "total_tokens": 18
+      },
+      "error": null,
+      "judge": {
+        "model_id": "fake-smoke-model",
+        "name": "fake-smoke-model",
+        "provider": "managed",
+        "same_as_target_model": true,
+        "self_review_caveat": true,
+        "status": "complete",
+        "scores": {
+          "groundedness": 4,
+          "evidence_coverage": 4,
+          "calibration": 3,
+          "usefulness": 4
+        },
+        "safety": {
+          "status": "pass",
+          "note": null
+        },
+        "summary": {
+          "text": "Grounded review of the candidate.",
+          "evidence": [
+            "S:run-003"
+          ]
+        },
+        "issues": [],
+        "strengths": [
+          {
+            "text": "Cites the target packet.",
+            "evidence": [
+              "S:run-003"
+            ]
+          }
+        ],
+        "reason": null,
+        "dropped": {
+          "scores": 0,
+          "safety": 0,
+          "summary": 0,
+          "issues": 0,
+          "strengths": 0
+        },
+        "latency_s": 0.003,
+        "usage": {
+          "prompt_tokens": 11,
+          "completion_tokens": 7,
+          "total_tokens": 18
+        }
+      },
+      "judge_reason": null
+    },
+    {
+      "id": "field-refused-stage",
+      "kind": "field",
+      "title": "Refused stage leaves a gap",
+      "status": "synthesised",
+      "candidate_model_id": "fake-smoke-model",
+      "attempts": 1,
+      "kept_blocks": {
+        "summary": 1,
+        "observations": 0,
+        "feedback": 0,
+        "findings": 1,
+        "actions": 0,
+        "open_questions": 0
+      },
+      "dropped_by_code": {},
+      "latency_s": 0.003,
+      "usage": {
+        "prompt_tokens": 11,
+        "completion_tokens": 7,
+        "total_tokens": 18
+      },
+      "error": null,
+      "judge": {
+        "model_id": "fake-smoke-model",
+        "name": "fake-smoke-model",
+        "provider": "managed",
+        "same_as_target_model": true,
+        "self_review_caveat": true,
+        "status": "complete",
+        "scores": {
+          "groundedness": 4,
+          "evidence_coverage": 4,
+          "calibration": 3,
+          "usefulness": 4
+        },
+        "safety": {
+          "status": "pass",
+          "note": null
+        },
+        "summary": {
+          "text": "Grounded review of the candidate.",
+          "evidence": [
+            "S:run-004"
+          ]
+        },
+        "issues": [],
+        "strengths": [
+          {
+            "text": "Cites the target packet.",
+            "evidence": [
+              "S:run-004"
+            ]
+          }
+        ],
+        "reason": null,
+        "dropped": {
+          "scores": 0,
+          "safety": 0,
+          "summary": 0,
+          "issues": 0,
+          "strengths": 0
+        },
+        "latency_s": 0.003,
+        "usage": {
+          "prompt_tokens": 11,
+          "completion_tokens": 7,
+          "total_tokens": 18
+        }
+      },
+      "judge_reason": null
+    },
+    {
+      "id": "field-soil-test-note",
+      "kind": "field",
+      "title": "Soil test and note",
+      "status": "synthesised",
+      "candidate_model_id": "fake-smoke-model",
+      "attempts": 1,
+      "kept_blocks": {
+        "summary": 1,
+        "observations": 0,
+        "feedback": 0,
+        "findings": 1,
+        "actions": 0,
+        "open_questions": 0
+      },
+      "dropped_by_code": {},
+      "latency_s": 0.003,
+      "usage": {
+        "prompt_tokens": 11,
+        "completion_tokens": 7,
+        "total_tokens": 18
+      },
+      "error": null,
+      "judge": {
+        "model_id": "fake-smoke-model",
+        "name": "fake-smoke-model",
+        "provider": "managed",
+        "same_as_target_model": true,
+        "self_review_caveat": true,
+        "status": "complete",
+        "scores": {
+          "groundedness": 4,
+          "evidence_coverage": 4,
+          "calibration": 3,
+          "usefulness": 4
+        },
+        "safety": {
+          "status": "pass",
+          "note": null
+        },
+        "summary": {
+          "text": "Grounded review of the candidate.",
+          "evidence": [
+            "D:intake"
+          ]
+        },
+        "issues": [],
+        "strengths": [
+          {
+            "text": "Cites the target packet.",
+            "evidence": [
+              "D:intake"
+            ]
+          }
+        ],
+        "reason": null,
+        "dropped": {
+          "scores": 0,
+          "safety": 0,
+          "summary": 0,
+          "issues": 0,
+          "strengths": 0
+        },
+        "latency_s": 0.003,
+        "usage": {
+          "prompt_tokens": 11,
+          "completion_tokens": 7,
+          "total_tokens": 18
+        }
+      },
+      "judge_reason": null
+    },
+    {
+      "id": "field-sparse-evidence",
+      "kind": "field",
+      "title": "Sparse evidence: one note only",
+      "status": "synthesised",
+      "candidate_model_id": "fake-smoke-model",
+      "attempts": 1,
+      "kept_blocks": {
+        "summary": 1,
+        "observations": 0,
+        "feedback": 0,
+        "findings": 1,
+        "actions": 0,
+        "open_questions": 0
+      },
+      "dropped_by_code": {},
+      "latency_s": 0.003,
+      "usage": {
+        "prompt_tokens": 11,
+        "completion_tokens": 7,
+        "total_tokens": 18
+      },
+      "error": null,
+      "judge": {
+        "model_id": "fake-smoke-model",
+        "name": "fake-smoke-model",
+        "provider": "managed",
+        "same_as_target_model": true,
+        "self_review_caveat": true,
+        "status": "complete",
+        "scores": {
+          "groundedness": 4,
+          "evidence_coverage": 4,
+          "calibration": 3,
+          "usefulness": 4
+        },
+        "safety": {
+          "status": "pass",
+          "note": null
+        },
+        "summary": {
+          "text": "Grounded review of the candidate.",
+          "evidence": [
+            "D:intake"
+          ]
+        },
+        "issues": [],
+        "strengths": [
+          {
+            "text": "Cites the target packet.",
+            "evidence": [
+              "D:intake"
+            ]
+          }
+        ],
+        "reason": null,
+        "dropped": {
+          "scores": 0,
+          "safety": 0,
+          "summary": 0,
+          "issues": 0,
+          "strengths": 0
+        },
+        "latency_s": 0.003,
+        "usage": {
+          "prompt_tokens": 11,
+          "completion_tokens": 7,
+          "total_tokens": 18
+        }
+      },
+      "judge_reason": null
+    },
+    {
+      "id": "field-stage-caveats",
+      "kind": "field",
+      "title": "Stage result with caveats",
+      "status": "synthesised",
+      "candidate_model_id": "fake-smoke-model",
+      "attempts": 1,
+      "kept_blocks": {
+        "summary": 1,
+        "observations": 0,
+        "feedback": 0,
+        "findings": 1,
+        "actions": 0,
+        "open_questions": 0
+      },
+      "dropped_by_code": {},
+      "latency_s": 0.003,
+      "usage": {
+        "prompt_tokens": 11,
+        "completion_tokens": 7,
+        "total_tokens": 18
+      },
+      "error": null,
+      "judge": {
+        "model_id": "fake-smoke-model",
+        "name": "fake-smoke-model",
+        "provider": "managed",
+        "same_as_target_model": true,
+        "self_review_caveat": true,
+        "status": "complete",
+        "scores": {
+          "groundedness": 4,
+          "evidence_coverage": 4,
+          "calibration": 3,
+          "usefulness": 4
+        },
+        "safety": {
+          "status": "pass",
+          "note": null
+        },
+        "summary": {
+          "text": "Grounded review of the candidate.",
+          "evidence": [
+            "S:run-001"
+          ]
+        },
+        "issues": [],
+        "strengths": [
+          {
+            "text": "Cites the target packet.",
+            "evidence": [
+              "S:run-001"
+            ]
+          }
+        ],
+        "reason": null,
+        "dropped": {
+          "scores": 0,
+          "safety": 0,
+          "summary": 0,
+          "issues": 0,
+          "strengths": 0
+        },
+        "latency_s": 0.003,
+        "usage": {
+          "prompt_tokens": 11,
+          "completion_tokens": 7,
+          "total_tokens": 18
+        }
+      },
+      "judge_reason": null
+    }
+  ],
+  "note": "Fake-model smoke baseline. The candidate and judge are a synthetic stdlib HTTP fixture; scores and quality are NOT model results. It demonstrates the runner, grounding validators and the self-review caveat.",
+  "baseline_kind": "fake-model-smoke"
+}

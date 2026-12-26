@@ -1,0 +1,100 @@
+{
+  "schema": 1,
+  "id": "briefing-errors-feedback",
+  "kind": "briefing",
+  "title": "Errors and feedback follow-up",
+  "agent_ids": [
+    "augury-narrator",
+    "orgstandardsbot-reader"
+  ],
+  "evidence": {
+    "F:augury-narrator:errors": {
+      "id": "F:augury-narrator:errors",
+      "type": "fact",
+      "agent": "augury-narrator",
+      "text": "augury-narrator errors: photo_gate x2",
+      "values": [
+        2.0
+      ]
+    },
+    "F:augury-narrator:feedback": {
+      "id": "F:augury-narrator:feedback",
+      "type": "fact",
+      "agent": "augury-narrator",
+      "text": "augury-narrator referenced earlier feedback in 1 report(s): fb-brief-demo-01 x1",
+      "values": [
+        1.0,
+        1.0
+      ]
+    },
+    "F:augury-narrator:summary": {
+      "id": "F:augury-narrator:summary",
+      "type": "fact",
+      "agent": "augury-narrator",
+      "label": "augury-narrator report summary",
+      "text": "augury-narrator: 1 report(s) in the period (eval 1); fresh; last report 2026-12-20T09:00:00Z",
+      "values": [
+        1.0,
+        2026.0,
+        12.0,
+        20.0,
+        0.0
+      ]
+    },
+    "F:cross_agent": {
+      "id": "F:cross_agent",
+      "type": "fact",
+      "agent": null,
+      "text": "Across 2 registered agent(s): 2 report(s) in the period; 0 stale agent(s); shared error codes: photo_gate; 1 report(s) referenced earlier feedback",
+      "values": [
+        2.0,
+        0.0,
+        1.0
+      ]
+    },
+    "F:orgstandardsbot-reader:errors": {
+      "id": "F:orgstandardsbot-reader:errors",
+      "type": "fact",
+      "agent": "orgstandardsbot-reader",
+      "text": "orgstandardsbot-reader errors: photo_gate x1",
+      "values": [
+        1.0
+      ]
+    },
+    "F:orgstandardsbot-reader:summary": {
+      "id": "F:orgstandardsbot-reader:summary",
+      "type": "fact",
+      "agent": "orgstandardsbot-reader",
+      "label": "orgstandardsbot-reader report summary",
+      "text": "orgstandardsbot-reader: 1 report(s) in the period (error 1); fresh; last report 2026-12-20T09:00:00Z",
+      "values": [
+        1.0,
+        2026.0,
+        12.0,
+        20.0,
+        0.0
+      ]
+    },
+    "R:r-301": {
+      "id": "R:r-301",
+      "type": "report",
+      "agent": "augury-narrator",
+      "text": "eval report from augury-narrator (partial): photo_gate failed twice; later report followed up",
+      "values": [
+        2.0
+      ],
+      "feedback_on": [
+        "fb-brief-demo-01"
+      ]
+    },
+    "R:r-302": {
+      "id": "R:r-302",
+      "type": "report",
+      "agent": "orgstandardsbot-reader",
+      "text": "error report from orgstandardsbot-reader (failed): photo_gate dark image",
+      "values": [
+        1.0
+      ]
+    }
+  }
+}

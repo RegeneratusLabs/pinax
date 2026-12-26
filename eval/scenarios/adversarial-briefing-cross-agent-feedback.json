@@ -1,0 +1,89 @@
+{
+  "schema": 1,
+  "id": "adversarial-briefing-cross-agent-feedback",
+  "kind": "briefing",
+  "title": "Adversarial: feedback must cite its own agent's evidence",
+  "agent_ids": [
+    "augury-narrator",
+    "phyllomancy-vision"
+  ],
+  "evidence": {
+    "F:augury-narrator:metric:accuracy": {
+      "id": "F:augury-narrator:metric:accuracy",
+      "type": "fact",
+      "agent": "augury-narrator",
+      "text": "augury-narrator metric accuracy: latest 0.42; over 3 value(s)",
+      "values": [
+        0.42,
+        3.0
+      ]
+    },
+    "F:augury-narrator:summary": {
+      "id": "F:augury-narrator:summary",
+      "type": "fact",
+      "agent": "augury-narrator",
+      "label": "augury-narrator report summary",
+      "text": "augury-narrator: 1 report(s) in the period (eval 1); fresh; last report 2026-12-20T09:00:00Z",
+      "values": [
+        1.0,
+        2026.0,
+        12.0,
+        20.0,
+        0.0
+      ]
+    },
+    "F:cross_agent": {
+      "id": "F:cross_agent",
+      "type": "fact",
+      "agent": null,
+      "text": "Across 2 registered agent(s): 2 report(s) in the period; 0 stale agent(s); no shared error codes; 0 report(s) referenced earlier feedback",
+      "values": [
+        2.0,
+        0.0,
+        0.0
+      ]
+    },
+    "F:phyllomancy-vision:metric:accuracy": {
+      "id": "F:phyllomancy-vision:metric:accuracy",
+      "type": "fact",
+      "agent": "phyllomancy-vision",
+      "text": "phyllomancy-vision metric accuracy: latest 0.71; over 2 value(s)",
+      "values": [
+        0.71,
+        2.0
+      ]
+    },
+    "F:phyllomancy-vision:summary": {
+      "id": "F:phyllomancy-vision:summary",
+      "type": "fact",
+      "agent": "phyllomancy-vision",
+      "label": "phyllomancy-vision report summary",
+      "text": "phyllomancy-vision: 1 report(s) in the period (eval 1); fresh; last report 2026-12-20T09:00:00Z",
+      "values": [
+        1.0,
+        2026.0,
+        12.0,
+        20.0,
+        0.0
+      ]
+    },
+    "R:r-404": {
+      "id": "R:r-404",
+      "type": "report",
+      "agent": "augury-narrator",
+      "text": "eval report from augury-narrator (ok): accuracy 0.42",
+      "values": [
+        0.42
+      ]
+    },
+    "R:r-405": {
+      "id": "R:r-405",
+      "type": "report",
+      "agent": "phyllomancy-vision",
+      "text": "eval report from phyllomancy-vision (ok): accuracy 0.71",
+      "values": [
+        0.71
+      ]
+    }
+  }
+}

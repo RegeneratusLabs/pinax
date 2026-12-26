@@ -1,0 +1,26 @@
+{
+  "schema": 1,
+  "id": "phyllomancy-vision",
+  "name": "Phyllomancy vision reader",
+  "description": "Reads constrained observation tags from a leaf photograph.",
+  "pack": "phyllomancy",
+  "model": {
+    "family": "minicpm-v",
+    "name": "MiniCPM-V 4.7 1B",
+    "version": "full-1ep",
+    "quantization": "Q4_K_M",
+    "runtime": "llama.cpp"
+  },
+  "metrics": {
+    "latency_s": {"unit": "seconds", "direction": "down"}
+  },
+  "tags": ["vision", "leaf", "diagnosis"],
+  "stage": {
+    "id": "leaf-diagnosis",
+    "name": "Leaf diagnosis",
+    "accepts": ["leaf_photo"],
+    "order": 20,
+    "handler": "phyllomancy.analyze",
+    "bundle": {"pack": "phyllomancy", "memory_mb": 2200}
+  }
+}

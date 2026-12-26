@@ -1,0 +1,25 @@
+#!/usr/bin/env bash
+# One command for local development and CI: unit/fake-model tests, byte-compile,
+# web-shell syntax and whitespace/diff hygiene. No live models, engines or API
+# keys are needed.
+set -euo pipefail
+cd "$(dirname "${BASH_SOURCE[0]}")/.."
+PYTHON="${PYTHON:-python3}"
+
+echo "== tests =="
+"$PYTHON" -m unittest discover -s tests -v
+
+echo "== compileall =="
+"$PYTHON" -m compileall -q pinax tests clients
+
+echo "== web syntax =="
+node --check web/app.js
+
+echo "== diff check =="
+if git rev-parse --verify HEAD >/dev/null 2>&1; then
+  git diff --check HEAD
+else
+  git diff --check
+fi
+
+echo "all checks passed"

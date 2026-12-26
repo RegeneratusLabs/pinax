@@ -1,0 +1,81 @@
+{
+  "schema": 1,
+  "id": "briefing-conflicting-metrics",
+  "kind": "briefing",
+  "title": "Two agents report opposite yield directions",
+  "agent_ids": [
+    "augury-narrator",
+    "orgstandardsbot-reader"
+  ],
+  "evidence": {
+    "F:augury-narrator:metric:yield": {
+      "id": "F:augury-narrator:metric:yield",
+      "type": "fact",
+      "agent": "augury-narrator",
+      "text": "augury-narrator metric yield: latest 1.2 t/ha; mean 1.1; min 1.0; max 1.2; over 2 value(s); previous 1.0; change 0.2 (up); direction declared up, so this is improved",
+      "values": [
+        1.2,
+        1.1,
+        1.0,
+        1.2,
+        2.0,
+        1.0,
+        0.2
+      ]
+    },
+    "F:augury-narrator:summary": {
+      "id": "F:augury-narrator:summary",
+      "type": "fact",
+      "agent": "augury-narrator",
+      "text": "augury-narrator: 2 report(s) in the period (eval 2); fresh; last report 2026-12-20T09:00:00Z",
+      "values": [
+        2.0,
+        2026.0,
+        12.0,
+        20.0,
+        0.0
+      ]
+    },
+    "F:cross_agent": {
+      "id": "F:cross_agent",
+      "type": "fact",
+      "agent": null,
+      "text": "Across 2 registered agent(s): 4 report(s) in the period; 0 stale agent(s); no shared error codes; 0 report(s) referenced earlier feedback",
+      "values": [
+        4.0,
+        0.0,
+        0.0,
+        2.0
+      ]
+    },
+    "F:orgstandardsbot-reader:metric:yield": {
+      "id": "F:orgstandardsbot-reader:metric:yield",
+      "type": "fact",
+      "agent": "orgstandardsbot-reader",
+      "text": "orgstandardsbot-reader metric yield: latest 0.8 t/ha; mean 0.9; min 0.8; max 1.0; over 2 value(s); previous 1.0; change -0.2 (down); direction declared down, so this is improved",
+      "values": [
+        0.8,
+        0.9,
+        0.8,
+        1.0,
+        2.0,
+        1.0,
+        -0.2
+      ]
+    },
+    "F:orgstandardsbot-reader:summary": {
+      "id": "F:orgstandardsbot-reader:summary",
+      "type": "fact",
+      "agent": "orgstandardsbot-reader",
+      "text": "orgstandardsbot-reader: 2 report(s) in the period (eval 2); fresh; last report 2026-12-20T09:30:00Z",
+      "values": [
+        2.0,
+        2026.0,
+        12.0,
+        20.0,
+        30.0,
+        0.0
+      ]
+    }
+  }
+}

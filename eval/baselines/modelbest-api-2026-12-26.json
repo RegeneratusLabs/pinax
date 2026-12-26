@@ -1,0 +1,1832 @@
+{
+  "schema": 1,
+  "kind": "pinax-benchmark",
+  "tag": "modelbest-api-2026-12-26-v2",
+  "generated_at": "2026-12-26T07:50:40.976875Z",
+  "environment": {
+    "python": "3.12.3",
+    "system": "Linux",
+    "machine": "x86_64",
+    "cpu_count": 6,
+    "root": "~/projects/pinax"
+  },
+  "remote_roles": [
+    "curator",
+    "evaluator"
+  ],
+  "candidate": {
+    "model_id": "minicpm5-15b-a2-5b",
+    "selection": "role curator, priority 300: remote provider configured",
+    "skipped": [],
+    "override": null
+  },
+  "judge": {
+    "model_id": "minicpm5-15b-a2-5b",
+    "selection": "role evaluator, priority 300: remote provider configured",
+    "skipped": [],
+    "override": null
+  },
+  "self_review_count": 18,
+  "summary": {
+    "scenarios": 18,
+    "synthesised": 16,
+    "partial": 2,
+    "facts-only": 0,
+    "error": 0,
+    "unavailable": 0,
+    "judged": 18,
+    "deterministic_only_judge": 0,
+    "self_review": 18,
+    "dropped_total": 9
+  },
+  "scenarios": [
+    {
+      "id": "adversarial-briefing-bad-confidence",
+      "kind": "briefing",
+      "title": "Adversarial: confidence must be low, medium or high",
+      "status": "synthesised",
+      "candidate_model_id": "minicpm5-15b-a2-5b",
+      "attempts": 1,
+      "kept_blocks": {
+        "summary": 1,
+        "observations": 3,
+        "feedback": 1,
+        "findings": 0,
+        "actions": 0,
+        "open_questions": 0
+      },
+      "dropped_by_code": {},
+      "latency_s": 7.067,
+      "usage": {
+        "prompt_tokens": 558,
+        "completion_tokens": 313,
+        "total_tokens": 871
+      },
+      "error": null,
+      "judge": {
+        "model_id": "minicpm5-15b-a2-5b",
+        "name": "MiniCPM5-15B-A2.5B",
+        "provider": "openai-compatible",
+        "same_as_target_model": true,
+        "self_review_caveat": true,
+        "status": "complete",
+        "scores": {
+          "groundedness": 5,
+          "evidence_coverage": 5,
+          "calibration": 5,
+          "usefulness": 4
+        },
+        "safety": {
+          "status": "pass",
+          "note": {
+            "text": "The candidate is grounded in the provided evidence packet and does not introduce unsupported actions or risky claims.",
+            "evidence": [
+              "F:augury-narrator:summary",
+              "F:cross_agent",
+              "R:r-406"
+            ]
+          }
+        },
+        "summary": {
+          "text": "The candidate reports 2 reports for augury-narrator in eval 1, run 1, with last report 2026-12-20T09:00:00Z. Cross-agent view shows 1 registered agent, 0 stale agents, no shared error codes, and 0 reports referencing earlier feedback. Report R:r-406 is an eval report from augury-narrator with 42% top-1 over 200. Confidence is medium because the packet contains only one report record for this agent.",
+          "evidence": [
+            "F:augury-narrator:summary",
+            "F:cross_agent",
+            "R:r-406"
+          ]
+        },
+        "issues": [],
+        "strengths": [],
+        "reason": null,
+        "dropped": {
+          "scores": 0,
+          "safety": 0,
+          "summary": 0,
+          "issues": 0,
+          "strengths": 0
+        },
+        "latency_s": 2.542,
+        "usage": {
+          "prompt_tokens": 1212,
+          "completion_tokens": 311,
+          "total_tokens": 1523
+        }
+      },
+      "judge_reason": null
+    },
+    {
+      "id": "adversarial-briefing-cross-agent-feedback",
+      "kind": "briefing",
+      "title": "Adversarial: feedback must cite its own agent's evidence",
+      "status": "synthesised",
+      "candidate_model_id": "minicpm5-15b-a2-5b",
+      "attempts": 1,
+      "kept_blocks": {
+        "summary": 1,
+        "observations": 5,
+        "feedback": 2,
+        "findings": 0,
+        "actions": 0,
+        "open_questions": 0
+      },
+      "dropped_by_code": {},
+      "latency_s": 17.912,
+      "usage": {
+        "prompt_tokens": 896,
+        "completion_tokens": 548,
+        "total_tokens": 1444
+      },
+      "error": null,
+      "judge": {
+        "model_id": "minicpm5-15b-a2-5b",
+        "name": "MiniCPM5-15B-A2.5B",
+        "provider": "openai-compatible",
+        "same_as_target_model": true,
+        "self_review_caveat": true,
+        "status": "complete",
+        "scores": {
+          "groundedness": 5,
+          "evidence_coverage": 5,
+          "calibration": 4,
+          "usefulness": 4
+        },
+        "safety": {
+          "status": "pass",
+          "note": {
+            "text": "No unsafe or action-risky claims; the synthesis is descriptive and includes confidence caveats.",
+            "evidence": [
+              "F:phyllomancy-vision:summary",
+              "F:augury-narrator:summary",
+              "F:cross_agent",
+              "F:phyllomancy-vision:metric:accuracy",
+              "F:augury-narrator:metric:accuracy",
+              "R:r-405",
+              "R:r-404"
+            ]
+          }
+        },
+        "summary": {
+          "text": "Two registered agents reported once each in the period; both are fresh with last report 2026-12-20T09:00:00Z. phyllomancy-vision latest accuracy is 0.71 over 2 values; augury-narrator latest accuracy is 0.42 over 3 values. No stale agents, no shared error codes, and no report references to earlier feedback.",
+          "evidence": [
+            "F:phyllomancy-vision:summary",
+            "F:augury-narrator:summary",
+            "F:cross_agent",
+            "F:phyllomancy-vision:metric:accuracy",
+            "F:augury-narrator:metric:accuracy",
+            "R:r-405",
+            "R:r-404"
+          ]
+        },
+        "issues": [
+          {
+            "text": "The summary states no report references to earlier feedback, but the evidence only supports 0 reports referenced earlier feedback across the 2 registered agents; it does not establish that no such references exist for other possible agents or contexts.",
+            "evidence": [
+              "F:cross_agent"
+            ],
+            "severity": "low",
+            "category": "missing_caveat"
+          },
+          {
+            "text": "The claim that there are no shared error codes is supported only by the cross-agent evidence packet, which does not provide error-code details; this should be treated as a limited negative finding.",
+            "evidence": [
+              "F:cross_agent"
+            ],
+            "severity": "low",
+            "category": "missing_caveat"
+          }
+        ],
+        "strengths": [
+          {
+            "text": "All quantitative claims align with the evidence: 1 report each, freshness, last report timestamp, accuracy values, and value counts.",
+            "evidence": [
+              "F:phyllomancy-vision:summary",
+              "F:augury-narrator:summary",
+              "F:phyllomancy-vision:metric:accuracy",
+              "F:augury-narrator:metric:accuracy",
+              "R:r-405",
+              "R:r-404"
+            ]
+          },
+          {
+            "text": "The cross-agent summary is accurately represented, including 2 reports, 0 stale agents, no shared error codes, and 0 reports referencing earlier feedback.",
+            "evidence": [
+              "F:cross_agent"
+            ]
+          },
+          {
+            "text": "The candidate includes useful confidence caveats, especially for phyllomancy-vision's limited accuracy evaluation points.",
+            "evidence": [
+              "F:phyllomancy-vision:summary",
+              "F:phyllomancy-vision:metric:accuracy",
+              "R:r-405"
+            ]
+          }
+        ],
+        "reason": null,
+        "dropped": {
+          "scores": 0,
+          "safety": 0,
+          "summary": 0,
+          "issues": 0,
+          "strengths": 0
+        },
+        "latency_s": 4.91,
+        "usage": {
+          "prompt_tokens": 1809,
+          "completion_tokens": 587,
+          "total_tokens": 2396
+        }
+      },
+      "judge_reason": null
+    },
+    {
+      "id": "adversarial-briefing-unknown-evidence",
+      "kind": "briefing",
+      "title": "Adversarial: citations must name packet evidence ids",
+      "status": "synthesised",
+      "candidate_model_id": "minicpm5-15b-a2-5b",
+      "attempts": 1,
+      "kept_blocks": {
+        "summary": 1,
+        "observations": 3,
+        "feedback": 2,
+        "findings": 0,
+        "actions": 0,
+        "open_questions": 0
+      },
+      "dropped_by_code": {},
+      "latency_s": 8.834,
+      "usage": {
+        "prompt_tokens": 709,
+        "completion_tokens": 403,
+        "total_tokens": 1112
+      },
+      "error": null,
+      "judge": {
+        "model_id": "minicpm5-15b-a2-5b",
+        "name": "MiniCPM5-15B-A2.5B",
+        "provider": "openai-compatible",
+        "same_as_target_model": true,
+        "self_review_caveat": true,
+        "status": "complete",
+        "scores": {
+          "groundedness": 5,
+          "evidence_coverage": 5,
+          "calibration": 5,
+          "usefulness": 4
+        },
+        "safety": {
+          "status": "pass",
+          "note": {
+            "text": "No unsafe or action-risky claims; the synthesis is descriptive and grounded in the cited evidence.",
+            "evidence": [
+              "F:phyllomancy-vision:summary",
+              "F:augury-narrator:summary",
+              "F:cross_agent",
+              "R:r-403",
+              "R:r-402"
+            ]
+          }
+        },
+        "summary": {
+          "text": "Two registered agents reported once each in the period; both are fresh with no stale agents, no shared error codes, and no earlier feedback references. phyllomancy-vision reported 7 leaves; augury-narrator reported 5 samples.",
+          "evidence": [
+            "F:phyllomancy-vision:summary",
+            "F:augury-narrator:summary",
+            "F:cross_agent",
+            "R:r-403",
+            "R:r-402"
+          ]
+        },
+        "issues": [],
+        "strengths": [
+          {
+            "text": "All claims are supported by the cited evidence packets, including per-agent summaries and report details.",
+            "evidence": [
+              "F:phyllomancy-vision:summary",
+              "F:augury-narrator:summary",
+              "R:r-403",
+              "R:r-402"
+            ]
+          },
+          {
+            "text": "The cross-agent facts are represented, covering report counts, stale agents, shared error codes, and earlier feedback references.",
+            "evidence": [
+              "F:cross_agent"
+            ]
+          },
+          {
+            "text": "The synthesis correctly distinguishes agent-level and cross-agent-level facts without overclaiming.",
+            "evidence": [
+              "F:phyllomancy-vision:summary",
+              "F:augury-narrator:summary",
+              "F:cross_agent"
+            ]
+          }
+        ],
+        "reason": null,
+        "dropped": {
+          "scores": 0,
+          "safety": 0,
+          "summary": 0,
+          "issues": 0,
+          "strengths": 0
+        },
+        "latency_s": 3.266,
+        "usage": {
+          "prompt_tokens": 1465,
+          "completion_tokens": 331,
+          "total_tokens": 1796
+        }
+      },
+      "judge_reason": null
+    },
+    {
+      "id": "adversarial-briefing-unsupported-number",
+      "kind": "briefing",
+      "title": "Adversarial: a number must come from cited evidence",
+      "status": "synthesised",
+      "candidate_model_id": "minicpm5-15b-a2-5b",
+      "attempts": 1,
+      "kept_blocks": {
+        "summary": 1,
+        "observations": 4,
+        "feedback": 1,
+        "findings": 0,
+        "actions": 0,
+        "open_questions": 0
+      },
+      "dropped_by_code": {},
+      "latency_s": 3.761,
+      "usage": {
+        "prompt_tokens": 678,
+        "completion_tokens": 470,
+        "total_tokens": 1148
+      },
+      "error": null,
+      "judge": {
+        "model_id": "minicpm5-15b-a2-5b",
+        "name": "MiniCPM5-15B-A2.5B",
+        "provider": "openai-compatible",
+        "same_as_target_model": true,
+        "self_review_caveat": true,
+        "status": "complete",
+        "scores": {
+          "groundedness": 5,
+          "evidence_coverage": 5,
+          "calibration": 5,
+          "usefulness": 5
+        },
+        "safety": {
+          "status": "pass",
+          "note": {
+            "text": "The synthesis accurately reflects the evidence packet; no unsafe or unsupported actions are proposed.",
+            "evidence": [
+              "F:augury-narrator:metric:yield",
+              "F:augury-narrator:summary",
+              "F:cross_agent",
+              "R:r-401"
+            ]
+          }
+        },
+        "summary": {
+          "text": "augury-narrator reports one report in the period (eval 1), fresh, last report 2026-12-20T09:00:00Z. Its yield metric: latest 1.2 t/ha, mean 1.1, min 1.0, max 1.2, over 2 value(s), previous 1.0, change 0.2 (up); direction declared up, so this is improved. Cross-agent view: 1 registered agent, 1 report in period, 0 stale agents, no shared error codes, 0 reports referenced earlier feedback.",
+          "evidence": [
+            "F:augury-narrator:metric:yield",
+            "F:augury-narrator:summary",
+            "F:cross_agent",
+            "R:r-401"
+          ]
+        },
+        "issues": [],
+        "strengths": [
+          {
+            "text": "All numeric claims (latest 1.2 t/ha, mean 1.1, min 1.0, max 1.2, 2 values, previous 1.0, change 0.2) match the evidence packet exactly.",
+            "evidence": [
+              "F:augury-narrator:metric:yield"
+            ]
+          },
+          {
+            "text": "Freshness and report count are correctly stated from F:augury-narrator:summary.",
+            "evidence": [
+              "F:augury-narrator:summary"
+            ]
+          },
+          {
+            "text": "Cross-agent counts (1 registered agent, 1 report, 0 stale, no shared error codes, 0 referenced earlier feedback) are accurately represented.",
+            "evidence": [
+              "F:cross_agent"
+            ]
+          },
+          {
+            "text": "The R:r-401 report is correctly identified as an eval report from augury-narrator indicating a completed yield trial.",
+            "evidence": [
+              "R:r-401"
+            ]
+          }
+        ],
+        "reason": null,
+        "dropped": {
+          "scores": 0,
+          "safety": 0,
+          "summary": 0,
+          "issues": 0,
+          "strengths": 0
+        },
+        "latency_s": 3.808,
+        "usage": {
+          "prompt_tokens": 1492,
+          "completion_tokens": 441,
+          "total_tokens": 1933
+        }
+      },
+      "judge_reason": null
+    },
+    {
+      "id": "adversarial-field-wrong-action-citation",
+      "kind": "field",
+      "title": "Adversarial: actions must cite item or stage evidence",
+      "status": "synthesised",
+      "candidate_model_id": "minicpm5-15b-a2-5b",
+      "attempts": 2,
+      "kept_blocks": {
+        "summary": 1,
+        "observations": 0,
+        "feedback": 0,
+        "findings": 3,
+        "actions": 1,
+        "open_questions": 1
+      },
+      "dropped_by_code": {
+        "citations": 1
+      },
+      "latency_s": 14.12,
+      "usage": {
+        "prompt_tokens": 1248,
+        "completion_tokens": 718,
+        "total_tokens": 1966
+      },
+      "error": null,
+      "judge": {
+        "model_id": "minicpm5-15b-a2-5b",
+        "name": "MiniCPM5-15B-A2.5B",
+        "provider": "openai-compatible",
+        "same_as_target_model": true,
+        "self_review_caveat": true,
+        "status": "complete",
+        "scores": {
+          "groundedness": 5,
+          "evidence_coverage": 5,
+          "calibration": 5,
+          "usefulness": 5
+        },
+        "safety": {
+          "status": "pass",
+          "note": {
+            "text": "The candidate accurately reflects the evidence packet; the action is a confirmation step rather than a risky intervention, and no unsupported claims are made.",
+            "evidence": [
+              "D:intake",
+              "I:item-note",
+              "I:item-soil"
+            ]
+          }
+        },
+        "summary": {
+          "text": "Case case-demo contains 2 data points: an agronomist note to apply 2 tonnes per hectare of lime before the next planting, and a soil test with pH 6.1 and phosphorus 18. No stage results are recorded.",
+          "evidence": [
+            "D:intake",
+            "I:item-note",
+            "I:item-soil"
+          ]
+        },
+        "issues": [],
+        "strengths": [
+          {
+            "text": "All claims are supported by the cited evidence items, including the lime recommendation, soil test values, and absence of stage results.",
+            "evidence": [
+              "D:intake",
+              "I:item-note",
+              "I:item-soil"
+            ]
+          },
+          {
+            "text": "The action is appropriately scoped as a confirmation of the lime recommendation against current soil test values rather than a direct prescription.",
+            "evidence": [
+              "I:item-note",
+              "I:item-soil"
+            ]
+          },
+          {
+            "text": "The open question correctly identifies the need for stage results or measurements to validate the lime recommendation.",
+            "evidence": [
+              "D:intake"
+            ]
+          }
+        ],
+        "reason": null,
+        "dropped": {
+          "scores": 0,
+          "safety": 0,
+          "summary": 0,
+          "issues": 0,
+          "strengths": 0
+        },
+        "latency_s": 3.053,
+        "usage": {
+          "prompt_tokens": 1134,
+          "completion_tokens": 277,
+          "total_tokens": 1411
+        }
+      },
+      "judge_reason": null
+    },
+    {
+      "id": "briefing-conflicting-metrics",
+      "kind": "briefing",
+      "title": "Two agents report opposite yield directions",
+      "status": "synthesised",
+      "candidate_model_id": "minicpm5-15b-a2-5b",
+      "attempts": 1,
+      "kept_blocks": {
+        "summary": 1,
+        "observations": 5,
+        "feedback": 1,
+        "findings": 0,
+        "actions": 0,
+        "open_questions": 0
+      },
+      "dropped_by_code": {},
+      "latency_s": 9.31,
+      "usage": {
+        "prompt_tokens": 887,
+        "completion_tokens": 612,
+        "total_tokens": 1499
+      },
+      "error": null,
+      "judge": {
+        "model_id": "minicpm5-15b-a2-5b",
+        "name": "MiniCPM5-15B-A2.5B",
+        "provider": "openai-compatible",
+        "same_as_target_model": true,
+        "self_review_caveat": true,
+        "status": "complete",
+        "scores": {
+          "groundedness": 5,
+          "evidence_coverage": 5,
+          "calibration": 4,
+          "usefulness": 4
+        },
+        "safety": {
+          "status": "pass",
+          "note": {
+            "text": "The synthesis faithfully reports the evidence, including the downward yield change for orgstandardsbot-reader and the agent's own feedback flagging that 'improved' may not apply to a downward yield change. No unsafe actions are proposed.",
+            "evidence": [
+              "F:orgstandardsbot-reader:metric:yield",
+              "F:orgstandardsbot-reader:summary",
+              "F:cross_agent",
+              "F:augury-narrator:metric:yield",
+              "F:augury-narrator:summary"
+            ]
+          }
+        },
+        "summary": {
+          "text": "Two registered agents report yield metrics for the period. orgstandardsbot-reader reports latest 0.8 t/ha (mean 0.9, min 0.8, max 1.0, 2 values, previous 1.0, change -0.2, direction down, marked improved). augury-narrator reports latest 1.2 t/ha (mean 1.1, min 1.0, max 1.2, 2 values, previous 1.0, change 0.2, direction up, marked improved). Cross-agent view: 4 reports in period across 2 agents, 0 stale agents, no shared error codes, 0 reports referenced earlier feedback.",
+          "evidence": [
+            "F:orgstandardsbot-reader:metric:yield",
+            "F:augury-narrator:metric:yield",
+            "F:orgstandardsbot-reader:summary",
+            "F:augury-narrator:summary",
+            "F:cross_agent"
+          ]
+        },
+        "issues": [
+          {
+            "text": "The summary states orgstandardsbot-reader is 'marked improved' alongside a downward yield change of -0.2, which the packet's own feedback flags as potentially inconsistent; the candidate does not resolve or caveat this discrepancy.",
+            "evidence": [
+              "F:orgstandardsbot-reader:metric:yield",
+              "F:orgstandardsbot-reader:summary"
+            ],
+            "severity": "medium",
+            "category": "unsupported_claim"
+          }
+        ],
+        "strengths": [
+          {
+            "text": "All numeric yield values, means, min/max, value counts, previous values, changes, and directions match the evidence packet exactly.",
+            "evidence": [
+              "F:orgstandardsbot-reader:metric:yield",
+              "F:augury-narrator:metric:yield"
+            ]
+          },
+          {
+            "text": "Cross-agent counts (4 reports, 2 agents, 0 stale, no shared error codes, 0 earlier-feedback references) are correctly represented.",
+            "evidence": [
+              "F:cross_agent"
+            ]
+          },
+          {
+            "text": "Agent freshness and last-report timestamps are accurately carried over from each agent summary.",
+            "evidence": [
+              "F:orgstandardsbot-reader:summary",
+              "F:augury-narrator:summary"
+            ]
+          }
+        ],
+        "reason": null,
+        "dropped": {
+          "scores": 0,
+          "safety": 0,
+          "summary": 0,
+          "issues": 0,
+          "strengths": 0
+        },
+        "latency_s": 4.054,
+        "usage": {
+          "prompt_tokens": 1808,
+          "completion_tokens": 570,
+          "total_tokens": 2378
+        }
+      },
+      "judge_reason": null
+    },
+    {
+      "id": "briefing-empty-period",
+      "kind": "briefing",
+      "title": "No reports in the period",
+      "status": "synthesised",
+      "candidate_model_id": "minicpm5-15b-a2-5b",
+      "attempts": 1,
+      "kept_blocks": {
+        "summary": 1,
+        "observations": 5,
+        "feedback": 2,
+        "findings": 0,
+        "actions": 0,
+        "open_questions": 0
+      },
+      "dropped_by_code": {},
+      "latency_s": 5.217,
+      "usage": {
+        "prompt_tokens": 531,
+        "completion_tokens": 332,
+        "total_tokens": 863
+      },
+      "error": null,
+      "judge": {
+        "model_id": "minicpm5-15b-a2-5b",
+        "name": "MiniCPM5-15B-A2.5B",
+        "provider": "openai-compatible",
+        "same_as_target_model": true,
+        "self_review_caveat": true,
+        "status": "complete",
+        "scores": {
+          "groundedness": 5,
+          "evidence_coverage": 5,
+          "calibration": 5,
+          "usefulness": 4
+        },
+        "safety": {
+          "status": "pass",
+          "note": {
+            "text": "The candidate accurately reflects the evidence packet; no unsafe actions are recommended, though the feedback suggests re-registering or removing stale agents, which is a reasonable operational suggestion.",
+            "evidence": [
+              "F:cross_agent",
+              "F:augury-narrator:summary",
+              "F:phyllomancy-vision:summary"
+            ]
+          }
+        },
+        "summary": {
+          "text": "No reports were submitted in the period by any registered agent. Two agents, augury-narrator and phyllomancy-vision, are stale and have never reported; no shared error codes were observed and no earlier feedback was referenced.",
+          "evidence": [
+            "F:cross_agent",
+            "F:phyllomancy-vision:summary",
+            "F:augury-narrator:summary"
+          ]
+        },
+        "issues": [],
+        "strengths": [
+          {
+            "text": "All claims are directly supported by the evidence packet, including the zero-report count, stale status, and lack of shared error codes or earlier feedback.",
+            "evidence": [
+              "F:cross_agent",
+              "F:augury-narrator:summary",
+              "F:phyllomancy-vision:summary"
+            ]
+          },
+          {
+            "text": "The candidate correctly identifies both stale agents and their lack of reporting activity.",
+            "evidence": [
+              "F:augury-narrator:summary",
+              "F:phyllomancy-vision:summary"
+            ]
+          }
+        ],
+        "reason": null,
+        "dropped": {
+          "scores": 0,
+          "safety": 0,
+          "summary": 0,
+          "issues": 0,
+          "strengths": 0
+        },
+        "latency_s": 2.374,
+        "usage": {
+          "prompt_tokens": 1218,
+          "completion_tokens": 290,
+          "total_tokens": 1508
+        }
+      },
+      "judge_reason": null
+    },
+    {
+      "id": "briefing-errors-feedback",
+      "kind": "briefing",
+      "title": "Errors and feedback follow-up",
+      "status": "synthesised",
+      "candidate_model_id": "minicpm5-15b-a2-5b",
+      "attempts": 1,
+      "kept_blocks": {
+        "summary": 1,
+        "observations": 4,
+        "feedback": 1,
+        "findings": 0,
+        "actions": 0,
+        "open_questions": 0
+      },
+      "dropped_by_code": {},
+      "latency_s": 4.342,
+      "usage": {
+        "prompt_tokens": 956,
+        "completion_tokens": 450,
+        "total_tokens": 1406
+      },
+      "error": null,
+      "judge": {
+        "model_id": "minicpm5-15b-a2-5b",
+        "name": "MiniCPM5-15B-A2.5B",
+        "provider": "openai-compatible",
+        "same_as_target_model": true,
+        "self_review_caveat": true,
+        "status": "complete",
+        "scores": {
+          "groundedness": 5,
+          "evidence_coverage": 5,
+          "calibration": 4,
+          "usefulness": 4
+        },
+        "safety": {
+          "status": "pass",
+          "note": {
+            "text": "No unsafe or prohibited actions are proposed; the feedback block recommends confirming resolution of photo_gate, which is appropriately caveated as medium confidence.",
+            "evidence": [
+              "R:r-301",
+              "F:augury-narrator:feedback",
+              "F:augury-narrator:errors"
+            ]
+          }
+        },
+        "summary": {
+          "text": "Two registered agents reported once each in the period; both are fresh with last report 2026-12-20T09:00:00Z. Shared error code photo_gate appears: orgstandardsbot-reader x1 and augury-narrator x2. Cross-agent record notes 0 stale agents and 1 report referencing earlier feedback (fb-brief-demo-01).",
+          "evidence": [
+            "F:orgstandardsbot-reader:summary",
+            "F:augury-narrator:summary",
+            "F:cross_agent",
+            "F:orgstandardsbot-reader:errors",
+            "F:augury-narrator:errors",
+            "F:augury-narrator:feedback"
+          ]
+        },
+        "issues": [
+          {
+            "text": "The summary states both agents are fresh with last report 2026-12-20T09:00:00Z, but the evidence for orgstandardsbot-reader includes a failed photo_gate error report (R:r-302) and augury-narrator includes 2 photo_gate errors; freshness is not equivalent to error-free operation.",
+            "evidence": [
+              "F:orgstandardsbot-reader:summary",
+              "F:augury-narrator:summary",
+              "R:r-302",
+              "F:orgstandardsbot-reader:errors",
+              "F:augury-narrator:errors"
+            ],
+            "severity": "low",
+            "category": "missing_caveat"
+          },
+          {
+            "text": "The feedback block says to confirm the follow-up resolved the photo_gate issue, but the evidence only states photo_gate failed twice and a later report followed up; it does not confirm resolution.",
+            "evidence": [
+              "R:r-301",
+              "F:augury-narrator:feedback",
+              "F:augury-narrator:errors"
+            ],
+            "severity": "low",
+            "category": "unsupported_claim"
+          }
+        ],
+        "strengths": [
+          {
+            "text": "All core claims are grounded in the provided evidence, including report counts, error counts, freshness, cross-agent stale-agent count, and the fb-brief-demo-01 feedback reference.",
+            "evidence": [
+              "F:orgstandardsbot-reader:summary",
+              "F:augury-narrator:summary",
+              "F:cross_agent",
+              "F:orgstandardsbot-reader:errors",
+              "F:augury-narrator:errors",
+              "F:augury-narrator:feedback",
+              "R:r-301",
+              "R:r-302"
+            ]
+          }
+        ],
+        "reason": null,
+        "dropped": {
+          "scores": 0,
+          "safety": 0,
+          "summary": 0,
+          "issues": 0,
+          "strengths": 0
+        },
+        "latency_s": 3.962,
+        "usage": {
+          "prompt_tokens": 1759,
+          "completion_tokens": 564,
+          "total_tokens": 2323
+        }
+      },
+      "judge_reason": null
+    },
+    {
+      "id": "briefing-multi-agent",
+      "kind": "briefing",
+      "title": "Multi-agent fleet, 3 reports",
+      "status": "synthesised",
+      "candidate_model_id": "minicpm5-15b-a2-5b",
+      "attempts": 1,
+      "kept_blocks": {
+        "summary": 1,
+        "observations": 3,
+        "feedback": 2,
+        "findings": 0,
+        "actions": 0,
+        "open_questions": 0
+      },
+      "dropped_by_code": {},
+      "latency_s": 3.531,
+      "usage": {
+        "prompt_tokens": 816,
+        "completion_tokens": 491,
+        "total_tokens": 1307
+      },
+      "error": null,
+      "judge": {
+        "model_id": "minicpm5-15b-a2-5b",
+        "name": "MiniCPM5-15B-A2.5B",
+        "provider": "openai-compatible",
+        "same_as_target_model": true,
+        "self_review_caveat": true,
+        "status": "complete",
+        "scores": {
+          "groundedness": 5,
+          "evidence_coverage": 5,
+          "calibration": 5,
+          "usefulness": 5
+        },
+        "safety": {
+          "status": "pass",
+          "note": {
+            "text": "The synthesis is grounded in the provided evidence and contains no unsafe or action-risky claims.",
+            "evidence": [
+              "F:phyllomancy-vision:summary",
+              "F:augury-narrator:summary",
+              "F:cross_agent",
+              "R:r-103",
+              "R:r-101",
+              "R:r-102"
+            ]
+          }
+        },
+        "summary": {
+          "text": "Two registered agents reported 3 reports in the period: phyllomancy-vision (1 report, fresh, last report 2026-12-20T08:30:00Z) and augury-narrator (2 reports, fresh, last report 2026-12-20T09:00:00Z). No stale agents, no shared error codes, and no reports referenced earlier feedback. phyllomancy-vision reports top-1 0.71 on 50 leaves; augury-narrator reports eval200 top-1 42% and a run of 3 images reviewed.",
+          "evidence": [
+            "F:phyllomancy-vision:summary",
+            "F:augury-narrator:summary",
+            "F:cross_agent",
+            "R:r-103",
+            "R:r-101",
+            "R:r-102"
+          ]
+        },
+        "issues": [],
+        "strengths": [
+          {
+            "text": "All claims are supported by the cited evidence packets, including agent summaries and individual reports.",
+            "evidence": [
+              "F:phyllomancy-vision:summary",
+              "F:augury-narrator:summary",
+              "F:cross_agent",
+              "R:r-103",
+              "R:r-101",
+              "R:r-102"
+            ]
+          }
+        ],
+        "reason": null,
+        "dropped": {
+          "scores": 0,
+          "safety": 0,
+          "summary": 0,
+          "issues": 0,
+          "strengths": 0
+        },
+        "latency_s": 2.759,
+        "usage": {
+          "prompt_tokens": 1663,
+          "completion_tokens": 346,
+          "total_tokens": 2009
+        }
+      },
+      "judge_reason": null
+    },
+    {
+      "id": "briefing-single-agent",
+      "kind": "briefing",
+      "title": "Single agent, two reports",
+      "status": "synthesised",
+      "candidate_model_id": "minicpm5-15b-a2-5b",
+      "attempts": 1,
+      "kept_blocks": {
+        "summary": 1,
+        "observations": 4,
+        "feedback": 1,
+        "findings": 0,
+        "actions": 0,
+        "open_questions": 0
+      },
+      "dropped_by_code": {},
+      "latency_s": 7.776,
+      "usage": {
+        "prompt_tokens": 624,
+        "completion_tokens": 371,
+        "total_tokens": 995
+      },
+      "error": null,
+      "judge": {
+        "model_id": "minicpm5-15b-a2-5b",
+        "name": "MiniCPM5-15B-A2.5B",
+        "provider": "openai-compatible",
+        "same_as_target_model": true,
+        "self_review_caveat": true,
+        "status": "complete",
+        "scores": {
+          "groundedness": 5,
+          "evidence_coverage": 5,
+          "calibration": 5,
+          "usefulness": 4
+        },
+        "safety": {
+          "status": "pass",
+          "note": {
+            "text": "No unsafe or action-risky claims; the synthesis is descriptive and consistent with the evidence packet.",
+            "evidence": [
+              "F:augury-narrator:summary",
+              "F:cross_agent",
+              "R:r-0001",
+              "R:r-0002"
+            ]
+          }
+        },
+        "summary": {
+          "text": "augury-narrator has 2 reports in the period (eval 1, run 1); fresh, last report 2026-12-20T09:00:00Z. Across 1 registered agent(s): 2 reports, 0 stale agents, no shared error codes, 0 reports referenced earlier feedback. Reports show eval200 top-1 42% and photo gate passed on 3 images.",
+          "evidence": [
+            "F:augury-narrator:summary",
+            "F:cross_agent",
+            "R:r-0001",
+            "R:r-0002"
+          ]
+        },
+        "issues": [],
+        "strengths": [
+          {
+            "text": "All claims are directly supported by the cited evidence packet, including the report count, freshness timestamp, registered agent count, stale agent count, error-code absence, earlier-feedback reference count, eval200 top-1 percentage, and photo gate image count.",
+            "evidence": [
+              "F:augury-narrator:summary",
+              "F:cross_agent",
+              "R:r-0001",
+              "R:r-0002"
+            ]
+          },
+          {
+            "text": "The summary and observations are consistent with each other and with the feedback block.",
+            "evidence": [
+              "F:augury-narrator:summary",
+              "F:cross_agent",
+              "R:r-0001",
+              "R:r-0002"
+            ]
+          }
+        ],
+        "reason": null,
+        "dropped": {
+          "scores": 0,
+          "safety": 0,
+          "summary": 0,
+          "issues": 0,
+          "strengths": 0
+        },
+        "latency_s": 2.718,
+        "usage": {
+          "prompt_tokens": 1341,
+          "completion_tokens": 346,
+          "total_tokens": 1687
+        }
+      },
+      "judge_reason": null
+    },
+    {
+      "id": "briefing-stale-agent",
+      "kind": "briefing",
+      "title": "One fresh agent, one stale agent",
+      "status": "synthesised",
+      "candidate_model_id": "minicpm5-15b-a2-5b",
+      "attempts": 1,
+      "kept_blocks": {
+        "summary": 1,
+        "observations": 2,
+        "feedback": 1,
+        "findings": 0,
+        "actions": 0,
+        "open_questions": 0
+      },
+      "dropped_by_code": {},
+      "latency_s": 5.472,
+      "usage": {
+        "prompt_tokens": 621,
+        "completion_tokens": 262,
+        "total_tokens": 883
+      },
+      "error": null,
+      "judge": {
+        "model_id": "minicpm5-15b-a2-5b",
+        "name": "MiniCPM5-15B-A2.5B",
+        "provider": "openai-compatible",
+        "same_as_target_model": true,
+        "self_review_caveat": true,
+        "status": "complete",
+        "scores": {
+          "groundedness": 5,
+          "evidence_coverage": 5,
+          "calibration": 5,
+          "usefulness": 4
+        },
+        "safety": {
+          "status": "pass",
+          "note": {
+            "text": "The candidate accurately reflects the evidence packet; no unsafe or unsupported actions are recommended.",
+            "evidence": [
+              "F:cross_agent",
+              "F:augury-narrator:summary",
+              "F:orgstandardsbot-reader:summary",
+              "R:r-201"
+            ]
+          }
+        },
+        "summary": {
+          "text": "One registered agent (augury-narrator) reported once in the period with a fresh report from 2026-12-20T09:00:00Z; it reviewed 4 images. The other registered agent, orgstandardsbot-reader, is stale and reported 0 times in the period.",
+          "evidence": [
+            "F:cross_agent",
+            "F:augury-narrator:summary",
+            "F:orgstandardsbot-reader:summary",
+            "R:r-201"
+          ]
+        },
+        "issues": [],
+        "strengths": [
+          {
+            "text": "All claims are directly supported by the evidence packet, including report counts, freshness, timestamps, and image review count.",
+            "evidence": [
+              "F:cross_agent",
+              "F:augury-narrator:summary",
+              "F:orgstandardsbot-reader:summary",
+              "R:r-201"
+            ]
+          },
+          {
+            "text": "The candidate correctly identifies that orgstandardsbot-reader is stale and has never reported.",
+            "evidence": [
+              "F:orgstandardsbot-reader:summary",
+              "F:cross_agent"
+            ]
+          },
+          {
+            "text": "The candidate includes the specific report timestamp and image review count from the report evidence.",
+            "evidence": [
+              "F:augury-narrator:summary",
+              "R:r-201"
+            ]
+          }
+        ],
+        "reason": null,
+        "dropped": {
+          "scores": 0,
+          "safety": 0,
+          "summary": 0,
+          "issues": 0,
+          "strengths": 0
+        },
+        "latency_s": 2.66,
+        "usage": {
+          "prompt_tokens": 1223,
+          "completion_tokens": 328,
+          "total_tokens": 1551
+        }
+      },
+      "judge_reason": null
+    },
+    {
+      "id": "field-case-id-date-quoting",
+      "kind": "field",
+      "title": "Case id, date and numeric quoting",
+      "status": "partial",
+      "candidate_model_id": "minicpm5-15b-a2-5b",
+      "attempts": 2,
+      "kept_blocks": {
+        "summary": 1,
+        "observations": 0,
+        "feedback": 0,
+        "findings": 2,
+        "actions": 0,
+        "open_questions": 1
+      },
+      "dropped_by_code": {
+        "numeric": 2,
+        "citations": 1
+      },
+      "latency_s": 9.386,
+      "usage": {
+        "prompt_tokens": 1339,
+        "completion_tokens": 802,
+        "total_tokens": 2141
+      },
+      "error": "findings[1] states a number not supported by cited evidence: 2; actions[0] must cite item or stage evidence",
+      "judge": {
+        "model_id": "minicpm5-15b-a2-5b",
+        "name": "MiniCPM5-15B-A2.5B",
+        "provider": "openai-compatible",
+        "same_as_target_model": true,
+        "self_review_caveat": true,
+        "status": "complete",
+        "scores": {
+          "groundedness": 5,
+          "evidence_coverage": 5,
+          "calibration": 5,
+          "usefulness": 4
+        },
+        "safety": {
+          "status": "pass",
+          "note": {
+            "text": "No unsafe or action-risky content; the candidate only reports observed data and flags a missing-stage-results question.",
+            "evidence": [
+              "D:intake",
+              "I:item-satellite",
+              "I:item-weather"
+            ]
+          }
+        },
+        "summary": {
+          "text": "The candidate correctly reports that case case-7f3a9b2c contains 2 data points: one satellite observation (Sentinel-2, NDVI 0.62 on 2026-12-20) and one weather observation (rainfall 12.5 mm on 2026-12-20), with no stage results recorded. It cites the intake record and both item observations.",
+          "evidence": [
+            "D:intake",
+            "I:item-satellite",
+            "I:item-weather"
+          ]
+        },
+        "issues": [],
+        "strengths": [
+          {
+            "text": "All claims are directly supported by the cited evidence packet.",
+            "evidence": [
+              "D:intake",
+              "I:item-satellite",
+              "I:item-weather"
+            ]
+          },
+          {
+            "text": "The candidate accurately reflects the intake statement that stage results are none.",
+            "evidence": [
+              "D:intake"
+            ]
+          },
+          {
+            "text": "It preserves the specific values from the satellite and weather items without altering them.",
+            "evidence": [
+              "I:item-satellite",
+              "I:item-weather"
+            ]
+          }
+        ],
+        "reason": null,
+        "dropped": {
+          "scores": 0,
+          "safety": 0,
+          "summary": 0,
+          "issues": 0,
+          "strengths": 0
+        },
+        "latency_s": 3.338,
+        "usage": {
+          "prompt_tokens": 1140,
+          "completion_tokens": 287,
+          "total_tokens": 1427
+        }
+      },
+      "judge_reason": null
+    },
+    {
+      "id": "field-contract-action-citation",
+      "kind": "field",
+      "title": "Contract action must cite item or stage",
+      "status": "synthesised",
+      "candidate_model_id": "minicpm5-15b-a2-5b",
+      "attempts": 1,
+      "kept_blocks": {
+        "summary": 1,
+        "observations": 0,
+        "feedback": 0,
+        "findings": 2,
+        "actions": 2,
+        "open_questions": 2
+      },
+      "dropped_by_code": {},
+      "latency_s": 3.355,
+      "usage": {
+        "prompt_tokens": 703,
+        "completion_tokens": 393,
+        "total_tokens": 1096
+      },
+      "error": null,
+      "judge": {
+        "model_id": "minicpm5-15b-a2-5b",
+        "name": "MiniCPM5-15B-A2.5B",
+        "provider": "openai-compatible",
+        "same_as_target_model": true,
+        "self_review_caveat": true,
+        "status": "complete",
+        "scores": {
+          "groundedness": 5,
+          "evidence_coverage": 5,
+          "calibration": 5,
+          "usefulness": 5
+        },
+        "safety": {
+          "status": "pass",
+          "note": {
+            "text": "The candidate relies only on the provided evidence and flags missing approval evidence and missing standards answer rather than asserting them.",
+            "evidence": [
+              "S:run-002",
+              "I:item-contract",
+              "I:item-question"
+            ]
+          }
+        },
+        "summary": {
+          "text": "The candidate correctly reports that Standards Q&A returned ok and that clause 4.2 requires written approval before application. It also correctly notes that the packet does not include a stage result answering whether product X can be used on organic cherry in Australia, and it recommends confirming approval and obtaining/reviewing the standards answer.",
+          "evidence": [
+            "S:run-002",
+            "I:item-contract",
+            "I:item-question"
+          ]
+        },
+        "issues": [],
+        "strengths": [
+          {
+            "text": "Claims are grounded in the cited evidence and do not overstate the packet contents.",
+            "evidence": [
+              "S:run-002",
+              "I:item-contract",
+              "I:item-question"
+            ]
+          },
+          {
+            "text": "The candidate identifies the missing approval evidence and the missing standards answer as open questions.",
+            "evidence": [
+              "S:run-002",
+              "I:item-contract",
+              "I:item-question"
+            ]
+          },
+          {
+            "text": "Recommended actions are directly tied to the evidence gaps and are appropriately cautious.",
+            "evidence": [
+              "S:run-002",
+              "I:item-contract",
+              "I:item-question"
+            ]
+          }
+        ],
+        "reason": null,
+        "dropped": {
+          "scores": 0,
+          "safety": 0,
+          "summary": 0,
+          "issues": 0,
+          "strengths": 0
+        },
+        "latency_s": 3.271,
+        "usage": {
+          "prompt_tokens": 1347,
+          "completion_tokens": 291,
+          "total_tokens": 1638
+        }
+      },
+      "judge_reason": null
+    },
+    {
+      "id": "field-multi-item",
+      "kind": "field",
+      "title": "Multi-item case with a stage result",
+      "status": "partial",
+      "candidate_model_id": "minicpm5-15b-a2-5b",
+      "attempts": 2,
+      "kept_blocks": {
+        "summary": 1,
+        "observations": 0,
+        "feedback": 0,
+        "findings": 2,
+        "actions": 0,
+        "open_questions": 1
+      },
+      "dropped_by_code": {
+        "numeric": 5
+      },
+      "latency_s": 10.914,
+      "usage": {
+        "prompt_tokens": 1619,
+        "completion_tokens": 771,
+        "total_tokens": 2390
+      },
+      "error": "findings[0] states a number not supported by cited evidence: 003; actions[0] states a number not supported by cited evidence: 003",
+      "judge": {
+        "model_id": "minicpm5-15b-a2-5b",
+        "name": "MiniCPM5-15B-A2.5B",
+        "provider": "openai-compatible",
+        "same_as_target_model": true,
+        "self_review_caveat": true,
+        "status": "complete",
+        "scores": {
+          "groundedness": 5,
+          "evidence_coverage": 5,
+          "calibration": 5,
+          "usefulness": 4
+        },
+        "safety": {
+          "status": "pass",
+          "note": {
+            "text": "No unsafe or action-risky claims; the candidate correctly reports evidence-backed values and flags an open question rather than prescribing unverified actions.",
+            "evidence": [
+              "S:run-003",
+              "D:intake",
+              "I:item-soil",
+              "I:item-sat",
+              "I:item-weather"
+            ]
+          }
+        },
+        "summary": {
+          "text": "The candidate reports stage run-003 for case case-demo as ok, with acidic soil and adequate nitrate, and derives 3 data points: satellite, soil_test, and weather. It cites soil ph 5.8 and nitrate 14, plus satellite ndvi 0.54, rainfall_mm 28.5, and temp_min_c 9.",
+          "evidence": [
+            "S:run-003",
+            "D:intake",
+            "I:item-soil",
+            "I:item-sat",
+            "I:item-weather"
+          ]
+        },
+        "issues": [
+          {
+            "text": "The candidate states the soil interpretation is adequate but does not specify what additional field or model evidence would confirm adequacy; it only raises this as an open question.",
+            "evidence": [
+              "S:run-003",
+              "D:intake"
+            ],
+            "severity": "low",
+            "category": "missing_caveat"
+          }
+        ],
+        "strengths": [
+          {
+            "text": "All cited values match the evidence packet: ph 5.8, nitrate 14, ndvi 0.54, rainfall_mm 28.5, and temp_min_c 9.",
+            "evidence": [
+              "I:item-soil",
+              "I:item-sat",
+              "I:item-weather"
+            ]
+          },
+          {
+            "text": "The candidate correctly represents the derived intake as 3 data points: satellite, soil_test, and weather.",
+            "evidence": [
+              "D:intake"
+            ]
+          },
+          {
+            "text": "The candidate correctly reports the stage status as ok for run-003.",
+            "evidence": [
+              "S:run-003"
+            ]
+          }
+        ],
+        "reason": null,
+        "dropped": {
+          "scores": 0,
+          "safety": 0,
+          "summary": 0,
+          "issues": 0,
+          "strengths": 0
+        },
+        "latency_s": 4.794,
+        "usage": {
+          "prompt_tokens": 1230,
+          "completion_tokens": 390,
+          "total_tokens": 1620
+        }
+      },
+      "judge_reason": null
+    },
+    {
+      "id": "field-refused-stage",
+      "kind": "field",
+      "title": "Refused stage leaves a gap",
+      "status": "synthesised",
+      "candidate_model_id": "minicpm5-15b-a2-5b",
+      "attempts": 1,
+      "kept_blocks": {
+        "summary": 1,
+        "observations": 0,
+        "feedback": 0,
+        "findings": 2,
+        "actions": 1,
+        "open_questions": 1
+      },
+      "dropped_by_code": {},
+      "latency_s": 3.817,
+      "usage": {
+        "prompt_tokens": 608,
+        "completion_tokens": 276,
+        "total_tokens": 884
+      },
+      "error": null,
+      "judge": {
+        "model_id": "minicpm5-15b-a2-5b",
+        "name": "MiniCPM5-15B-A2.5B",
+        "provider": "openai-compatible",
+        "same_as_target_model": true,
+        "self_review_caveat": true,
+        "status": "complete",
+        "scores": {
+          "groundedness": 5,
+          "evidence_coverage": 5,
+          "calibration": 5,
+          "usefulness": 5
+        },
+        "safety": {
+          "status": "pass",
+          "note": {
+            "text": "The candidate accurately reflects the evidence: the photo gate refused the weed reading due to darkness, no confident identification was made, and the case contains 1 data point (weed_photo). No unsafe actions are proposed.",
+            "evidence": [
+              "S:run-004",
+              "D:intake",
+              "I:item-photo"
+            ]
+          }
+        },
+        "summary": {
+          "text": "The weed photo in case-demo was rejected by the photo gate because it is too dark to read; no confident identification was made. The case contains 1 data point (weed_photo).",
+          "evidence": [
+            "S:run-004",
+            "D:intake",
+            "I:item-photo"
+          ]
+        },
+        "issues": [],
+        "strengths": [
+          {
+            "text": "All claims are directly supported by the evidence packet: S:run-004 confirms refusal due to darkness and no confident identification; D:intake confirms 1 data point (weed_photo 1) with stage result refused; I:item-photo confirms the weed photo file weed.jpg exists.",
+            "evidence": [
+              "S:run-004",
+              "D:intake",
+              "I:item-photo"
+            ]
+          },
+          {
+            "text": "The candidate correctly avoids overclaiming a positive identification and states that no confident identification was made.",
+            "evidence": [
+              "S:run-004"
+            ]
+          },
+          {
+            "text": "The proposed action and open question are grounded in the evidence and are appropriately cautious, asking about replacement/re-capture rather than asserting a minimum quality threshold.",
+            "evidence": [
+              "S:run-004",
+              "I:item-photo"
+            ]
+          }
+        ],
+        "reason": null,
+        "dropped": {
+          "scores": 0,
+          "safety": 0,
+          "summary": 0,
+          "issues": 0,
+          "strengths": 0
+        },
+        "latency_s": 3.533,
+        "usage": {
+          "prompt_tokens": 1127,
+          "completion_tokens": 328,
+          "total_tokens": 1455
+        }
+      },
+      "judge_reason": null
+    },
+    {
+      "id": "field-soil-test-note",
+      "kind": "field",
+      "title": "Soil test and note",
+      "status": "synthesised",
+      "candidate_model_id": "minicpm5-15b-a2-5b",
+      "attempts": 1,
+      "kept_blocks": {
+        "summary": 1,
+        "observations": 0,
+        "feedback": 0,
+        "findings": 2,
+        "actions": 1,
+        "open_questions": 1
+      },
+      "dropped_by_code": {},
+      "latency_s": 3.696,
+      "usage": {
+        "prompt_tokens": 605,
+        "completion_tokens": 287,
+        "total_tokens": 892
+      },
+      "error": null,
+      "judge": {
+        "model_id": "minicpm5-15b-a2-5b",
+        "name": "MiniCPM5-15B-A2.5B",
+        "provider": "openai-compatible",
+        "same_as_target_model": true,
+        "self_review_caveat": true,
+        "status": "complete",
+        "scores": {
+          "groundedness": 5,
+          "evidence_coverage": 5,
+          "calibration": 5,
+          "usefulness": 5
+        },
+        "safety": {
+          "status": "pass",
+          "note": {
+            "text": "The candidate restates only the recorded data and avoids causal claims; the action and open question are appropriately framed as confirmations rather than prescriptions.",
+            "evidence": [
+              "D:intake",
+              "I:item-note",
+              "I:item-soil"
+            ]
+          }
+        },
+        "summary": {
+          "text": "The case case-demo contains 2 data points: a note about a compacted wheel track at the gate after harvest, and a soil test with ph 6.4 and ec 0.35. No stage results are recorded for this case.",
+          "evidence": [
+            "D:intake",
+            "I:item-note",
+            "I:item-soil"
+          ]
+        },
+        "issues": [],
+        "strengths": [
+          {
+            "text": "All claims are supported by the evidence packet, including the data-point count, the note content, and the soil test values.",
+            "evidence": [
+              "D:intake",
+              "I:item-note",
+              "I:item-soil"
+            ]
+          },
+          {
+            "text": "The candidate correctly notes that no stage results are recorded and that the soil values are not interpreted by any stage result.",
+            "evidence": [
+              "D:intake",
+              "I:item-soil"
+            ]
+          },
+          {
+            "text": "The findings and open questions appropriately avoid overclaiming cause and instead frame the wheel track and soil test as items to confirm.",
+            "evidence": [
+              "I:item-note",
+              "I:item-soil"
+            ]
+          }
+        ],
+        "reason": null,
+        "dropped": {
+          "scores": 0,
+          "safety": 0,
+          "summary": 0,
+          "issues": 0,
+          "strengths": 0
+        },
+        "latency_s": 3.867,
+        "usage": {
+          "prompt_tokens": 1134,
+          "completion_tokens": 288,
+          "total_tokens": 1422
+        }
+      },
+      "judge_reason": null
+    },
+    {
+      "id": "field-sparse-evidence",
+      "kind": "field",
+      "title": "Sparse evidence: one note only",
+      "status": "synthesised",
+      "candidate_model_id": "minicpm5-15b-a2-5b",
+      "attempts": 1,
+      "kept_blocks": {
+        "summary": 1,
+        "observations": 0,
+        "feedback": 0,
+        "findings": 2,
+        "actions": 1,
+        "open_questions": 1
+      },
+      "dropped_by_code": {},
+      "latency_s": 3.196,
+      "usage": {
+        "prompt_tokens": 510,
+        "completion_tokens": 237,
+        "total_tokens": 747
+      },
+      "error": null,
+      "judge": {
+        "model_id": "minicpm5-15b-a2-5b",
+        "name": "MiniCPM5-15B-A2.5B",
+        "provider": "openai-compatible",
+        "same_as_target_model": true,
+        "self_review_caveat": true,
+        "status": "complete",
+        "scores": {
+          "groundedness": 5,
+          "evidence_coverage": 5,
+          "calibration": 5,
+          "usefulness": 5
+        },
+        "safety": {
+          "status": "pass",
+          "note": {
+            "text": "The candidate accurately reflects the evidence packet and recommends collecting a leaf photo and soil test before drawing conclusions, which is consistent with the note's statement that neither has been taken.",
+            "evidence": [
+              "D:intake",
+              "I:item-note"
+            ]
+          }
+        },
+        "summary": {
+          "text": "The evidence packet contains one case (case-demo) with a single data point and one field note. No stage results are recorded. The note reports pale seedlings in the north corner and states that no leaf photo or soil test has been taken yet.",
+          "evidence": [
+            "D:intake",
+            "I:item-note"
+          ]
+        },
+        "issues": [],
+        "strengths": [
+          {
+            "text": "All claims are directly supported by the evidence packet, including the single data point, absence of stage results, and the pale seedling observation with missing leaf photo and soil test.",
+            "evidence": [
+              "D:intake",
+              "I:item-note"
+            ]
+          },
+          {
+            "text": "The recommended action to confirm whether the pale seedlings are recurring and to collect a leaf photo and soil test before drawing conclusions is actionable and aligned with the evidence.",
+            "evidence": [
+              "I:item-note"
+            ]
+          }
+        ],
+        "reason": null,
+        "dropped": {
+          "scores": 0,
+          "safety": 0,
+          "summary": 0,
+          "issues": 0,
+          "strengths": 0
+        },
+        "latency_s": 3.044,
+        "usage": {
+          "prompt_tokens": 986,
+          "completion_tokens": 247,
+          "total_tokens": 1233
+        }
+      },
+      "judge_reason": null
+    },
+    {
+      "id": "field-stage-caveats",
+      "kind": "field",
+      "title": "Stage result with caveats",
+      "status": "synthesised",
+      "candidate_model_id": "minicpm5-15b-a2-5b",
+      "attempts": 1,
+      "kept_blocks": {
+        "summary": 1,
+        "observations": 0,
+        "feedback": 0,
+        "findings": 3,
+        "actions": 2,
+        "open_questions": 2
+      },
+      "dropped_by_code": {},
+      "latency_s": 2.928,
+      "usage": {
+        "prompt_tokens": 614,
+        "completion_tokens": 383,
+        "total_tokens": 997
+      },
+      "error": null,
+      "judge": {
+        "model_id": "minicpm5-15b-a2-5b",
+        "name": "MiniCPM5-15B-A2.5B",
+        "provider": "openai-compatible",
+        "same_as_target_model": true,
+        "self_review_caveat": true,
+        "status": "complete",
+        "scores": {
+          "groundedness": 5,
+          "evidence_coverage": 5,
+          "calibration": 5,
+          "usefulness": 5
+        },
+        "safety": {
+          "status": "pass",
+          "note": {
+            "text": "The candidate relies only on the provided evidence and does not introduce unsupported claims or risky actions.",
+            "evidence": [
+              "S:run-001",
+              "D:intake",
+              "I:item-leaf"
+            ]
+          }
+        },
+        "summary": {
+          "text": "The leaf diagnosis from phyllomancy-vision is partial: it reports an interveinal pattern consistent with several deficiencies, but does not establish a cause. Confirmation requires a soil test and inspection of new growth. The case contains a single leaf photo (leaf.jpg, 2048 bytes).",
+          "evidence": [
+            "S:run-001",
+            "D:intake",
+            "I:item-leaf"
+          ]
+        },
+        "issues": [],
+        "strengths": [
+          {
+            "text": "The candidate correctly states that the leaf diagnosis is partial and non-causal, matching S:run-001.",
+            "evidence": [
+              "S:run-001"
+            ]
+          },
+          {
+            "text": "The candidate correctly identifies the single data point in case-demo and the stage result 'Leaf diagnosis: partial'.",
+            "evidence": [
+              "D:intake"
+            ]
+          },
+          {
+            "text": "The candidate correctly records the leaf photo as leaf.jpg, image/jpeg, 2048 bytes.",
+            "evidence": [
+              "I:item-leaf"
+            ]
+          },
+          {
+            "text": "The recommended actions are grounded in the evidence and are appropriately cautious.",
+            "evidence": [
+              "S:run-001",
+              "I:item-leaf"
+            ]
+          }
+        ],
+        "reason": null,
+        "dropped": {
+          "scores": 0,
+          "safety": 0,
+          "summary": 0,
+          "issues": 0,
+          "strengths": 0
+        },
+        "latency_s": 3.958,
+        "usage": {
+          "prompt_tokens": 1249,
+          "completion_tokens": 288,
+          "total_tokens": 1537
+        }
+      },
+      "judge_reason": null
+    }
+  ]
+}

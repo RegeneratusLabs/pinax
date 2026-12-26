@@ -1,0 +1,14 @@
+Pinax
+Copyright 2026 Regeneratus Labs
+
+This repository is licensed under the Apache License, Version 2.0 (see LICENSE).
+
+Third-party and bundled material
+- Self-hosted typefaces under web/theme/fonts are licensed under the SIL Open
+  Font License 1.1; the licence texts are alongside the font files.
+- Capability packs under packs/ are manifests that integrate separate projects
+  and their model weights. Those projects and weights retain their own
+  licences; this repository does not include model weights or third-party
+  source trees.
+- References to MiniCPM models, ModelBest, and external repositories are
+  descriptive. Model weights and API access remain subject to their own terms.

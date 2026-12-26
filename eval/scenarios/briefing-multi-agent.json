@@ -1,0 +1,84 @@
+{
+  "schema": 1,
+  "id": "briefing-multi-agent",
+  "kind": "briefing",
+  "title": "Multi-agent fleet, 3 reports",
+  "agent_ids": [
+    "augury-narrator",
+    "phyllomancy-vision"
+  ],
+  "evidence": {
+    "F:augury-narrator:summary": {
+      "id": "F:augury-narrator:summary",
+      "type": "fact",
+      "agent": "augury-narrator",
+      "text": "augury-narrator: 2 report(s) in the period (eval 1, run 1); fresh; last report 2026-12-20T09:00:00Z",
+      "values": [
+        2.0,
+        1.0,
+        1.0,
+        2026.0,
+        12.0,
+        20.0,
+        0.0
+      ]
+    },
+    "F:cross_agent": {
+      "id": "F:cross_agent",
+      "type": "fact",
+      "agent": null,
+      "text": "Across 2 registered agent(s): 3 report(s) in the period; 0 stale agent(s); no shared error codes; 0 report(s) referenced earlier feedback",
+      "values": [
+        3.0,
+        0.0,
+        0.0,
+        2.0
+      ]
+    },
+    "F:phyllomancy-vision:summary": {
+      "id": "F:phyllomancy-vision:summary",
+      "type": "fact",
+      "agent": "phyllomancy-vision",
+      "text": "phyllomancy-vision: 1 report(s) in the period (eval 1); fresh; last report 2026-12-20T08:30:00Z",
+      "values": [
+        1.0,
+        1.0,
+        2026.0,
+        12.0,
+        20.0,
+        30.0,
+        0.0
+      ]
+    },
+    "R:r-101": {
+      "id": "R:r-101",
+      "type": "report",
+      "agent": "augury-narrator",
+      "text": "eval report from augury-narrator (ok): eval200: 42% top-1",
+      "values": [
+        0.42,
+        200.0,
+        1.0
+      ]
+    },
+    "R:r-102": {
+      "id": "R:r-102",
+      "type": "report",
+      "agent": "augury-narrator",
+      "text": "run report from augury-narrator (ok): 3 images reviewed",
+      "values": [
+        3.0
+      ]
+    },
+    "R:r-103": {
+      "id": "R:r-103",
+      "type": "report",
+      "agent": "phyllomancy-vision",
+      "text": "eval report from phyllomancy-vision (ok): top-1 0.71 on 50 leaves",
+      "values": [
+        0.71,
+        50.0
+      ]
+    }
+  }
+}

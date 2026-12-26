@@ -1,0 +1,50 @@
+{
+  "schema": 1,
+  "id": "field-contract-action-citation",
+  "kind": "field",
+  "title": "Contract action must cite item or stage",
+  "evidence": {
+    "D:intake": {
+      "id": "D:intake",
+      "type": "derived",
+      "agent": null,
+      "text": "Case case-demo contains 2 data point(s): note 1, question 1. Stage results: Standards Q&A: ok.",
+      "values": [
+        2.0,
+        1.0,
+        1.0
+      ]
+    },
+    "I:item-contract": {
+      "id": "I:item-contract",
+      "type": "item",
+      "agent": null,
+      "text": "Contract (note) — data: {\"text\": \"Application contract clause 4.2 requires written approval before any product is applied.\"}",
+      "values": [
+        4.2
+      ],
+      "label": "Contract clause",
+      "kind": "note"
+    },
+    "I:item-question": {
+      "id": "I:item-question",
+      "type": "item",
+      "agent": null,
+      "text": "Standards question (question) — data: {\"text\": \"Can product X be used on organic cherry in Australia?\"}",
+      "values": [],
+      "label": "Standards question",
+      "kind": "question"
+    },
+    "S:run-002": {
+      "id": "S:run-002",
+      "type": "stage",
+      "agent": "orgstandardsbot-reader",
+      "text": "Standards Q&A by orgstandardsbot-reader — ok. Requirement: written approval is required before application (clause 4.2). | Finding: clause 4.2 applies",
+      "values": [
+        4.2
+      ],
+      "status": "ok",
+      "run_id": "run-002"
+    }
+  }
+}

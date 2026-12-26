@@ -1,0 +1,126 @@
+{
+  "schema": 1,
+  "id": "minicpm-v-4-7-1b",
+  "name": "MiniCPM-V 4.7 1B",
+  "family": "minicpm-v",
+  "served_as": "MiniCPM-V-4.7-1B",
+  "version": "1B",
+  "license": "Apache-2.0",
+  "memory_mb": 6000,
+  "prestaged": true,
+  "artifacts": [
+    {
+      "id": "chat-template-jinja",
+      "label": "chat_template.jinja",
+      "kind": "config",
+      "path": "chat_template.jinja",
+      "bytes": 7249,
+      "sha256": "49c37bcc86c7f7f20ed2ebf79e9f872be41ba2b5f9d0d51e6712cc038ef51d6c"
+    },
+    {
+      "id": "config-json",
+      "label": "config.json",
+      "kind": "config",
+      "path": "config.json",
+      "bytes": 2575,
+      "sha256": "20ed1fe71b174719b88ed1ce37c840ec45e3657f1120391d45f33505be7638a4"
+    },
+    {
+      "id": "generation-config-json",
+      "label": "generation_config.json",
+      "kind": "config",
+      "path": "generation_config.json",
+      "bytes": 132,
+      "sha256": "4dc190baaab3bc4bccb796ee73deb2c3dd776cd4feae3587b29bc22083e03415"
+    },
+    {
+      "id": "weights",
+      "label": "Model weights",
+      "kind": "model",
+      "path": "model.safetensors",
+      "bytes": 3109054480,
+      "sha256": "8c4921ac83182c85190ad10c3aeb118d51e385d2d98ec13b88b514bbf6cac002"
+    },
+    {
+      "id": "preprocessor-config-json",
+      "label": "preprocessor_config.json",
+      "kind": "config",
+      "path": "preprocessor_config.json",
+      "bytes": 148,
+      "sha256": "c64289d04f36e48d9d059e3a0069f54062b2ef6044a807adb448b98449cb54de"
+    },
+    {
+      "id": "processor-config-json",
+      "label": "processor_config.json",
+      "kind": "config",
+      "path": "processor_config.json",
+      "bytes": 2,
+      "sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+    },
+    {
+      "id": "tokenizer-json",
+      "label": "tokenizer.json",
+      "kind": "config",
+      "path": "tokenizer.json",
+      "bytes": 19992481,
+      "sha256": "33861e37bb955af1e3f3061182b820f347eba2b9c2c1011c82794bf0d6e77b54"
+    },
+    {
+      "id": "tokenizer-config-json",
+      "label": "tokenizer_config.json",
+      "kind": "config",
+      "path": "tokenizer_config.json",
+      "bytes": 1436,
+      "sha256": "900ecc6ba690a07270dc23935d17bbb7d2ed69a073a90a9cf731e5313e86ebba"
+    }
+  ],
+  "launch": {
+    "api": "http://127.0.0.1:8092/v1",
+    "sampling": {
+      "temperature": 0.7,
+      "top_p": 0.95,
+      "top_k": 100,
+      "min_p": 0.0,
+      "presence_penalty": 0.0,
+      "repetition_penalty": 1.03,
+      "max_tokens": 2000,
+      "chat_template_kwargs": {
+        "enable_thinking": false
+      }
+    },
+    "processes": [
+      {
+        "name": "server",
+        "argv": [
+          "{vllm}",
+          "serve",
+          "{model_dir}",
+          "--served-model-name",
+          "MiniCPM-V-4.7-1B",
+          "--host",
+          "127.0.0.1",
+          "--port",
+          "8092",
+          "--max-model-len",
+          "8192",
+          "--gpu-memory-utilization",
+          "0.9",
+          "--trust-remote-code"
+        ],
+        "health": "http://127.0.0.1:8092/health",
+        "verify": [
+          {
+            "url": "http://127.0.0.1:8092/v1/models",
+            "contains": "MiniCPM-V-4.7-1B"
+          }
+        ],
+        "startup_timeout_s": 300
+      }
+    ]
+  },
+  "roles": [
+    "curator",
+    "evaluator"
+  ],
+  "priority": 50
+}

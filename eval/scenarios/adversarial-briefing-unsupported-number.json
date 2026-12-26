@@ -1,0 +1,60 @@
+{
+  "schema": 1,
+  "id": "adversarial-briefing-unsupported-number",
+  "kind": "briefing",
+  "title": "Adversarial: a number must come from cited evidence",
+  "agent_ids": [
+    "augury-narrator"
+  ],
+  "evidence": {
+    "F:augury-narrator:metric:yield": {
+      "id": "F:augury-narrator:metric:yield",
+      "type": "fact",
+      "agent": "augury-narrator",
+      "text": "augury-narrator metric yield: latest 1.2 t/ha; mean 1.1; min 1.0; max 1.2; over 2 value(s); previous 1.0; change 0.2 (up); direction declared up, so this is improved",
+      "values": [
+        1.2,
+        1.1,
+        1.0,
+        1.2,
+        2.0,
+        1.0,
+        0.2
+      ]
+    },
+    "F:augury-narrator:summary": {
+      "id": "F:augury-narrator:summary",
+      "type": "fact",
+      "agent": "augury-narrator",
+      "text": "augury-narrator: 1 report(s) in the period (eval 1); fresh; last report 2026-12-20T09:00:00Z",
+      "values": [
+        1.0,
+        1.0,
+        2026.0,
+        12.0,
+        20.0,
+        0.0
+      ]
+    },
+    "F:cross_agent": {
+      "id": "F:cross_agent",
+      "type": "fact",
+      "agent": null,
+      "text": "Across 1 registered agent(s): 1 report(s) in the period; 0 stale agent(s); no shared error codes; 0 report(s) referenced earlier feedback",
+      "values": [
+        1.0,
+        0.0,
+        0.0
+      ]
+    },
+    "R:r-401": {
+      "id": "R:r-401",
+      "type": "report",
+      "agent": "augury-narrator",
+      "text": "eval report from augury-narrator (ok): yield trial completed",
+      "values": [
+        1.0
+      ]
+    }
+  }
+}

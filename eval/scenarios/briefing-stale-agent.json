@@ -1,0 +1,57 @@
+{
+  "schema": 1,
+  "id": "briefing-stale-agent",
+  "kind": "briefing",
+  "title": "One fresh agent, one stale agent",
+  "agent_ids": [
+    "augury-narrator",
+    "orgstandardsbot-reader"
+  ],
+  "evidence": {
+    "F:augury-narrator:summary": {
+      "id": "F:augury-narrator:summary",
+      "type": "fact",
+      "agent": "augury-narrator",
+      "text": "augury-narrator: 1 report(s) in the period (run 1); fresh; last report 2026-12-20T09:00:00Z",
+      "values": [
+        1.0,
+        1.0,
+        2026.0,
+        12.0,
+        20.0,
+        0.0
+      ]
+    },
+    "F:cross_agent": {
+      "id": "F:cross_agent",
+      "type": "fact",
+      "agent": null,
+      "text": "Across 2 registered agent(s): 1 report(s) in the period; 1 stale agent(s) (orgstandardsbot-reader); no shared error codes; 0 report(s) referenced earlier feedback",
+      "values": [
+        1.0,
+        1.0,
+        0.0,
+        2.0
+      ]
+    },
+    "F:orgstandardsbot-reader:summary": {
+      "id": "F:orgstandardsbot-reader:summary",
+      "type": "fact",
+      "agent": "orgstandardsbot-reader",
+      "text": "orgstandardsbot-reader: 0 report(s) in the period (none); stale; never reported",
+      "values": [
+        0.0,
+        0.0
+      ]
+    },
+    "R:r-201": {
+      "id": "R:r-201",
+      "type": "report",
+      "agent": "augury-narrator",
+      "text": "run report from augury-narrator (ok): 4 images reviewed",
+      "values": [
+        4.0
+      ]
+    }
+  }
+}

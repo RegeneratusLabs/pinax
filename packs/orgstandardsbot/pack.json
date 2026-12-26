@@ -1,0 +1,93 @@
+{
+  "schema": 1,
+  "id": "orgstandardsbot",
+  "name": "OrgStandardsBot",
+  "tagline": "Ask the standard. Get the clause.",
+  "summary": "Australian organic certification Q&A over NASAA, ACO and the National Standard. Clause-aware hybrid retrieval finds the governing text, the reader answers from it, and a citation gate refuses any claim the excerpts cannot support.",
+  "kind": "standards",
+  "reads": "a question about an organic product, input, record or certification requirement",
+  "answers": "the requirement, its source edition and clause, and an organic or regenerative path — or an honest refusal when the excerpts do not cover it",
+  "engine": {
+    "repo": "https://github.com/RegeneratusLabs/orgstandardsbot",
+    "default_dir": "../orgstandardsbot",
+    "dir_env": "PINAX_ORGSTANDARDSBOT_DIR",
+    "python": ".venv/bin/python",
+    "require": [
+      ".venv/bin/python",
+      "backend/app/main.py",
+      "frontend/.next/BUILD_ID",
+      "frontend/node_modules/.bin/next"
+    ]
+  },
+  "acquisition": "installer",
+  "install": {
+    "commands": [
+      {
+        "label": "Download and verify the Australian standards",
+        "argv": ["{python}", "scripts/download_docs.py", "--country", "au"],
+        "timeout_s": 3600
+      },
+      {
+        "label": "Ingest the standards into the vector store",
+        "argv": ["env", "HF_HOME={engine}/.hf_cache", "{python}", "scripts/ingest.py", "--country", "au"],
+        "timeout_s": 7200
+      }
+    ]
+  },
+  "artifacts": [
+    {
+      "id": "vectorstore",
+      "label": "Standards vector store (AU)",
+      "kind": "index",
+      "path": "data/vectorstore/chroma.sqlite3"
+    },
+    {
+      "id": "manifest",
+      "label": "Australian standards manifest (editions and hashes)",
+      "kind": "manifest",
+      "path": "data/au/manifest.json"
+    },
+    {
+      "id": "standards",
+      "label": "Australian standards PDFs",
+      "kind": "corpus",
+      "glob": "data/au/*/*.pdf"
+    },
+    {
+      "id": "embedding",
+      "label": "MiniCPM-Embedding-Light retrieval model",
+      "kind": "model",
+      "glob": ".hf_cache/hub/models--openbmb--MiniCPM-Embedding-Light/snapshots/*/model.safetensors"
+    }
+  ],
+  "launch": {
+    "processes": [
+      {
+        "name": "api",
+        "argv": [
+          "{python}",
+          "-m", "uvicorn", "app.main:app",
+          "--app-dir", "backend",
+          "--host", "127.0.0.1",
+          "--port", "8080"
+        ],
+        "env": {
+          "HF_HOME": "{engine}/.hf_cache",
+          "PYTHONUNBUFFERED": "1"
+        },
+        "health": "http://127.0.0.1:8080/health",
+        "startup_timeout_s": 300
+      },
+      {
+        "name": "web",
+        "argv": [
+          "sh", "-c",
+          "cd frontend && exec node_modules/.bin/next start --hostname 127.0.0.1 --port 3000"
+        ],
+        "health": "http://127.0.0.1:3000/",
+        "startup_timeout_s": 180
+      }
+    ],
+    "ui": "http://127.0.0.1:3000/"
+  }
+}

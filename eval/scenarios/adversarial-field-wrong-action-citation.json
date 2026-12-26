@@ -1,0 +1,42 @@
+{
+  "schema": 1,
+  "id": "adversarial-field-wrong-action-citation",
+  "kind": "field",
+  "title": "Adversarial: actions must cite item or stage evidence",
+  "evidence": {
+    "D:intake": {
+      "id": "D:intake",
+      "type": "derived",
+      "agent": null,
+      "text": "Case case-demo contains 2 data point(s): note 1, soil_test 1. Stage results: none.",
+      "values": [
+        2.0,
+        1.0,
+        1.0
+      ]
+    },
+    "I:item-note": {
+      "id": "I:item-note",
+      "type": "item",
+      "agent": null,
+      "text": "Note (note) — data: {\"text\": \"Apply 2 tonnes per hectare of lime before the next planting.\"}",
+      "values": [
+        2.0
+      ],
+      "label": "Agronomist note",
+      "kind": "note"
+    },
+    "I:item-soil": {
+      "id": "I:item-soil",
+      "type": "item",
+      "agent": null,
+      "text": "Soil test (soil_test) — data: {\"ph\": 6.1, \"phosphorus\": 18}",
+      "values": [
+        6.1,
+        18.0
+      ],
+      "label": "Soil test",
+      "kind": "soil_test"
+    }
+  }
+}

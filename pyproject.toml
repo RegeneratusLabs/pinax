@@ -1,0 +1,33 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "pinax"
+version = "0.1.0"
+description = "A local shell, model harness and fieldbook for regenerative-agriculture capability packs"
+readme = "README.md"
+requires-python = ">=3.10"
+authors = [{ name = "Regeneratus Labs" }]
+license = { file = "LICENSE" }
+keywords = ["agronomy", "fieldbook", "local-first", "minicpm", "model-harness", "regenerative-agriculture"]
+classifiers = [
+    "License :: OSI Approved :: Apache Software License",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.12",
+]
+dependencies = []
+
+[project.scripts]
+pinax = "pinax.server:main"
+
+[project.urls]
+Homepage = "https://github.com/RegeneratusLabs/pinax"
+Repository = "https://github.com/RegeneratusLabs/pinax"
+Issues = "https://github.com/RegeneratusLabs/pinax/issues"
+Changelog = "https://github.com/RegeneratusLabs/pinax/blob/main/CHANGELOG.md"
+
+[tool.setuptools]
+packages = ["pinax"]

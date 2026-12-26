@@ -1,0 +1,38 @@
+{
+  "schema": 1,
+  "id": "field-stage-caveats",
+  "kind": "field",
+  "title": "Stage result with caveats",
+  "evidence": {
+    "D:intake": {
+      "id": "D:intake",
+      "type": "derived",
+      "agent": null,
+      "text": "Case case-demo contains 1 data point(s): leaf_photo 1. Stage results: Leaf diagnosis: partial.",
+      "values": [
+        1.0,
+        1.0
+      ]
+    },
+    "I:item-leaf": {
+      "id": "I:item-leaf",
+      "type": "item",
+      "agent": null,
+      "text": "Leaf photo (leaf_photo) — files: leaf.jpg (image/jpeg, 2048 bytes)",
+      "values": [
+        2048.0
+      ],
+      "label": "Leaf photo",
+      "kind": "leaf_photo"
+    },
+    "S:run-001": {
+      "id": "S:run-001",
+      "type": "stage",
+      "agent": "phyllomancy-vision",
+      "text": "Leaf diagnosis by phyllomancy-vision — partial. Leaf shows a pattern, not a cause; confirm with a soil test and check new growth. | Finding: interveinal pattern consistent with several deficiencies",
+      "values": [],
+      "status": "partial",
+      "run_id": "run-001"
+    }
+  }
+}

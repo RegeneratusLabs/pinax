@@ -1,0 +1,26 @@
+{
+  "schema": 1,
+  "id": "augury-narrator",
+  "name": "AUGURY narrator",
+  "description": "Narrates curated weed-indicator rows with a verifier.",
+  "pack": "augury",
+  "model": {
+    "family": "minicpm-v",
+    "name": "AUGURY 3 VL",
+    "version": "3.1.0",
+    "quantization": "Q4_K_M",
+    "runtime": "llama.cpp"
+  },
+  "metrics": {
+    "latency_s": {"unit": "seconds", "direction": "down"}
+  },
+  "tags": ["vision", "weed", "soil-indicators"],
+  "stage": {
+    "id": "weed-reading",
+    "name": "Weed reading",
+    "accepts": ["weed_photo"],
+    "order": 10,
+    "handler": "augury.read",
+    "bundle": {"pack": "augury", "memory_mb": 4096}
+  }
+}

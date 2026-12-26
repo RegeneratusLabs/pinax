@@ -1,0 +1,28 @@
+{
+  "schema": 1,
+  "id": "minicpm5-15b-a2-5b",
+  "name": "MiniCPM5-15B-A2.5B",
+  "family": "minicpm5",
+  "served_as": "MiniCPM5-15B-A2.5B",
+  "version": "15B-A2.5B",
+  "roles": [
+    "curator",
+    "evaluator"
+  ],
+  "priority": 300,
+  "provider": {
+    "type": "openai-compatible",
+    "base_url": "https://api.modelbest.ai/v1",
+    "served_as": "MiniCPM5-15B-A2.5B",
+    "api_key_env": "PINAX_MODELBEST_API_KEY",
+    "sampling": {
+      "temperature": 0.2,
+      "top_p": 0.95,
+      "min_p": 0.0,
+      "max_tokens": 1800,
+      "chat_template_kwargs": {
+        "enable_thinking": false
+      }
+    }
+  }
+}

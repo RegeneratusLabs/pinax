@@ -1,0 +1,412 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Pinax — Πίναξ</title>
+<meta name="description" content="Pinax — a local field shell for regenerative-agriculture capability packs.">
+<meta name="theme-color" content="#10231a">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="/theme/fonts/instrument-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/theme/fonts/fraunces-latin-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/theme/fonts.css">
+<link rel="stylesheet" href="/theme/theme.css">
+<link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+<div class="app">
+  <aside class="rail" aria-label="Navigation">
+    <a class="brand" href="#/" aria-label="Pinax shelf">
+      <svg class="brand-mark" viewBox="0 0 44 44" aria-hidden="true">
+        <circle cx="22" cy="22" r="20.4" fill="none" stroke="currentColor" stroke-width="1.1" opacity=".38"/>
+        <circle cx="22" cy="22" r="16.6" fill="none" stroke="currentColor" stroke-width="1" stroke-dasharray="1 3.6" opacity=".5"/>
+        <path d="M22 35V15" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/>
+        <path d="M22 27.5c-5.6.2-9.5-2.4-11.6-7.3 5.8-.5 10 2 11.6 7.3Z" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"/>
+        <path d="M22 22.5c4.4.1 7.6-2 9.4-6.2-4.8-.3-8 1.7-9.4 6.2Z" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"/>
+        <path d="M10.4 20.2c3.6.7 7 2.6 9.6 5.6M31.4 16.3c-3.2.8-6.1 2.5-8.4 5" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" opacity=".65"/>
+        <circle cx="22" cy="22" r="1.4" fill="#c9a56f"/>
+      </svg>
+      <span class="brand-text">
+        <span class="brand-name">Pinax</span>
+        <span class="brand-greek" lang="grc" title="Pinax — Greek for tablet, register or catalogue">Πίναξ</span>
+      </span>
+    </a>
+
+    <nav class="rail-nav" aria-label="Capabilities">
+      <a class="rail-item" id="railShelf" href="#/">
+        <svg viewBox="0 0 20 20" aria-hidden="true"><rect x="3" y="3" width="6" height="6" rx="1.2" fill="none" stroke="currentColor" stroke-width="1.3"/><rect x="11" y="3" width="6" height="6" rx="1.2" fill="none" stroke="currentColor" stroke-width="1.3"/><rect x="3" y="11" width="6" height="6" rx="1.2" fill="none" stroke="currentColor" stroke-width="1.3"/><rect x="11" y="11" width="6" height="6" rx="1.2" fill="none" stroke="currentColor" stroke-width="1.3"/></svg>
+        <span>Shelf</span>
+      </a>
+      <p class="rail-label">Practice</p>
+      <a class="rail-item" id="railCases" href="#/cases">
+        <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 3.5h9.5L16 6v10.5H4Z" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"/><path d="M6.5 9h7M6.5 12h7M6.5 6.5h3" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/></svg>
+        <span>Fieldbook</span>
+      </a>
+      <a class="rail-item" id="railAgents" href="#/agents">
+        <svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="6" cy="7" r="2.2" fill="none" stroke="currentColor" stroke-width="1.3"/><circle cx="14" cy="7" r="2.2" fill="none" stroke="currentColor" stroke-width="1.3"/><path d="M2.5 16c.4-2.4 1.7-3.7 3.5-3.7s3.1 1.3 3.5 3.7M10.5 16c.4-2.4 1.7-3.7 3.5-3.7s3.1 1.3 3.5 3.7" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg>
+        <span>Agents</span>
+      </a>
+      <a class="rail-item" id="railBriefings" href="#/briefings">
+        <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 4h12v12H4Z" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"/><path d="M6.5 7.5h7M6.5 10h7M6.5 12.5h4" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/></svg>
+        <span>Briefings</span>
+      </a>
+      <a class="rail-item" id="railEvaluations" href="#/evaluations">
+        <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 16V4h8l4 4v8Z" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"/><path d="m7 11 2 2 4-4.5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <span>Evaluations</span>
+      </a>
+      <p class="rail-label">Capabilities</p>
+      <div class="rail-list" id="railList"></div>
+    </nav>
+
+    <div class="rail-foot">
+      <div class="local"><span class="dot" aria-hidden="true"></span><span>Local-first</span></div>
+      <p class="rail-note">No account. Models stay on this machine unless you enable a remote provider.</p>
+    </div>
+  </aside>
+
+  <main class="stage">
+    <header class="topbar">
+      <div class="top-left">
+        <a class="back" id="backBtn" href="#/" aria-label="Back to the shelf" hidden>
+          <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M12 4.5 6.5 10l5.5 5.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </a>
+        <span class="top-title" id="topTitle">Shelf</span>
+      </div>
+      <div class="top-right" id="topActions"></div>
+    </header>
+
+    <div class="scroll" id="scroll">
+      <div class="slot-bar" id="slotBar" hidden>
+        <span class="slot-dot" aria-hidden="true"></span>
+        <span class="slot-text" id="slotText"></span>
+        <button class="btn btn-ghost btn-sm" id="slotCancel" type="button" hidden>Cancel queued job</button>
+      </div>
+      <section class="view shelf" id="shelfView" aria-label="Shelf">
+        <header class="hero">
+          <div class="hero-copy">
+            <p class="eyebrow"><span class="rule" aria-hidden="true"></span>A field manual that reads back</p>
+            <h1>One field.<br><em>Many readers.</em></h1>
+            <p class="lede">Pinax holds independent readers for the land. Each capability is a pack — its model, its knowledge, its way of seeing — kept on this machine and brought in only when you ask.</p>
+            <div class="stats" aria-label="At a glance">
+              <div class="stat"><b id="statCaps">—</b><span>readers</span></div>
+              <div class="stat"><b id="statActive">—</b><span>active</span></div>
+              <div class="stat"><b id="statDisk">—</b><span>on disk</span></div>
+              <div class="stat"><b>local</b><span>first</span></div>
+            </div>
+          </div>
+          <div class="hero-art" aria-hidden="true">
+            <svg class="seal" viewBox="0 0 440 440" role="presentation">
+              <defs>
+                <radialGradient id="sealGlow" cx="50%" cy="46%" r="56%">
+                  <stop offset="0%" stop-color="#b3894f" stop-opacity=".16"/>
+                  <stop offset="100%" stop-color="#b3894f" stop-opacity="0"/>
+                </radialGradient>
+              </defs>
+              <circle cx="220" cy="220" r="214" fill="url(#sealGlow)"/>
+              <g class="seal-ticks">
+                <circle cx="220" cy="220" r="188" fill="none" stroke="currentColor" stroke-opacity=".3" stroke-width="1"/>
+                <circle cx="220" cy="220" r="181" fill="none" stroke="currentColor" stroke-opacity=".3" stroke-width="5" stroke-dasharray="1 10"/>
+              </g>
+              <circle cx="220" cy="220" r="148" fill="none" stroke="currentColor" stroke-opacity=".16" stroke-width="1"/>
+              <circle cx="220" cy="220" r="140" fill="none" stroke="currentColor" stroke-opacity=".14" stroke-width="1" stroke-dasharray="2 7"/>
+              <g fill="#b3894f" opacity=".85">
+                <path d="M220 19l4 7-4 7-4-7z"/><path d="M220 407l4 6-4 7-4-7z"/>
+                <path d="M19 220l7-4 7 4-7 4z"/><path d="M407 220l6-4 7 4-7 4z"/>
+              </g>
+              <g transform="translate(220 228)" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M0 46V-36" stroke-width="1.6"/>
+                <path d="M0 30C-22 30-46 18-66-6-38-12-12 0 0 30Z" stroke-width="1.8" fill="currentColor" fill-opacity=".06"/>
+                <path d="M0 22C22 22 46 10 66-14 38-20 12-8 0 22Z" stroke-width="1.8" fill="currentColor" fill-opacity=".06"/>
+                <path d="M0 12C-20 10-38 0-52-16M0 2C18 0 34-8 48-24" stroke-width="1" opacity=".55"/>
+                <path d="M0 46C-10 54-24 56-34 50M0 46C10 54 24 56 34 50" stroke-width="1.4" opacity=".7"/>
+                <circle cx="0" cy="-40" r="2.2" fill="#b3894f" stroke="none"/>
+              </g>
+              <g fill="currentColor" font-family="'Instrument Sans',sans-serif" font-size="9.5" letter-spacing="2.6" text-anchor="middle" opacity=".55">
+                <text x="220" y="66">MODEL</text>
+                <text x="220" y="386">READER</text>
+                <text x="392" y="225" transform="rotate(90 392 225)">KNOWLEDGE</text>
+                <text x="48" y="225" transform="rotate(-90 48 225)">LOCAL</text>
+              </g>
+            </svg>
+          </div>
+        </header>
+
+        <section class="shelf-section" aria-labelledby="shelfTitle">
+          <div class="section-head">
+            <div>
+              <p class="eyebrow">The shelf</p>
+              <h2 id="shelfTitle">Capabilities</h2>
+            </div>
+            <p class="section-note">Each is a self-contained reader. Download one once; it stays here. A card goes live only when its model is actually on disk.</p>
+          </div>
+          <div class="cards" id="cards">
+            <div class="skeleton" aria-hidden="true"></div>
+            <div class="skeleton" aria-hidden="true"></div>
+          </div>
+        </section>
+
+        <section class="how" aria-labelledby="howTitle">
+          <div class="how-copy">
+            <p class="eyebrow"><span class="rule" aria-hidden="true"></span>How a pack works</p>
+            <h2 id="howTitle">A manifest,<br><em>not a mystery.</em></h2>
+            <p>Every capability declares exactly what it needs. Pinax fetches that — like fetching a book from the stacks — then verifies each file and lights the card when the pack is complete.</p>
+          </div>
+          <ol class="steps">
+            <li><span class="step-no">01</span><div><h3>Declared</h3><p>Engine, files, sizes, hashes, launch command and page — all in one <code>pack.json</code>.</p></div></li>
+            <li><span class="step-no">02</span><div><h3>Fetched, then checked</h3><p>Downloads land in a <code>.part</code> file, resume if interrupted, and must match their size and sha256 before they are put in place.</p></div></li>
+            <li><span class="step-no">03</span><div><h3>Present means live</h3><p>The card switches on only when every required file is on disk. Nothing downloads in the background.</p></div></li>
+          </ol>
+        </section>
+
+        <footer class="page-foot">
+          <span class="foot-brand">Pinax</span>
+          <p>Indicators and hypotheses only — never a prescription. A photograph shows a pattern, not a cause. Model packs and their knowledge bases carry their own licences.</p>
+        </footer>
+      </section>
+
+      <section class="view reader" id="readerView" hidden aria-label="Capability">
+        <div class="reader-shell">
+          <div class="reader-loading" id="readerLoading" hidden><span class="spinner" aria-hidden="true"></span>Opening reader…</div>
+          <iframe id="readerFrame" title="Capability" src="about:blank"></iframe>
+        </div>
+      </section>
+
+      <section class="view workspace" id="casesView" hidden aria-label="Fieldbook">
+        <header class="ws-head">
+          <div>
+            <p class="eyebrow"><span class="rule" aria-hidden="true"></span>The fieldbook</p>
+            <h1>Cases</h1>
+            <p class="lede">Collect everything about one patch of ground in one place — photos, soil tests, weather, satellite readings and notes. The local models work through it in stages, one at a time.</p>
+          </div>
+          <button class="btn btn-primary" type="button" data-action="toggle-new-case">New case</button>
+        </header>
+        <form class="panel form-grid" id="newCaseForm" hidden>
+          <label class="field"><span>Title</span><input name="title" required maxlength="160" placeholder="North paddock — late summer"></label>
+          <label class="field"><span>Grower / client</span><input name="grower" maxlength="120"></label>
+          <label class="field"><span>Site</span><input name="site" maxlength="160" placeholder="Block 2, north fence"></label>
+          <label class="field"><span>Crop</span><input name="crop" maxlength="80" placeholder="tomato"></label>
+          <label class="field"><span>Latitude</span><input name="lat" type="number" step="any" min="-90" max="90"></label>
+          <label class="field"><span>Longitude</span><input name="lon" type="number" step="any" min="-180" max="180"></label>
+          <label class="field wide"><span>Notes</span><textarea name="notes" rows="3" maxlength="2000"></textarea></label>
+          <div class="form-actions wide"><button class="btn btn-primary" type="submit">Create case</button><button class="btn btn-ghost" type="button" data-action="toggle-new-case">Cancel</button></div>
+        </form>
+        <div class="card-list" id="caseList"></div>
+      </section>
+
+      <section class="view workspace" id="caseView" hidden aria-label="Case">
+        <p class="crumb"><a href="#/cases">← Fieldbook</a></p>
+        <header class="ws-head">
+          <div>
+            <p class="eyebrow">Case</p>
+            <h1 id="caseTitle">—</h1>
+            <p class="ws-meta" id="caseMeta"></p>
+          </div>
+          <div class="head-side"><span class="badge" id="caseStatus"></span></div>
+        </header>
+        <div class="case-grid">
+          <section class="panel">
+            <div class="sec-head"><h3>Data points</h3><span class="sec-meta" id="caseItemCount"></span></div>
+            <div id="caseItems" class="item-list"></div>
+            <details class="add-item" id="addItemPanel">
+              <summary>Add a data point</summary>
+              <form id="itemForm" class="form-grid">
+                <label class="field"><span>Kind</span>
+                  <select id="itemKind" name="kind">
+                    <option value="weed_photo">Weed photo</option>
+                    <option value="leaf_photo">Leaf photo</option>
+                    <option value="soil_test">Soil test</option>
+                    <option value="weather">Weather</option>
+                    <option value="satellite">Satellite</option>
+                    <option value="note">Note</option>
+                    <option value="question">Standards question</option>
+                  </select>
+                </label>
+                <label class="field"><span>Label</span><input name="label" maxlength="120" placeholder="Optional"></label>
+                <div id="itemKindFields" class="form-grid wide"></div>
+                <label class="field wide" id="itemFileField"><span>File <em id="itemFileHint"></em></span><input type="file" id="itemFile"></label>
+                <label class="field wide"><span>Notes</span><textarea name="notes" rows="2" maxlength="2000"></textarea></label>
+                <div class="form-actions wide"><button class="btn btn-primary" type="submit">Add data point</button></div>
+              </form>
+            </details>
+          </section>
+
+          <section class="panel">
+            <div class="sec-head">
+              <h3>Analysis stages</h3>
+              <div class="row-actions">
+                <button class="btn btn-primary btn-sm" id="runCaseBtn" type="button" data-action="run-case">Run analysis</button>
+                <button class="btn btn-ghost btn-sm" id="cancelCaseBtn" type="button" data-action="cancel-case">Cancel run</button>
+              </div>
+            </div>
+            <p class="panel-note">Stages run one at a time. Pinax stops any open reader before starting a model and unloads it when the stage ends.</p>
+            <div id="caseStages" class="stage-list"></div>
+          </section>
+        </div>
+        <section class="panel">
+          <div class="sec-head"><h3>Stage results</h3><span class="sec-meta" id="caseResultMeta"></span></div>
+          <div id="caseResults"></div>
+        </section>
+        <section class="panel">
+          <div class="sec-head"><h3>Field report</h3></div>
+          <div id="caseReport"></div>
+        </section>
+        <section class="panel" aria-labelledby="caseEvaluationHeading">
+          <div class="sec-head"><h3 id="caseEvaluationHeading">Evaluation</h3><span class="sec-meta" id="caseEvaluationMeta"></span></div>
+          <p class="panel-note">Deterministic metrics are always computed. A model review is optional, must cite the target evidence, and is marked as self-review when the evaluator is the same model that wrote the target.</p>
+          <div id="caseEvaluations"></div>
+        </section>
+      </section>
+
+      <section class="view workspace" id="agentsView" hidden aria-label="Agents">
+        <header class="ws-head">
+          <div>
+            <p class="eyebrow"><span class="rule" aria-hidden="true"></span>The reporting harness</p>
+            <h1>Agents</h1>
+            <p class="lede">Every small model reports its runs and evaluations here. The first-pick MiniCPM curator turns those reports into a fleet briefing with feedback that cites the evidence behind it.</p>
+          </div>
+          <div class="row-actions"><button class="btn btn-ghost" type="button" data-action="reload-agents">Reload agents</button></div>
+        </header>
+        <div class="panel" id="harnessStatus"></div>
+        <div class="card-list" id="agentList"></div>
+      </section>
+
+      <section class="view workspace" id="agentView" hidden aria-label="Agent">
+        <p class="crumb"><a href="#/agents">← Agents</a></p>
+        <header class="ws-head">
+          <div>
+            <p class="eyebrow">Agent</p>
+            <h1 id="agentTitle">—</h1>
+            <p class="ws-meta" id="agentMeta"></p>
+          </div>
+          <div class="head-side"><span class="badge" id="agentStatus"></span></div>
+        </header>
+        <section class="panel"><div class="sec-head"><h3>Reports</h3></div><div id="agentReports"></div></section>
+        <section class="panel"><div class="sec-head"><h3>Feedback</h3></div><div id="agentFeedback"></div></section>
+      </section>
+
+      <section class="view workspace" id="briefingsView" hidden aria-label="Briefings">
+        <header class="ws-head">
+          <div>
+            <p class="eyebrow"><span class="rule" aria-hidden="true"></span>Fleet briefings</p>
+            <h1>Briefings</h1>
+            <p class="lede">A briefing computes the numbers first, then asks the curator to explain them. Every sentence it writes must cite evidence; if the curator is unavailable you still get the computed facts.</p>
+          </div>
+          <form class="inline-form" id="briefingForm">
+            <label class="field"><span>Period</span>
+              <select id="briefingPeriod">
+                <option value="7">Last 7 days</option>
+                <option value="30">Last 30 days</option>
+                <option value="all">All reports</option>
+              </select>
+            </label>
+            <button class="btn btn-primary" type="submit">Generate briefing</button>
+          </form>
+        </header>
+        <div class="card-list" id="briefingList"></div>
+      </section>
+
+      <section class="view workspace" id="briefingView" hidden aria-label="Briefing">
+        <p class="crumb"><a href="#/briefings">← Briefings</a></p>
+        <header class="ws-head">
+          <div>
+            <p class="eyebrow">Briefing</p>
+            <h1 id="briefingTitle">—</h1>
+            <p class="ws-meta" id="briefingMeta"></p>
+          </div>
+          <div class="head-side"><span class="badge" id="briefingStatus"></span></div>
+        </header>
+        <div id="briefingDetail"></div>
+        <section class="panel" aria-labelledby="briefingEvaluationHeading">
+          <div class="sec-head"><h3 id="briefingEvaluationHeading">Evaluation</h3><span class="sec-meta" id="briefingEvaluationMeta"></span></div>
+          <p class="panel-note">Deterministic metrics are always computed. A model review is optional, must cite the target evidence, and is marked as self-review when the evaluator is the same model that wrote the target.</p>
+          <div id="briefingEvaluations"></div>
+        </section>
+      </section>
+
+      <section class="view workspace" id="evaluationsView" hidden aria-label="Evaluations">
+        <header class="ws-head">
+          <div>
+            <p class="eyebrow"><span class="rule" aria-hidden="true"></span>The evaluation loop</p>
+            <h1>Evaluations</h1>
+            <p class="lede">An evaluation scores a briefing or field report against its own evidence packet. Deterministic metrics are always present; a model review is optional and never invented.</p>
+          </div>
+        </header>
+        <div class="card-list" id="evaluationList"></div>
+      </section>
+
+      <section class="view workspace" id="evaluationView" hidden aria-label="Evaluation">
+        <p class="crumb"><a href="#/evaluations">← Evaluations</a></p>
+        <header class="ws-head">
+          <div>
+            <p class="eyebrow">Evaluation</p>
+            <h1 id="evaluationTitle">—</h1>
+            <p class="ws-meta" id="evaluationMeta"></p>
+          </div>
+          <div class="head-side"><span class="badge" id="evaluationStatus"></span></div>
+        </header>
+        <div id="evaluationDetail"></div>
+      </section>
+    </div>
+  </main>
+</div>
+
+<dialog class="pack-dialog" id="packDialog" aria-labelledby="packTitle">
+  <div class="pack">
+    <header class="pack-head">
+      <div>
+        <p class="eyebrow" data-role="packKind">Model pack</p>
+        <h2 id="packTitle" data-role="packName"></h2>
+        <p class="pack-tag" data-role="packTag"></p>
+      </div>
+      <button class="iconbtn" id="packClose" type="button" aria-label="Close model pack">
+        <svg viewBox="0 0 20 20" aria-hidden="true"><path d="m5 5 10 10M15 5 5 15" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+      </button>
+    </header>
+    <div class="pack-body">
+      <div class="pack-overview">
+        <span class="badge" data-role="packState"></span>
+        <p class="pack-note" data-role="packNote"></p>
+      </div>
+      <div class="job" data-role="packJob" hidden>
+        <div class="job-line"><span class="msg" data-role="packJobMsg"></span><span class="mono" data-role="packJobPct"></span></div>
+        <div class="bar" data-role="packBar"><i data-role="packJobBar"></i></div>
+        <div class="joblog" data-role="packLogWrap" hidden>
+          <span class="joblog-label">Output</span>
+          <pre data-role="packLog"></pre>
+        </div>
+      </div>
+      <div class="pack-section">
+        <div class="sec-head">
+          <h3>Files</h3>
+          <span class="sec-meta" data-role="packMeta"></span>
+        </div>
+        <ul class="artifacts" data-role="packArtifacts"></ul>
+      </div>
+      <div class="pack-section">
+        <div class="sec-head">
+          <h3>What it reads</h3>
+        </div>
+        <dl class="pack-facts">
+          <div><dt>Reads</dt><dd data-role="packReads"></dd></div>
+          <div><dt>Answers</dt><dd data-role="packAnswers"></dd></div>
+        </dl>
+      </div>
+      <div class="notice" data-role="packEngine" hidden></div>
+      <p class="verify">
+        <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2.5 16 5v4.6c0 3.6-2.4 6.3-6 7.9-3.6-1.6-6-4.3-6-7.9V5l6-2.5Z" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"/><path d="m7.3 10 1.9 1.9 3.5-3.6" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <span>Each file is checked against its sha256 on install, and again before activation.</span>
+      </p>
+      <div class="pack-actions" data-role="packActions"></div>
+    </div>
+    <footer class="pack-foot">
+      <a data-role="packRepo" href="#" target="_blank" rel="noopener">Engine repository ↗</a>
+      <span>Pinax · local shell</span>
+    </footer>
+  </div>
+</dialog>
+
+<div class="offline" id="offline" role="status" hidden>Hub unreachable — retrying…</div>
+<div class="toast" id="toast" role="status" hidden></div>
+<script src="/app.js"></script>
+</body>
+</html>

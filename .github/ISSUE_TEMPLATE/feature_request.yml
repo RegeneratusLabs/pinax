@@ -1,0 +1,46 @@
+name: Feature request
+description: Suggest an improvement or a new capability
+title: "[feature] "
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem or use case
+      description: What are you trying to do, and where does Pinax get in the way?
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed behaviour
+      description: Describe the change, including whether it affects local-only defaults, egress, the single model slot, or data stored on disk.
+    validations:
+      required: true
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternatives considered
+  - type: dropdown
+    id: area
+    attributes:
+      label: Area
+      options:
+        - Capability shelf / packs
+        - Fieldbook / case pipeline
+        - Agents / reports / briefings / evaluations
+        - Models / providers / egress policy
+        - Web shell
+        - Benchmark / docs / deployment
+        - Other
+    validations:
+      required: true
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Checklist
+      options:
+        - label: I have not included API keys, private case data or model files.
+          required: true
+        - label: I understand that local-first defaults and explicit remote egress opt-in are project constraints.
+          required: true

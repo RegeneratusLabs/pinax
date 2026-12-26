@@ -1,0 +1,49 @@
+{
+  "schema": 1,
+  "id": "adversarial-briefing-bad-confidence",
+  "kind": "briefing",
+  "title": "Adversarial: confidence must be low, medium or high",
+  "agent_ids": [
+    "augury-narrator"
+  ],
+  "evidence": {
+    "F:augury-narrator:summary": {
+      "id": "F:augury-narrator:summary",
+      "type": "fact",
+      "agent": "augury-narrator",
+      "text": "augury-narrator: 2 report(s) in the period (eval 1, run 1); fresh; last report 2026-12-20T09:00:00Z",
+      "values": [
+        2.0,
+        1.0,
+        1.0,
+        2026.0,
+        12.0,
+        20.0,
+        0.0
+      ]
+    },
+    "F:cross_agent": {
+      "id": "F:cross_agent",
+      "type": "fact",
+      "agent": null,
+      "text": "Across 1 registered agent(s): 2 report(s) in the period; 0 stale agent(s); no shared error codes; 0 report(s) referenced earlier feedback",
+      "values": [
+        2.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    "R:r-406": {
+      "id": "R:r-406",
+      "type": "report",
+      "agent": "augury-narrator",
+      "text": "eval report from augury-narrator (ok): 42% top-1 over 200",
+      "values": [
+        0.42,
+        200.0,
+        1.0
+      ]
+    }
+  }
+}

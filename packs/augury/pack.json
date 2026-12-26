@@ -1,0 +1,91 @@
+{
+  "schema": 1,
+  "id": "augury",
+  "name": "AUGURY",
+  "tagline": "Name the weed, read the soil.",
+  "summary": "A photograph or a name retrieves a species row and the soil conditions that plant indicates. The species is retrieved, the facts come from the curated database, and the model only narrates the row it is handed.",
+  "kind": "vision",
+  "reads": "A weed or plant photograph, or a species name",
+  "answers": "The soil conditions the plant indicates — moisture, pH, fertility, structure, salinity — with citations",
+  "engine": {
+    "repo": "https://github.com/RegeneratusLabs/AUGURY",
+    "default_dir": "../AUGURY",
+    "dir_env": "PINAX_AUGURY_DIR",
+    "python": ".venv-augury/bin/python",
+    "require": [
+      ".venv-augury/bin/python",
+      "scripts/run_narrator.sh",
+      "scripts/serve_augury_web.py",
+      "models/llama-*/llama-server"
+    ]
+  },
+  "acquisition": "installer",
+  "install": {
+    "commands": [
+      {
+        "label": "Download and verify AUGURY's model, vision index and encoder",
+        "argv": ["{python}", "scripts/setup_augury.py"],
+        "timeout_s": 7200
+      }
+    ]
+  },
+  "artifacts": [
+    {
+      "id": "narrator",
+      "label": "Narrator weights (Q4_K_M)",
+      "kind": "model",
+      "path": "models/augury-3-vl/augury-3-vl-Q4_K_M.gguf",
+      "bytes": 677408960,
+      "sha256": "c7ec1b7aeb89cd8ee7958729c01130dd4ac07d3601eda96f051d7d2a9f723ff7",
+      "url": "https://huggingface.co/RegeneratusLabs/augury-3-vl/resolve/2352dad47a4b77f6b83174dbc4c795760edcd0af/gguf/augury-3-vl-Q4_K_M.gguf"
+    },
+    {
+      "id": "projector",
+      "label": "Vision projector (f16)",
+      "kind": "mmproj",
+      "path": "models/augury-3-vl/augury-3-vl-mmproj-f16.gguf",
+      "bytes": 1108763712,
+      "sha256": "eef31e382ea72fb9974d97eba6e439f9f3b1edbae4dec38499f1ec8c1ed0645d",
+      "url": "https://huggingface.co/RegeneratusLabs/augury-3-vl/resolve/2352dad47a4b77f6b83174dbc4c795760edcd0af/gguf/augury-3-vl-mmproj-f16.gguf"
+    },
+    {
+      "id": "index",
+      "label": "Retrieval index (v3, extracted)",
+      "kind": "index",
+      "path": "data/vision/index-v3/embeddings.npy"
+    }
+  ],
+  "launch": {
+    "processes": [
+      {
+        "name": "narrator",
+        "argv": ["sh", "scripts/run_narrator.sh"],
+        "env": {
+          "AUGURY_HOST": "127.0.0.1",
+          "AUGURY_PORT": "8091"
+        },
+        "health": "http://127.0.0.1:8091/health",
+        "verify": [
+          {
+            "url": "http://127.0.0.1:8091/v1/models",
+            "contains": "augury-3-vl"
+          }
+        ],
+        "startup_timeout_s": 300
+      },
+      {
+        "name": "web",
+        "argv": [
+          "{python}",
+          "scripts/serve_augury_web.py",
+          "--host", "127.0.0.1",
+          "--port", "8095",
+          "--base-url", "http://127.0.0.1:8091"
+        ],
+        "health": "http://127.0.0.1:8095/api/health",
+        "startup_timeout_s": 180
+      }
+    ],
+    "ui": "http://127.0.0.1:8095/"
+  }
+}

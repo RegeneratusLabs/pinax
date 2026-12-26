@@ -1,0 +1,38 @@
+{
+  "schema": 1,
+  "id": "field-refused-stage",
+  "kind": "field",
+  "title": "Refused stage leaves a gap",
+  "evidence": {
+    "D:intake": {
+      "id": "D:intake",
+      "type": "derived",
+      "agent": null,
+      "text": "Case case-demo contains 1 data point(s): weed_photo 1. Stage results: Weed reading: refused.",
+      "values": [
+        1.0,
+        1.0
+      ]
+    },
+    "I:item-photo": {
+      "id": "I:item-photo",
+      "type": "item",
+      "agent": null,
+      "text": "Weed photo (weed_photo) — files: weed.jpg (image/jpeg, 4096 bytes)",
+      "values": [
+        4096.0
+      ],
+      "label": "Weed photo",
+      "kind": "weed_photo"
+    },
+    "S:run-004": {
+      "id": "S:run-004",
+      "type": "stage",
+      "agent": "augury-narrator",
+      "text": "Weed reading by augury-narrator — refused. The photo is too dark to read; no confident identification. | Error: image rejected by photo gate",
+      "values": [],
+      "status": "refused",
+      "run_id": "run-004"
+    }
+  }
+}
