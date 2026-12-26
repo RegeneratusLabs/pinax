@@ -1,6 +1,7 @@
 import ast
 import json
 import os
+import re
 import socket
 import subprocess
 import sys
@@ -38,6 +39,10 @@ def load_toml(text):
         key, value = line.split("=", 1)
         key, value = key.strip(), value.strip()
         if value.startswith(("[", "{")):
+            # TOML inline tables use bare keys (e.g. { file = "LICENSE" });
+            # ast.literal_eval needs them quoted. Only keys immediately after
+            # { or , are converted so string values are untouched.
+            value = re.sub(r'(?<=[{,])\s*([A-Za-z_][A-Za-z0-9_-]*)\s*=', r' "\1":', value)
             parsed = ast.literal_eval(value)
         elif value.startswith('"'):
             parsed = value.strip('"')
@@ -61,6 +66,14 @@ def free_port():
 
 
 class ScaffoldTests(unittest.TestCase):
+    def test_pyproject_metadata_without_tomllib(self):
+        from unittest import mock
+        with mock.patch("tests.test_ops.tomllib", None):
+            data = load_toml((REPO / "pyproject.toml").read_text())
+        self.assertEqual(data["project"]["license"], {"file": "LICENSE"})
+        self.assertEqual(data["project"]["authors"], [{"name": "Regeneratus Labs"}])
+        self.assertIn("License :: OSI Approved :: Apache Software License", data["project"]["classifiers"])
+
     def test_pyproject_metadata(self):
         data = load_toml((REPO / "pyproject.toml").read_text())
         project = data["project"]

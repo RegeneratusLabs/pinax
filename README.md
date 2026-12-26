@@ -405,7 +405,7 @@ Run `./scripts/check` (items 1–4) after any change; CI runs the same command
 on Python 3.10 and 3.12 with Node 20. It needs no model weights, engines or
 API keys.
 
-- `python3 -m unittest discover -s tests -v` — **152 tests** passing on this
+- `python3 -m unittest discover -s tests -v` — **153 tests** passing on this
   checkout: model-policy/egress matrix, grounding issue codes, evaluation
   store/validator/job, benchmark runner with a fake candidate and fake judge,
   evaluation HTTP routes, pipeline/briefing/case behavior, scaffold/backup/

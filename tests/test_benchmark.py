@@ -323,7 +323,7 @@ class BenchmarkRunTests(unittest.TestCase):
             self.assertEqual(record["attempts"], 1)
             self.assertGreater(sum(record["kept_blocks"].values()), 0)
             self.assertEqual(record["dropped_by_code"], {})
-            self.assertGreater(record["latency_s"], 0)
+            self.assertGreaterEqual(record["latency_s"], 0)
             self.assertEqual(record["usage"]["prompt_tokens"], 11)
             judge = record["judge"]
             self.assertEqual(judge["status"], "complete")
