@@ -5,10 +5,11 @@ license: MIT
 ---
 # Soil amendment engine
 
-> **In Pinax:** the `soil.read` stage has already loaded the certificate, checked it
-> and run the engine. Use this skill only to narrate the numbers in the evidence
-> packet. There are no `soil_amendment`, `read_file` or `vision_analyze` tools in a
-> report turn, and an untranscribed scan is refused before it becomes evidence.
+> **Pinax first:** in Pinax the `soil.read` stage has already loaded the certificate,
+> checked it and run the engine. This skill then narrates only the numbers in the
+> soil-reading evidence packet. There are no `soil_amendment`, `read_file` or
+> `vision_analyze` tools in a Pinax report turn, and an untranscribed scan is refused
+> before it becomes evidence.
 
 ## When to Use
 
@@ -18,34 +19,58 @@ license: MIT
 - Someone asks why a rate came out the way it did, or wants a soil test read.
 - Configuring a deployment's product table or target levels.
 
+## Using this skill in another agent harness
+
+The same skill is portable. Pinax needs no tool call because its `soil.read` stage runs
+the engine for the case; another harness reaches the deterministic engine through a
+tool instead. The skill itself never computes.
+
+| Harness | How the deterministic engine is reached |
+|---|---|
+| Pinax | `soil.read` stage (automatic; `agents/soil-reader/agent.json`) |
+| Hermes soil plugin | `soil_amendment` / `soil_test_read` tools (JSON) |
+| Any other harness | a tool or MCP wrapper around `python -m soilengine.cli <coa.csv> --json ...` from [`RegeneratusLabs/soilengine`](https://github.com/RegeneratusLabs/soilengine) |
+
+If the harness has **no engine tool**, do not calculate a program: ask the operator to
+run the engine (or paste its JSON), or refuse the request. See `README.md` in this
+directory for the full engine-tool contract and installation notes.
+
 ## The one rule that matters
 
-**Never calculate these numbers yourself.** The `soil.read` stage has already loaded
-the test and run the engine; narrate what the soil-reading evidence returns. The engine
-does the arithmetic and applies the ceilings. A language model doing this in its head
-gets it wrong, because several of the rules are counter-intuitive and one of them is an
+**Never calculate these numbers yourself.** In Pinax the `soil.read` stage has already
+loaded the test and run the engine; narrate what the soil-reading evidence returns. In
+another harness, call its soilengine tool and narrate only that result. The engine does
+the arithmetic and applies the ceilings. A language model doing this in its head gets
+it wrong, because several of the rules are counter-intuitive and one of them is an
 ordering dependency.
 
 ## Where the numbers come from
 
-The soil stage returns one finding per sample. Its data carries `sample`, `source`,
-`verify`, `rule_codes`, `rule_text`, `program` and `ideal_ppm`, and those values are
-collected into the `S:` evidence. Write the prose only from those values. `rule_text`
-gives the wording behind each rule code; the program lines carry product rates,
-ceilings and `deferred_ppm`. If a number is not in the evidence packet, do not state it.
+In Pinax, the soil stage returns one finding per sample. Its data carries `sample`,
+`source`, `verify`, `rule_codes`, `rule_text`, `program` and `ideal_ppm`, and those
+values are collected into the `S:` evidence. Write prose only from those values.
+`rule_text` gives the wording behind each rule code; the program lines carry product
+rates, ceilings and `deferred_ppm`. If a number is not in the evidence packet, do not
+state it.
+
+In another harness, the engine tool returns JSON per sample: the parsed analysis and
+requirements, a `recommendation` with the amendment program and flags, and (when the
+wrapper provides them, as the Hermes tools do) `rule_codes` and `rule_text`. Quote only
+values that are in that result.
 
 ## When the report is a scan or a photograph
 
 Pinax v1 ingests `.xlsx` and text-layer `.pdf` certificates. A scan or phone photo
 needs operator transcription into the canonical CSV shape before the stage will accept
 it. Without that transcription the item is refused as `vision_unreadable`, and no
-program is computed.
+program is computed. In another harness, use its supported transcription or vision
+route to produce the canonical certificate CSV, then pass that CSV to the engine tool.
 
 - **Never guess a figure from an image.** A figure that cannot be read is a question,
   not a plausible guess.
-- **Say which numbers came from an image.** A transcribed item carries
-  `source: "vision"`; the operator should spot-check those figures (decimal points,
-  thousands separators and `<` signs are what transcription misses).
+- **Say which numbers came from an image.** A Pinax-transcribed item carries
+  `source: "vision"`; otherwise tell the operator which figures were image-transcribed.
+  Decimal points, thousands separators and `<` signs are what transcription misses.
 - **Ask for the missing transcription or values**, not for a different engine or a
   hand-calculated program.
 
@@ -117,7 +142,9 @@ profiles/default.json
 To rebrand or switch supplier: copy the default profile, change the product names and
 analysis percentages under `product_selections` and `max_kg_ha_yr`, add any new
 products to both, and edit `messages.codes`. No code changes. Select it with the
-`profile` value under the agent's `stage.options`.
+`profile` value under the agent's `stage.options` in Pinax, the `profile` setting in
+the Hermes plugin, or `--profile NAME` on the engine CLI. Pass a deployment profile
+name, not a filesystem path chosen by the model.
 
 Profiles are JSON rather than YAML so the package stays dependency-free.
 
@@ -131,6 +158,16 @@ Profiles are JSON rather than YAML so the package stays dependency-free.
 - The rule wording in the shipped profile is generic agronomic text. If a deployment
   supplies wording from its own materials, that text is theirs and belongs in their
   profile.
+
+## What ships with this skill
+
+- `SKILL.md` — this file.
+- `README.md` — installation and engine-tool notes for other agent harnesses.
+- `LICENSE` — MIT; keep it with the skill when copying the directory.
+
+The engine and default profile live in the separate
+[`RegeneratusLabs/soilengine`](https://github.com/RegeneratusLabs/soilengine)
+repository and are not bundled here.
 
 ## What this does not do
 

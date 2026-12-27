@@ -29,6 +29,11 @@ All notable changes to Pinax are recorded here. The project follows a simple
 - **Deterministic stages without a bundle**: `model.family=none` agents and
   stages that omit `bundle`; no model slot is taken, no process starts or stops
   and an open reader is not evicted.
+- **Portable soil skill**: the vendored MIT `soil-amendment-engine` skill is
+  Pinax-first (evidence-packet narration after `soil.read`) and reusable in
+  other agent harnesses. The skill folder and [`skills/README.md`](skills/README.md)
+  document the prose-only boundary, the engine-tool contract (Pinax stage,
+  Hermes tools, or a wrapper around the `soilengine` CLI) and the MIT copies.
 
 ### Fixed
 
@@ -39,10 +44,10 @@ All notable changes to Pinax are recorded here. The project follows a simple
 
 ### Validation
 
-- `./scripts/check` passes with 214 tests when the public `soilengine` checkout
-  is beside the repo (189 with 6 skipped in CI without it), including soil
-  ingest, gate, stage, skill injection, server acceptance and clean-clone boot;
-  compileall/web syntax/diff checks pass.
+- `./scripts/check` passes with 215 tests when the public `soilengine` checkout
+  is beside the repo (190 with 5 skipped in CI without it), including soil
+  ingest, gate, stage, skill injection, server acceptance, clean-clone boot and
+  the portable skill docs; compileall/web syntax/diff checks pass.
 
 ## [0.1.0] — 2026-12-26
 

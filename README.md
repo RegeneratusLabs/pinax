@@ -100,7 +100,10 @@ refused for that case and logged. A deterministic agent carries `"model": {"fami
 "none", ...}` and omits `stage.bundle`; it needs no model slot. The repo ships
 the MIT-licensed soil skill at `skills/soil/soil-amendment-engine/SKILL.md` so
 a clean clone boots all four agents; point `PINAX_SKILLS_DIR` elsewhere to use
-a different tree. See [docs/harness.md](docs/harness.md).
+a different tree. The skill is Pinax-first but portable: its folder includes a
+README for using it in other agent harnesses (with the engine exposed as a
+tool), and [skills/README.md](skills/README.md) documents the tree and limits.
+See [docs/harness.md](docs/harness.md).
 
 A **briefing** is the fleet-level synthesis. Pinax first computes the numbers
 deterministically — report counts, metric changes (only where a metric declares
@@ -433,7 +436,7 @@ Run `./scripts/check` (items 1–4) after any change; CI runs the same command
 on Python 3.10 and 3.12 with Node 20. It needs no model weights, engines or
 API keys.
 
-- `python3 -m unittest discover -s tests -v` — **214 tests** on this checkout
+- `python3 -m unittest discover -s tests -v` — **215 tests** on this checkout
   (engine-dependent soil cases run when `../soilengine` is cloned, and skip in
   CI without it): model-policy/egress matrix, grounding issue codes, evaluation
   store/validator/job, benchmark runner with a fake candidate and fake judge,
@@ -606,7 +609,8 @@ pinax/
     supervisor.py   process start / health / stop, process-group clean-up
   packs/<id>/pack.json     includes packs/soil/ (deterministic soil reader UI)
   agents/<id>/agent.json   includes agents/soil-reader/ with its skill reference
-  skills/soil/soil-amendment-engine/SKILL.md   vendored MIT skill text
+  skills/README.md        skill tree, limits and other-harness reuse
+  skills/soil/soil-amendment-engine/   vendored MIT skill (SKILL.md, README.md, LICENSE)
   models/<id>/model.json   ModelBest testing model + prestaged local vLLM models + 2B GGUF
   clients/pinax_report.py
   scripts/          check and backup-data.sh
