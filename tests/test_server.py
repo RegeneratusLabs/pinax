@@ -281,16 +281,79 @@ class InstallerFlowTests(unittest.TestCase):
 
 class RealManifestTests(unittest.TestCase):
     def test_shipped_packs_are_valid(self):
-        from pinax.packs import load_packs
+        from pinax.packs import load_packs, resolve_pack
 
         root = Path(__file__).resolve().parent.parent
         packs = load_packs(root / "packs")
-        self.assertEqual([p["id"] for p in packs], ["augury", "orgstandardsbot", "phyllomancy"])
+        self.assertEqual([p["id"] for p in packs],
+                         ["augury", "orgstandardsbot", "phyllomancy", "soil"])
         for pack in packs:
+            if pack["id"] == "soil":
+                self.assertEqual(pack["artifacts"], [])
+                self.assertEqual(pack["engine"]["dir_env"], "PINAX_SOIL_DIR")
+                self.assertEqual(pack["engine"]["default_dir"], "../soilengine")
+                self.assertEqual(pack["engine"]["repo"],
+                                 "https://github.com/RegeneratusLabs/soilengine")
+                self.assertNotIn("fallback_dir", pack["engine"])
+                self.assertNotIn("launch", pack)
+                self.assertTrue(pack["ui"])
+                resolved = resolve_pack(pack, root)
+                self.assertEqual(resolved["processes"], [])
+                # CI has no engine checkout; a clone of the public engine beside
+                # this repository makes the pack ready.
+                if (root.parent / "soilengine").is_dir():
+                    self.assertTrue(resolved["engine_present"])
+                    self.assertTrue(resolved["ready"])
+                continue
             self.assertTrue(pack["artifacts"])
             for art in pack["artifacts"]:
                 if art.get("sha256"):
                     self.assertEqual(len(art["sha256"]), 64)
+
+    def test_app_boots_with_shipped_agents_from_the_vendored_skills_tree(self):
+        root = Path(__file__).resolve().parent.parent
+        old = os.environ.pop("PINAX_SKILLS_DIR", None)
+        try:
+            app = App(root)
+            try:
+                self.assertIn("soil-reader", app.agents)
+                self.assertEqual(app.agents["soil-reader"]["stage"]["handler"], "soil.read")
+            finally:
+                app.shutdown()
+        finally:
+            if old is not None:
+                os.environ["PINAX_SKILLS_DIR"] = old
+
+    def test_shipped_soil_agent_manifest_is_valid(self):
+        import os
+        import tempfile
+        from pinax.agents import load_agents
+
+        root = Path(__file__).resolve().parent.parent
+        old = os.environ.get("PINAX_SKILLS_DIR")
+        with tempfile.TemporaryDirectory() as td:
+            skill = Path(td) / "soil" / "soil-amendment-engine" / "SKILL.md"
+            skill.parent.mkdir(parents=True)
+            skill.write_text("# Soil amendment engine\n")
+            os.environ["PINAX_SKILLS_DIR"] = td
+            try:
+                agents = {a["id"]: a for a in load_agents(root / "agents",
+                                                          {"augury", "orgstandardsbot",
+                                                           "phyllomancy", "soil"})}
+            finally:
+                if old is None:
+                    os.environ.pop("PINAX_SKILLS_DIR", None)
+                else:
+                    os.environ["PINAX_SKILLS_DIR"] = old
+        soil = agents["soil-reader"]
+        self.assertEqual(soil["pack"], "soil")
+        self.assertEqual(soil["skill"], "soil/soil-amendment-engine")
+        self.assertEqual(soil["model"]["family"], "none")
+        self.assertEqual(soil["stage"]["handler"], "soil.read")
+        self.assertEqual(soil["stage"]["accepts"], ["soil_test"])
+        self.assertEqual(soil["stage"]["options"],
+                         {"system": "regenerative", "profile": "default"})
+        self.assertNotIn("bundle", soil["stage"])
 
 
 class VerifyFlowTests(unittest.TestCase):
@@ -421,6 +484,77 @@ class HttpSecurityTests(unittest.TestCase):
         status, payload = self.request("GET", "/api/health")
         self.assertEqual(status, 200)
         self.assertEqual(json.loads(payload)["packs"], 1)
+
+
+class ReclaimOrderTests(unittest.TestCase):
+    """A no-process pack must not reclaim a running reader's model slot."""
+
+    def setUp(self):
+        self.tmp = tempfile.TemporaryDirectory()
+        self.root = Path(self.tmp.name)
+        self._write_reader()
+        self._write_no_process_pack()
+        self.app = App(self.root)
+
+    def tearDown(self):
+        self.app.shutdown()
+        self.tmp.cleanup()
+
+    def _write_reader(self):
+        engine = self.root / "reader-engine"
+        engine.mkdir()
+        (engine / "keep.py").write_text("")
+        pack_dir = self.root / "packs/reader"
+        pack_dir.mkdir(parents=True)
+        (pack_dir / "pack.json").write_text(json.dumps({
+            "schema": 1, "id": "reader", "name": "Reader", "tagline": "Test.",
+            "summary": "A running reader for the reclaim test.", "kind": "test",
+            "engine": {"python": sys.executable, "default_dir": "reader-engine",
+                       "require": ["keep.py"]},
+            "acquisition": "download", "artifacts": [],
+            "launch": {
+                "processes": [{
+                    "name": "web",
+                    "argv": [sys.executable, "-c", "import time; time.sleep(60)"],
+                    "startup_timeout_s": 5,
+                }],
+                "ui": "http://127.0.0.1:1/",
+            },
+        }))
+
+    def _write_no_process_pack(self):
+        engine = self.root / "soil-engine"
+        engine.mkdir()
+        (engine / "soilengine").mkdir()
+        (engine / "soilengine/cli.py").write_text("")
+        (engine / "profiles").mkdir()
+        (engine / "profiles/default.json").write_text("{}")
+        pack_dir = self.root / "packs/soil"
+        pack_dir.mkdir(parents=True)
+        (pack_dir / "pack.json").write_text(json.dumps({
+            "schema": 1, "id": "soil", "name": "Soil", "tagline": "Test.",
+            "summary": "A deterministic pack with no processes.", "kind": "analysis",
+            "engine": {"python": "python3", "default_dir": "soil-engine",
+                       "require": ["soilengine/cli.py", "profiles/default.json"]},
+            "acquisition": "download", "artifacts": [], "ui": "/packs/soil/ui.html",
+        }))
+        (pack_dir / "ui.html").write_text("<h1>soil</h1>")
+
+    def test_a_no_process_pack_does_not_stop_a_running_reader(self):
+        self.app.start_bundle({"pack": "reader"})
+        reader = resolve_pack_for(self.app, "reader")
+        self.assertTrue(self.app.supervisor.status(
+            "reader", reader["processes"])[0]["running"])
+
+        self.assertEqual(self.app.start_bundle({"pack": "soil"}), {"pack": "soil"})
+
+        self.assertTrue(self.app.supervisor.status(
+            "reader", reader["processes"])[0]["running"])
+
+
+def resolve_pack_for(app, pack_id):
+    from pinax.packs import resolve_pack
+    return resolve_pack(app.packs[pack_id], app.root)
 
 
 if __name__ == "__main__":

@@ -11,10 +11,12 @@ a promise of dates. See [docs/harness.md](docs/harness.md) and
    Stage MiniCPM-V 4.7 35B-A3B and its optional 1B smaller-box sibling, verify
    vLLM startup and memory use, then publish local benchmark baselines. Local
    remains the default; no remote fallback is automatic.
-2. **Real-world field validation.** Run the three capability stages on more
-   real photos, soil tests and standards questions, capture sanitized
-   evidence packets as scenarios, and collect feedback from farmers and
-   consultants.
+2. **Real-world field validation.** Run the capability stages on more real
+   photos, soil certificates (Excel, text-layer PDF, then transcription), and
+   standards questions, capture sanitized evidence packets as scenarios, and
+   collect feedback from farmers and consultants. The deterministic soil
+   reader and its arithmetic gate are now in place; a vision rung for scans is
+   only a seam.
 3. **Independent evaluation.** Add an independent local judge or a
    human-scored rubric so quality claims are not based on self-review. Keep
    deterministic grounding metrics separate from subjective scores.

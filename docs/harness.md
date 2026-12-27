@@ -147,6 +147,7 @@ You can also install the GGUF manually into `data/models/minicpm5-2b/MiniCPM5-2B
 On a compute-restricted device only one model bundle may be running at a time. Pinax enforces this with one process-wide slot:
 
 - Case stages, briefings and interactive readers all use the same slot. Case jobs and briefings run FIFO on one worker thread; interactive readers acquire the same lock. A remote provider job uses the slot for serialization but starts no local process; an interactive reader already holding the slot is evicted by the queued job, while unrelated local processes are left alone.
+- A stage with no `bundle` (the deterministic soil reader) never enters the slot, starts or stops no process, and does not evict an open reader.
 - Before a stage starts, Pinax stops every other active pack (`data/logs/...` keeps their logs). After the stage, it stops the bundle it started. A model is never left loaded while another stage runs.
 - A reader opened interactively holds the slot until **Stop**, or until a queued analysis needs it. Starting an analysis while a reader is active asks for confirmation in the UI and then queues; starting a reader while a job or another reader holds the slot is refused with `409`. The top status strip shows the current holder and queue.
 - A bundled OrgStandardsBot reader may use two models internally (embedding + reader) but is one bundle for slot purposes. Its loopback Ollama reader gets a `keep_alive: 0` unload after the stage.
@@ -163,7 +164,7 @@ A **case** is one field assessment: title, grower/client, site, crop, optional l
 |---|---|---|
 | `weed_photo` | optional `region` | one JPEG/PNG/WebP |
 | `leaf_photo` | optional `crop`, `answers` (Phyllomancy questionnaire) | one JPEG/PNG/WebP |
-| `soil_test` | numeric lab fields (`ph`, `ec`, `organic_matter`, `nitrate`, `phosphorus`, `potassium`) and `lab` | optional |
+| `soil_test` | `coa_csv` (canonical CSV text), `parameters` (CSV text, rows or named records), or optional descriptive lab fields | optional; the soil stage reads the first file as `.xlsx`, text-layer `.pdf`, or a scan/photo with operator transcription `notes` |
 | `weather` | period, rainfall, temperature summary, source | optional |
 | `satellite` | date, NDVI or other index values, source | optional |
 | `note` | `text` | optional |
@@ -178,9 +179,10 @@ curl -s -X POST http://127.0.0.1:8100/api/cases \
   -H 'Content-Type: application/json' \
   -d '{"title":"North paddock","grower":"Sam","site":"Block 2","crop":"tomato"}'
 
+B64=$(base64 -w0 lab-certificate.xlsx)
 curl -s -X POST http://127.0.0.1:8100/api/cases/$CASE/items \
   -H 'Content-Type: application/json' \
-  -d '{"kind":"soil_test","label":"Lab sample A","data":{"ph":6.4,"ec":0.8}}'
+  -d "{\"kind\":\"soil_test\",\"label\":\"North paddock certificate\",\"files\":[{\"name\":\"lab.xlsx\",\"content_b64\":\"$B64\"}]}"
 
 curl -s -X POST http://127.0.0.1:8100/api/cases/$CASE/run \
   -H 'Content-Type: application/json' -d '{}'
@@ -203,15 +205,33 @@ Stages come from `agents/<id>/agent.json`. An agent can declare one runnable sta
 }
 ```
 
-Built-in handlers call existing engines over loopback:
+An agent may also declare `"skill": "soil/soil-amendment-engine"` (a relative path under the skills tree) and a deterministic stage may omit `bundle`; see the section below.
+
+Built-in handlers call existing engines over loopback, except `soil.read`, which runs the deterministic engine in-process:
 
 | Handler | Pack | Engine API |
 |---|---|---|
 | `augury.read` | `augury` | `POST /api/read` |
 | `phyllomancy.analyze` | `phyllomancy` | `POST /api/analyze` |
 | `orgstandards.query` | `orgstandardsbot` | `POST /api/query` |
+| `soil.read` | `soil` | local `soilengine` import; no model or HTTP |
 
-The planner selects stages whose `accepts` match case items, sorts by `order`, and always appends field synthesis. Soil tests, weather and satellite readings still enter synthesis as evidence even when no dedicated model stage exists. Stage failures are isolated: other stages still run and synthesis lists the gaps. Refusals (for example a rejected photo or an unsupported standards question) are kept as `refused` results.
+The planner selects stages whose `accepts` match case items, sorts by `order`, and always appends field synthesis. A `soil_test` item drives the deterministic `soil-reading` stage; weather and satellite readings still enter synthesis as evidence without a dedicated stage. Stage failures are isolated: other stages still run and synthesis lists the gaps. Refusals (for example a rejected photo, an unsupported standards question or a sample refused by the soil arithmetic gate) are kept as `refused` results.
+
+### Deterministic soil stages and skills
+
+`agents/soil-reader/agent.json` declares `"model": {"family": "none", ...}`, no `bundle` and handler `soil.read`. The stage takes **no model slot**: Pinax skips bundle start/stop and does not reclaim an open reader for it. The pack `packs/soil/` has no processes or artifacts; readiness requires the external engine at `PINAX_SOIL_DIR` (default `../soilengine`) with `soilengine/cli.py` and `profiles/default.json`.
+
+Soil ingest runs in a fixed ladder and never skips a rung:
+
+1. `data.coa_csv` or `data.parameters` supplied as data (rung 0).
+2. `.xlsx` via stdlib `zipfile` + XML: shared strings, merged anchors, Layout A/B, repeated parameter names kept by `(parameter, unit)`, `< 10` and `---` preserved.
+3. Text-layer `.pdf` via `pdftotext -layout`, with no-text-layer detection and column-mismatch refusals.
+4. Scan/photo seam only: with operator transcription `notes`, the notes are validated as canonical CSV; without notes the item is refused `vision_unreadable`. No vision model path is built.
+
+After ingest, the arithmetic gate (`pinax/soil_verify.py`) reads the canonical CSV and checks unit triplets (per-sample derived kg/ha factor when at least two cation pairs exist), charge balance, base saturation and plausibility (negative/unreadable/over-max). A failed sample is refused with the offending row named and **no program computed**; plant-tissue tests are refused rather than coerced. Passing samples produce one finding per sample with `sample`, `source`, `verify`, `rule_codes`, `rule_text`, `program` and `ideal_ppm`, plus any rule flags from the engine. All numbers stay in `finding.data` so the evidence collector walks them into `S:` values. Engine import/crash errors are stage errors; refusals are findings. The handler never writes the canonical CSV back into the stored item.
+
+**Skills** are prose instructions from a tree selected by `PINAX_SKILLS_DIR` (default `<root>/skills`; layout `<category>/<skill>/SKILL.md`, e.g. `soil/soil-amendment-engine/SKILL.md`). A manifest skill reference is relative and validated with `safe_join`; missing or escaping skills raise `AgentError` at agent load, files over 16,000 characters are refused, at most 12,000 characters are injected, and a case carries at most three distinct skills (more are refused for that case and logged). The shipped MIT-licensed soil skill is vendored at `skills/soil/soil-amendment-engine/SKILL.md` so a clean clone boots all four agents; set `PINAX_SKILLS_DIR` to use another skills tree. The planned stages' skill texts ride in the field-report system prompt as a `DOMAIN SKILL` block; the eight evidence rules, numbering and evidence packet are unchanged, and without a skill the prompt is byte-identical to the base prompt. Briefings take no skills.
 
 Stage fingerprints cover accepted item contents, the agent/model and the stage config. Re-running a case reuses unchanged stages and only reruns what changed; adding a note reruns synthesis but not the photo reading. `POST /api/cases/<id>/run` with `{"force": true}` reruns all stages.
 
@@ -337,7 +357,7 @@ The curator has no tools, filesystem or network access. It receives one JSON evi
 1. Output must parse as one JSON object with the required shape and bounded lengths.
 2. Every block must cite 1–12 evidence ids present in the packet.
 3. Feedback must name a registered agent and cite evidence for that agent.
-4. Every numeric token in generated prose must match a value in the cited evidence.
+4. Every numeric token in generated prose must match a value in the cited evidence. For deterministic findings (for example soil rates and programs) the numbers live in `finding.data` and are collected into the `S:` evidence `values`; a rate buried only in prose text would not be quoteable.
 5. Field actions must cite item (`I:`) or stage (`S:`) evidence, never only the generated intake summary.
 6. Invalid blocks are dropped; one retry includes the validation errors; if nothing valid remains the deterministic material is shown alone.
 
@@ -354,7 +374,7 @@ stores only validated blocks.
 ## Adding a small model
 
 1. Add a `models/<id>/model.json` manifest: either a managed runtime (model files, launch process, API URL, `memory_mb`, sampling) or an `openai-compatible` provider (`base_url`, `api_key_env`, `sampling`). Give it `roles` (`curator`, `evaluator`, ...) and a `priority`; the highest-priority available candidate for a role is picked first.
-2. Add `agents/<id>/agent.json` with model metadata and, if it needs to run in a case pipeline, a `stage` object naming a built-in handler and its bundle.
+2. Add `agents/<id>/agent.json` with model metadata and, if it needs to run in a case pipeline, a `stage` object naming a built-in handler and its bundle. A deterministic stage uses `"model": {"family": "none", ...}`, omits `bundle`, and may name a `skill` under the skills tree.
 3. `POST /api/agents/reload` (or reload the hub for a new model manifest).
 4. For engine reports, copy `clients/pinax_report.py` into that checkout and post from its task/eval runner.
 
@@ -363,7 +383,7 @@ No agent id is hardcoded in collation or synthesis.
 ## Privacy and limits
 
 - Pinax remains loopback/tailnet scoped with no accounts or authentication. Do not expose it to the public internet.
-- Case files (photos, soil tests), reports and evaluations can be sensitive. They are stored unencrypted under `data/` (gitignored). By default (no `PINAX_REMOTE_ROLES`) curator and evaluator calls go only to local managed model endpoints, even if a provider API key is present. If you opt a role in (`PINAX_REMOTE_ROLES=curator` and/or `evaluator`, plus the key), briefing/field synthesis sends its evidence packet to that provider; evaluation sends the target evidence packet, validated candidate blocks and deterministic metrics. No raw image bytes or uploads are included, but summaries and typed data are. Never list a remote role unless that egress is intended.
+- Case files (photos, soil certificates), reports and evaluations can be sensitive. They are stored unencrypted under `data/` (gitignored). By default (no `PINAX_REMOTE_ROLES`) curator and evaluator calls go only to local managed model endpoints, even if a provider API key is present. If you opt a role in (`PINAX_REMOTE_ROLES=curator` and/or `evaluator`, plus the key), briefing/field synthesis sends its evidence packet to that provider; evaluation sends the target evidence packet, validated candidate blocks and deterministic metrics. No raw image bytes or uploads are included, but summaries and typed data are. Never list a remote role unless that egress is intended. Soil certificates and operator transcription notes stay local: `soil.read` imports the local `soilengine` checkout and makes no network call.
 - API keys are read at call time from the environment variable the provider manifest names; they are not stored in the repository, manifests, job logs, evaluation records or API responses. `GET /api/harness` exposes only the variable name. Use a `0600` env file on the service host (see [deployment.md](deployment.md)).
 - Only uploaded JPEG/PNG/WebP photos are served inline for preview (with `nosniff`). Every other case file is served as an `application/octet-stream` attachment, so an uploaded HTML or SVG document cannot run on the hub's origin.
 - Models are downloaded only when you request an install.

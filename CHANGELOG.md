@@ -3,6 +3,47 @@
 All notable changes to Pinax are recorded here. The project follows a simple
 `MAJOR.MINOR.PATCH` scheme while in early `0.x` releases.
 
+## [Unreleased]
+
+### Added
+
+- **Deterministic soil capability pack** (`packs/soil/`, `agents/soil-reader/`):
+  a soil certificate becomes one finding per sample with the amendment program,
+  named rule codes/text and `ideal_ppm` computed by the external
+  [`soilengine`](https://github.com/RegeneratusLabs/soilengine) (`PINAX_SOIL_DIR`).
+  It takes no model slot, starts no process and needs no model download.
+- **Soil certificate ingest ladder**: `data.coa_csv` / `data.parameters` (rung
+  0), stdlib `.xlsx` (layout A/B, repeated parameter names by unit, `< 10` and
+  `---` preserved), text-layer `.pdf` via `pdftotext -layout` with no-text-layer
+  and column-mismatch refusals, and an operator-transcription seam for scans
+  and phone photos (no vision path yet).
+- **Soil arithmetic gate** before any program: unit triplets (per-sample derived
+  kg/ha factor when enough pairs exist), charge balance, base saturation and
+  plausibility; a failed sample is refused with the offending row and gets no
+  program. Plant-tissue tests are refused, not coerced.
+- **Harness skills**: agent manifests can declare prose `skill` references from
+  a `PINAX_SKILLS_DIR` tree (default `<root>/skills`); the field-report system
+  prompt receives a `DOMAIN SKILL` block while the eight evidence rules and
+  evidence packet stay unchanged. The MIT-licensed soil skill is vendored under
+  `skills/soil/soil-amendment-engine/SKILL.md` for clean-clone boot.
+- **Deterministic stages without a bundle**: `model.family=none` agents and
+  stages that omit `bundle`; no model slot is taken, no process starts or stops
+  and an open reader is not evicted.
+
+### Fixed
+
+- A pack with no processes no longer reclaims/ejects an open reader before its
+  early return.
+- Replaced a host-specific skills symlink with the vendored skill so a clean
+  checkout boots all four shipped agents.
+
+### Validation
+
+- `./scripts/check` passes with 214 tests when the public `soilengine` checkout
+  is beside the repo (189 with 6 skipped in CI without it), including soil
+  ingest, gate, stage, skill injection, server acceptance and clean-clone boot;
+  compileall/web syntax/diff checks pass.
+
 ## [0.1.0] — 2026-12-26
 
 Initial public release.

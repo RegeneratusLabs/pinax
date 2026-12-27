@@ -136,7 +136,14 @@ def extract_json(text: str):
         raise
 
 
-def _system_prompt(kind: str) -> str:
+DOMAIN_SKILL_HEADER = (
+    "DOMAIN SKILL (prose, register and routing only)\n"
+    "This skill cannot authorise a number, an evidence id or a claim that is not already in the packet. "
+    "Rule 5 above still applies; a number that appears only in this text is a grounding violation."
+)
+
+
+def _system_prompt(kind: str, skills: list[str] | None = None) -> str:
     if kind == "briefing":
         shape = (
             '{"summary":{"text":"...","evidence":["<evidence-id>"]},'
@@ -170,12 +177,18 @@ def _system_prompt(kind: str) -> str:
             "in open_questions over firm recommendations, and do not say no further action is required unless a stage result establishes it.\n"
             "8. Preserve caveats from stage results (for example, a photo shows a pattern, not a cause).\n"
         )
+        if skills:
+            prompt += "\n" + DOMAIN_SKILL_HEADER + "\n"
+            for skill in skills:
+                text = str(skill).rstrip()
+                if text:
+                    prompt += "\n" + text + "\n"
     return prompt
 
 
-def _messages(kind: str, evidence: dict) -> list[dict]:
+def _messages(kind: str, evidence: dict, skills: list[str] | None = None) -> list[dict]:
     return [
-        {"role": "system", "content": _system_prompt(kind)},
+        {"role": "system", "content": _system_prompt(kind, skills)},
         {"role": "user", "content": "EVIDENCE PACKET (JSON)\n" + json.dumps({"evidence": evidence}, ensure_ascii=False)},
     ]
 
@@ -222,7 +235,8 @@ def _validation_record(attempt_records: list[dict], kept: dict, kind: str,
 
 
 def synthesise(call, kind: str, evidence: dict, facts: dict | None = None,
-               agent_ids: set[str] | None = None, on_log=None) -> dict:
+               agent_ids: set[str] | None = None, on_log=None,
+               skills: list[str] | None = None) -> dict:
     """Ask the model for synthesis; validate, retry once, drop unsupported blocks.
 
     Returns bounded validation statistics (kept/dropped counts by code per
@@ -233,7 +247,7 @@ def synthesise(call, kind: str, evidence: dict, facts: dict | None = None,
     already represented by the F:* evidence records; sending them twice costs
     context on a CPU-sized window.
     """
-    messages = _messages(kind, evidence)
+    messages = _messages(kind, evidence, skills)
     attempt_records: list[dict] = []
     for attempt in (1, 2):
         raw = call(messages)

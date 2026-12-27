@@ -10,5 +10,7 @@ Third-party and bundled material
   and their model weights. Those projects and weights retain their own
   licences; this repository does not include model weights or third-party
   source trees.
+- The vendored soil skill under `skills/soil/soil-amendment-engine/` is
+  licensed under the MIT License; its licence text is alongside the skill.
 - References to MiniCPM models, ModelBest, and external repositories are
   descriptive. Model weights and API access remain subject to their own terms.

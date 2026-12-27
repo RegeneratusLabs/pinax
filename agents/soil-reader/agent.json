@@ -1,0 +1,18 @@
+{
+  "schema": 1,
+  "id": "soil-reader",
+  "name": "Soil test reader",
+  "description": "Reads a soil certificate into the canonical CSV and computes the amendment program with the deterministic soil engine.",
+  "pack": "soil",
+  "skill": "soil/soil-amendment-engine",
+  "model": {"family": "none", "name": "deterministic soilengine"},
+  "tags": ["soil", "deterministic"],
+  "stage": {
+    "id": "soil-reading",
+    "name": "Soil test reading",
+    "accepts": ["soil_test"],
+    "order": 5,
+    "handler": "soil.read",
+    "options": {"system": "regenerative", "profile": "default"}
+  }
+}

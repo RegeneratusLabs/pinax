@@ -18,6 +18,7 @@ from .adapters import HANDLERS
 from .harness import (
     FIELD_PROMPT, ModelCallError, chat_completion, field_synthesis, synthesise, trim_evidence,
 )
+from .skills import SkillError, read_skill, resolve_skill
 from .util import collect_numbers, finite_number, now_iso, parse_time, text_numbers
 
 REUSABLE_RUN_STATUSES = ("ok", "refused")
@@ -144,10 +145,50 @@ def _numbers_in(text: str) -> list[float]:
     return [n for n, _pct, _tok, _d in text_numbers(str(text or ""))]
 
 
-def _synthesis_key(app, case_id: str, items: list[dict], runs: list[dict], model_id: str) -> str:
+def _case_skills(app, plan: list[dict], job) -> list[str]:
+    """Skill texts declared by the stage agents planned for this case.
+
+    Deduplicated by resolved path in stage order. More than three distinct
+    skills for one case are refused (with a log line) rather than crowding the
+    field report's prompt.
+    """
+    ordered: list[tuple[str, Path]] = []
+    seen: set[Path] = set()
+    for entry in plan:
+        agent = (app.agents.get(entry["agent"]) if hasattr(app, "agents") else None) or {}
+        ref = agent.get("skill")
+        if not ref:
+            continue
+        try:
+            path = resolve_skill(ref, getattr(app, "root", Path.cwd()))
+        except SkillError as exc:
+            job.log_line(f"skills: skipping {ref}: {exc}")
+            continue
+        if path in seen:
+            continue
+        seen.add(path)
+        ordered.append((ref, path))
+    if len(ordered) > 3:
+        job.log_line(
+            f"skills: refusing {len(ordered)} skills for this case "
+            f"({', '.join(ref for ref, _path in ordered)}); the limit is 3"
+        )
+        return []
+    texts: list[str] = []
+    for ref, path in ordered:
+        try:
+            texts.append(read_skill(path))
+        except OSError as exc:
+            job.log_line(f"skills: skipping {ref}: {exc}")
+    return texts
+
+
+def _synthesis_key(app, case_id: str, items: list[dict], runs: list[dict], model_id: str,
+                   skills: list[str] | None = None) -> str:
     payload = {
         "prompt": FIELD_PROMPT,
         "model": model_id,
+        "skills": list(skills or []),
         "items": {item["id"]: app.cases.item_fingerprint(case_id, item) for item in items},
         "runs": [{"id": r["id"], "key": r.get("key"), "status": r["status"]} for r in runs],
     }
@@ -196,6 +237,7 @@ def run_case(app, job, case_id: str, force: bool = False) -> None:
         app.stop_all_readers()
         job.update(phase="collecting", message="Planning stages")
         plan = plan_stages(case, app.agents)
+        skills = _case_skills(app, plan, job)
         previous = app.cases.runs(case_id)
         reusable = {}
         for run in previous:
@@ -229,11 +271,14 @@ def run_case(app, job, case_id: str, force: bool = False) -> None:
                 if handler is None:
                     raise BundleError(f"unknown stage handler {stage['handler']!r}")
                 _check_cancel(job)
-                app.start_bundle(stage["bundle"])
+                bundle = stage.get("bundle")
+                if bundle:
+                    app.start_bundle(bundle)
                 try:
                     result = handler(app, agent, stage, case, stage_items)
                 finally:
-                    app.stop_bundle(stage["bundle"])
+                    if bundle:
+                        app.stop_bundle(bundle)
             except PipelineCancelled:
                 raise
             except Exception as exc:  # noqa: BLE001 - a failed stage is recorded on the run
@@ -283,7 +328,8 @@ def run_case(app, job, case_id: str, force: bool = False) -> None:
         evidence = trim_evidence(evidence, priority=("S:", "D:"))
         model_id = app.curator_model_id
         model = app.models.get(model_id)
-        synthesis_key = _synthesis_key(app, case_id, items, selected_runs, model_id)
+        synthesis_key = _synthesis_key(app, case_id, items, selected_runs, model_id,
+                                        skills=skills)
         previous_report = app.cases.latest_report(case_id)
         if (not force and previous_report and previous_report.get("synthesis_key") == synthesis_key
                 and (previous_report.get("synthesis") or {}).get("status") in ("synthesised", "partial")):
@@ -319,7 +365,8 @@ def run_case(app, job, case_id: str, force: bool = False) -> None:
                         return out
 
                     started = time.monotonic()
-                    result = synthesise(call, "field", evidence, facts, on_log=job.log_line)
+                    result = synthesise(call, "field", evidence, facts, on_log=job.log_line,
+                                        skills=skills)
                     latency_s = round(time.monotonic() - started, 3)
                     blocks = result["blocks"]
                     status = result["status"]

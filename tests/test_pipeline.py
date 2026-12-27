@@ -14,6 +14,7 @@ from pathlib import Path
 from pinax.briefing_job import run_briefing
 from pinax.models import resolve_model
 from pinax.server import App
+from pinax.util import collect_numbers
 
 FAKE_ENGINE = r'''
 import json, sys
@@ -345,6 +346,197 @@ class PipelineTests(unittest.TestCase):
             self.assertEqual(len(view["runs"]), 1)
         finally:
             own.shutdown()
+
+    def test_deterministic_stage_starts_and_stops_no_bundle(self):
+        from pinax.adapters import HANDLERS
+        calls = []
+
+        def deterministic(app, agent, stage, case, items):
+            calls.append("ran")
+            item = items[0]
+            return {
+                "status": "ok",
+                "findings": [{
+                    "id": "find-deterministic", "item_id": item["id"],
+                    "title": "Deterministic", "text": "Computed without a model.",
+                    "data": {"value": 42}, "citations": [],
+                }],
+                "errors": [],
+            }
+
+        HANDLERS["test.deterministic"] = deterministic
+        agent_dir = self.root / "agents" / "det-reader"
+        agent_dir.mkdir(parents=True)
+        (agent_dir / "agent.json").write_text(json.dumps({
+            "schema": 1, "id": "det-reader", "name": "Deterministic reader",
+            "model": {"family": "none", "name": "no model"},
+            "stage": {"id": "det-stage", "name": "Deterministic stage",
+                      "accepts": ["soil_test"], "order": 5,
+                      "handler": "test.deterministic"},
+        }))
+        try:
+            self.app.reload_agents()
+            started, stopped = [], []
+            real_start, real_stop = self.app.start_bundle, self.app.stop_bundle
+
+            def record_start(bundle):
+                started.append(bundle)
+                return real_start(bundle)
+
+            def record_stop(bundle):
+                stopped.append(bundle)
+                return real_stop(bundle)
+
+            self.app.start_bundle = record_start
+            self.app.stop_bundle = record_stop
+            case = self.app.create_case({"title": "Deterministic case"})
+            self.app.add_case_item(case["id"], {
+                "kind": "soil_test", "label": "North Paddock",
+                "data": {"coa_csv": "Parameter,Unit,LOR,---\npH (H2O),units,---,6.5\n"},
+            })
+            job = wait_job(self.app, self.app.submit_case_run(case["id"])["job_id"])
+            self.assertEqual(job["state"], "succeeded", job.get("error"))
+            self.assertEqual(calls, ["ran"])
+            view = self.app.case_view(case["id"])
+            self.assertEqual(len(view["runs"]), 1)
+            self.assertEqual(view["runs"][0]["status"], "ok")
+            self.assertEqual(view["runs"][0]["bundle"], None)
+            # The only bundle started/stopped is the curator's synthesis model;
+            # the deterministic stage neither starts nor stops one.
+            self.assertTrue(started)
+            self.assertTrue(all("model" in bundle and "pack" not in bundle for bundle in started))
+            self.assertEqual(len(stopped), len(started))
+        finally:
+            HANDLERS.pop("test.deterministic", None)
+
+    def test_skill_is_injected_into_the_pipeline_field_prompt(self):
+        from pinax.adapters import HANDLERS
+        import pinax.pipeline as pipeline_mod
+
+        old_skills = os.environ.get("PINAX_SKILLS_DIR")
+        self.addCleanup(lambda: os.environ.pop("PINAX_SKILLS_DIR", None)
+                        if old_skills is None else os.environ.__setitem__("PINAX_SKILLS_DIR", old_skills))
+
+        def deterministic(app, agent, stage, case, items):
+            item = items[0]
+            return {
+                "status": "ok",
+                "findings": [{
+                    "id": "find-skill", "item_id": item["id"], "title": "Skill stage",
+                    "text": "Staged deterministically.", "data": {"rate": 12}, "citations": [],
+                }],
+                "errors": [],
+            }
+
+        HANDLERS["test.deterministic"] = deterministic
+        self.addCleanup(HANDLERS.pop, "test.deterministic", None)
+        with tempfile.TemporaryDirectory() as td:
+            skill = Path(td) / "soil" / "test-skill" / "SKILL.md"
+            skill.parent.mkdir(parents=True)
+            skill.write_text("SKILL-MARKER: narrate, never calculate a rate.\n")
+            os.environ["PINAX_SKILLS_DIR"] = td
+            agent_dir = self.root / "agents" / "skill-reader"
+            agent_dir.mkdir(parents=True)
+            (agent_dir / "agent.json").write_text(json.dumps({
+                "schema": 1, "id": "skill-reader", "name": "Skill reader",
+                "model": {"family": "none", "name": "no model"},
+                "skill": "soil/test-skill",
+                "stage": {"id": "skill-stage", "name": "Skill stage",
+                          "accepts": ["soil_test"], "order": 5,
+                          "handler": "test.deterministic"},
+            }))
+            self.app.reload_agents()
+            captured = []
+            real_synthesise = pipeline_mod.synthesise
+
+            def wrapped(call, kind, evidence, facts=None, agent_ids=None, on_log=None, skills=None):
+                def capture(messages):
+                    captured.append(messages)
+                    return call(messages)
+                return real_synthesise(capture, kind, evidence, facts, agent_ids,
+                                       on_log=on_log, skills=skills)
+
+            pipeline_mod.synthesise = wrapped
+            self.addCleanup(setattr, pipeline_mod, "synthesise", real_synthesise)
+            case = self.app.create_case({"title": "Skill case", "crop": "tomato"})
+            self.app.add_case_item(case["id"], {
+                "kind": "soil_test", "label": "North Paddock",
+                "data": {"coa_csv": "Parameter,Unit,LOR,---\npH (H2O),units,---,6.5\n"},
+            })
+            job = wait_job(self.app, self.app.submit_case_run(case["id"])["job_id"])
+            self.assertEqual(job["state"], "succeeded", job.get("error"))
+        self.assertTrue(captured)
+        system = captured[0][0]["content"]
+        self.assertIn("DOMAIN SKILL (prose, register and routing only)", system)
+        self.assertIn("SKILL-MARKER: narrate, never calculate a rate.", system)
+        self.assertIn("8. Preserve caveats", system)
+        self.assertIn("EVIDENCE PACKET (JSON)", captured[0][1]["content"])
+
+    def test_soil_test_fixture_runs_soil_read_and_feeds_evidence(self):
+        from pinax.soil_engine import soil_engine_dir
+        engine = soil_engine_dir(Path(__file__).resolve().parent.parent)
+        if not ((engine / "soilengine/cli.py").is_file()
+                and (engine / "profiles/default.json").is_file()):
+            self.skipTest("soilengine is not available (set PINAX_SOIL_DIR)")
+        # The app uses a throwaway root, so point the stage at the checkout
+        # discovered from the repository instead of its default sibling.
+        old_soil_dir = os.environ.get("PINAX_SOIL_DIR")
+        os.environ["PINAX_SOIL_DIR"] = str(engine)
+
+        def restore_soil_dir():
+            if old_soil_dir is None:
+                os.environ.pop("PINAX_SOIL_DIR", None)
+            else:
+                os.environ["PINAX_SOIL_DIR"] = old_soil_dir
+
+        self.addCleanup(restore_soil_dir)
+        fixture = (Path(__file__).resolve().parent / "fixtures"
+                   / "example-soil-multi-sample.csv").read_text()
+        agent_dir = self.root / "agents" / "soil-reader-test"
+        agent_dir.mkdir(parents=True)
+        (agent_dir / "agent.json").write_text(json.dumps({
+            "schema": 1, "id": "soil-reader-test", "name": "Soil reader test",
+            "model": {"family": "none", "name": "deterministic soilengine"},
+            "stage": {"id": "soil-reading-test", "name": "Soil test reading",
+                      "accepts": ["soil_test"], "order": 5,
+                      "handler": "soil.read",
+                      "options": {"system": "regenerative", "profile": "default"}},
+        }))
+        self.app.reload_agents()
+        case = self.app.create_case({"title": "Soil case", "crop": "tomato"})
+        self.app.add_case_item(case["id"], {
+            "kind": "soil_test", "label": "North Paddock",
+            "data": {"coa_csv": fixture},
+        })
+        job = wait_job(self.app, self.app.submit_case_run(case["id"])["job_id"])
+        self.assertEqual(job["state"], "succeeded", job.get("error"))
+        view = self.app.case_view(case["id"])
+        plan_entry = [p for p in view["plan"] if p["agent"] == "soil-reader-test"][0]
+        self.assertEqual(plan_entry["model"]["family"], "none")
+        self.assertNotIn("bundle", plan_entry["stage"])
+        run = [r for r in view["runs"] if r["agent"] == "soil-reader-test"][0]
+        self.assertEqual(run["status"], "ok")
+        self.assertIsNone(run["bundle"])
+        findings = run["findings"]
+        self.assertEqual(len(findings), 3)
+        for finding in findings:
+            self.assertIn("rule_codes", finding["data"])
+            self.assertIsInstance(finding["data"]["rule_codes"], list)
+            self.assertIn("program", finding["data"])
+            self.assertIn("ideal_ppm", finding["data"])
+        evidence = view["latest_report_data"]["evidence"]
+        stage_ids = [eid for eid in evidence if eid.startswith("S:")]
+        self.assertTrue(stage_ids, list(evidence))
+        values = [value for eid in stage_ids for value in evidence[eid]["values"]]
+        program_numbers = [line["kg_ha"] for finding in findings
+                           for line in finding["data"]["program"]]
+        self.assertTrue(program_numbers)
+        for number in program_numbers:
+            self.assertTrue(any(abs(number - value) < 1e-9 for value in values), number)
+        ideal_numbers = [value for finding in findings
+                         for value in finding["data"]["ideal_ppm"].values()]
+        for number in ideal_numbers:
+            self.assertTrue(any(abs(number - value) < 1e-9 for value in values), number)
 
     def add_photo_for(self, app, case_id):
         return app.add_case_item(case_id, {

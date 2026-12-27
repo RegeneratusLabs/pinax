@@ -42,7 +42,7 @@ def validate_pack(pack: dict, where: str = "pack") -> None:
     if engine is not None:
         _need(isinstance(engine, dict), where, "engine must be an object")
         _need(isinstance(engine.get("python"), str) and bool(engine["python"]), where, "engine.python is required")
-        for key in ("repo", "default_dir", "dir_env"):
+        for key in ("repo", "default_dir", "dir_env", "fallback_dir"):
             if engine.get(key) is not None:
                 _need(isinstance(engine[key], str), where, f"engine.{key} must be a string")
         for req in engine.get("require") or []:
@@ -147,7 +147,13 @@ def engine_dir(pack: dict, root: Path) -> Path:
     if env_name and os.environ.get(env_name):
         return Path(os.environ[env_name]).expanduser().resolve()
     default = engine.get("default_dir") or f"../{pack['id']}"
-    return (Path(root) / default).resolve()
+    candidate = (Path(root) / default).expanduser().resolve()
+    fallback = engine.get("fallback_dir")
+    if fallback and not candidate.exists():
+        fallback_path = Path(fallback).expanduser().resolve()
+        if fallback_path.is_dir():
+            return fallback_path
+    return candidate
 
 
 def _expand(value, engine: Path, python: str) -> str:

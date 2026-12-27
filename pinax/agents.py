@@ -11,6 +11,7 @@ import json
 import re
 from pathlib import Path
 
+from .skills import SkillError, resolve_skill
 from .util import finite_number
 
 ID_RE = re.compile(r"^[a-z0-9][a-z0-9-]{0,31}$")
@@ -28,15 +29,26 @@ def _need(condition: bool, where: str, message: str) -> None:
         raise AgentError(f"{where}: {message}")
 
 
-def validate_agent(agent: dict, where: str = "agent", pack_ids: set[str] | None = None) -> None:
+def validate_agent(agent: dict, where: str = "agent", pack_ids: set[str] | None = None,
+                   root: Path | None = None) -> None:
     _need(isinstance(agent, dict), where, "must be a JSON object")
     _need(agent.get("schema") == SCHEMA, where, f"schema must be {SCHEMA}")
     for key in ("id", "name"):
         _need(isinstance(agent.get(key), str) and bool(agent[key]), where, f"missing {key}")
     _need(bool(ID_RE.match(agent["id"])), where, "id must be lower-case letters, digits and hyphens")
-    known = {"schema", "id", "name", "description", "pack", "model", "metrics", "tags", "stage"}
+    known = {"schema", "id", "name", "description", "pack", "skill", "model", "metrics",
+             "tags", "stage"}
     extra = set(agent) - known
     _need(not extra, where, "unknown field(s): " + ", ".join(sorted(extra)))
+
+    skill = agent.get("skill")
+    if skill is not None:
+        _need(isinstance(skill, str) and bool(skill), where, "skill must be a non-empty string")
+        base_root = Path(root).resolve() if root is not None else Path.cwd()
+        try:
+            resolve_skill(skill, base_root)
+        except SkillError as exc:
+            raise AgentError(f"{where}: {exc}") from exc
 
     model = agent.get("model")
     _need(isinstance(model, dict), where, "model must be an object")
@@ -83,30 +95,34 @@ def validate_agent(agent: dict, where: str = "agent", pack_ids: set[str] | None 
         order = stage.get("order", 50)
         _need(finite_number(order) and 0 <= float(order) <= 1000, where, "stage.order must be between 0 and 1000")
         bundle = stage.get("bundle")
-        _need(isinstance(bundle, dict), where, "stage.bundle must be an object")
-        keys = set(bundle) & {"pack", "model"}
-        _need(len(keys) == 1, where, "stage.bundle needs exactly one of pack or model")
-        target = bundle.get("pack") or bundle.get("model")
-        _need(isinstance(target, str) and bool(target), where, "stage.bundle.pack/model must be a string")
-        if bundle.get("pack") and pack_ids is not None:
-            _need(bundle["pack"] in pack_ids, where, f"stage.bundle.pack {bundle['pack']!r} is not a loaded pack")
-        if bundle.get("memory_mb") is not None:
-            _need(finite_number(bundle["memory_mb"]) and bundle["memory_mb"] > 0,
-                  where, "stage.bundle.memory_mb must be a positive number")
+        if bundle is not None:
+            _need(isinstance(bundle, dict), where, "stage.bundle must be an object")
+            keys = set(bundle) & {"pack", "model"}
+            _need(len(keys) == 1, where, "stage.bundle needs exactly one of pack or model")
+            target = bundle.get("pack") or bundle.get("model")
+            _need(isinstance(target, str) and bool(target), where, "stage.bundle.pack/model must be a string")
+            if bundle.get("pack") and pack_ids is not None:
+                _need(bundle["pack"] in pack_ids, where, f"stage.bundle.pack {bundle['pack']!r} is not a loaded pack")
+            if bundle.get("memory_mb") is not None:
+                _need(finite_number(bundle["memory_mb"]) and bundle["memory_mb"] > 0,
+                      where, "stage.bundle.memory_mb must be a positive number")
         if stage.get("options") is not None:
             _need(isinstance(stage["options"], dict), where, "stage.options must be an object")
 
 
-def load_agents(agents_dir: Path, pack_ids: set[str] | None = None) -> list[dict]:
+def load_agents(agents_dir: Path, pack_ids: set[str] | None = None,
+                root: Path | None = None) -> list[dict]:
     agents: list[dict] = []
     seen: set[str] = set()
     stage_ids: set[str] = set()
+    if root is None:
+        root = Path(agents_dir).resolve().parent
     for path in sorted(Path(agents_dir).glob("*/agent.json")):
         try:
             agent = json.loads(path.read_text())
         except Exception as exc:  # noqa: BLE001 - report the file, not a stack trace
             raise AgentError(f"{path}: {exc}") from exc
-        validate_agent(agent, str(path), pack_ids)
+        validate_agent(agent, str(path), pack_ids, root=root)
         if agent["id"] in seen:
             raise AgentError(f"{path}: duplicate agent id {agent['id']!r}")
         seen.add(agent["id"])

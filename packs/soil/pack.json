@@ -1,0 +1,21 @@
+{
+  "schema": 1,
+  "id": "soil",
+  "name": "Soil test reader",
+  "tagline": "Read the certificate. Get the program.",
+  "summary": "Reads a soil certificate of analysis (Excel, PDF or a scan) into one canonical CSV, checks it against its own arithmetic, and computes the amendment program and rule codes with a deterministic engine. Never writes prose.",
+  "kind": "analysis",
+  "acquisition": "download",
+  "engine": {
+    "repo": "https://github.com/RegeneratusLabs/soilengine",
+    "default_dir": "../soilengine",
+    "dir_env": "PINAX_SOIL_DIR",
+    "python": "python3",
+    "require": [
+      "soilengine/cli.py",
+      "profiles/default.json"
+    ]
+  },
+  "artifacts": [],
+  "ui": "/packs/soil/index.html"
+}

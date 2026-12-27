@@ -678,7 +678,6 @@ class App:
             self.supervisor.stop("model:" + bundle["model"])
 
     def _start_pack_bundle(self, pack_id: str) -> dict:
-        self._reclaim_all_bundles()
         pack = self.pack(pack_id)
         resolved = resolve_pack(pack, self.root)
         if not resolved["engine_present"]:
@@ -692,7 +691,10 @@ class App:
             raise BundleError("artifact verification failed for " + pack_id + ": "
                               + "; ".join(f"{b['label']} ({b['detail']})" for b in bad))
         if not resolved["processes"]:
+            # A pack that starts nothing takes no model slot: it must not evict
+            # a reader that is serving a session right now.
             return {"pack": pack_id}
+        self._reclaim_all_bundles()
         result = self.supervisor.start(pack_id, resolved["processes"], resolved["engine"])
         if not result.get("ok"):
             raise BundleError(result.get("error") or f"could not start {pack_id}")

@@ -3,11 +3,19 @@ from __future__ import annotations
 
 import base64
 import json
+import tempfile
 import urllib.error
 import urllib.parse
 import urllib.request
+from pathlib import Path
 
 from .packs import engine_dir
+from .soil_engine import (
+    SoilEngineError, analyse_sample, code_text_map, ideal_ppm_targets, load_profile,
+    load_soilengine, program_summary,
+)
+from .soil_ingest import IngestError, canonical_from_data, ingest_file
+from .soil_verify import verify_coa
 
 TIMEOUT = 300.0
 
@@ -223,8 +231,163 @@ def _orgstandards_items(base, case, items, findings, errors, refusals):
     return _result(findings, errors, refusals)
 
 
+# -- Soil test reader (deterministic soilengine, no model) -----------------
+def _soil_refusal(item: dict, text: str, data: dict) -> dict:
+    finding = _finding(item, "Soil test refused", text, data)
+    finding["_ok"] = False
+    return finding
+
+
+def soil_read(app, agent, stage, case, items):
+    findings: list[dict] = []
+    errors: list[dict] = []
+    refusals = 0
+    options = stage.get("options") or {}
+    for item in items:
+        data = item.get("data") or {}
+        label = item.get("label") or item.get("id")
+        source = "data"
+        try:
+            canonical = canonical_from_data(data)
+        except IngestError as exc:
+            refusals += 1
+            findings.append(_soil_refusal(item, f"{exc.code}: {exc.message}", {
+                "sample": label, "refusal_code": exc.code,
+                "where": exc.where or "item.data",
+            }))
+            continue
+        if canonical is None:
+            files = item.get("files") or []
+            if not files:
+                refusals += 1
+                findings.append(_soil_refusal(
+                    item, "This soil test has neither certificate data nor a file.",
+                    {"sample": label, "refusal_code": "soil_empty_item"},
+                ))
+                continue
+            try:
+                path = app.cases.item_path(case["id"], item)
+                payload = path.read_bytes()
+            except Exception as exc:  # noqa: BLE001 - an unreadable item is a refusal
+                refusals += 1
+                findings.append(_soil_refusal(item, f"Could not read the soil certificate file: {exc}", {
+                    "sample": label, "refusal_code": "soil_unreadable",
+                }))
+                continue
+            filename = files[0].get("name") or path.name
+            try:
+                csv_text, source = ingest_file(
+                    payload, filename, notes=str(item.get("notes") or ""), root=app.root,
+                )
+            except SoilEngineError as exc:
+                errors.append({"item_id": item["id"], "message": str(exc)})
+                continue
+            except IngestError as exc:
+                refusals += 1
+                findings.append(_soil_refusal(item, f"{exc.code}: {exc.message}", {
+                    "sample": label, "refusal_code": exc.code,
+                    "where": exc.where or filename,
+                }))
+                continue
+        else:
+            csv_text, source = canonical
+
+        try:
+            mods = load_soilengine(app.root)
+        except SoilEngineError as exc:
+            errors.append({"item_id": item["id"], "message": str(exc)})
+            continue
+
+        with tempfile.TemporaryDirectory(prefix="pinax-soil-") as td:
+            csv_path = Path(td) / "coa.csv"
+            try:
+                csv_path.write_text(csv_text, encoding="utf-8")
+            except OSError as exc:
+                errors.append({"item_id": item["id"], "message": f"could not stage the certificate: {exc}"})
+                continue
+            try:
+                coa = mods.eal.read_coa(str(csv_path))
+            except Exception as exc:  # noqa: BLE001 - unreadable certificate is a refusal
+                refusals += 1
+                findings.append(_soil_refusal(item, f"soil_unreadable: {exc}", {
+                    "sample": label, "refusal_code": "soil_unreadable", "source": source,
+                }))
+                continue
+            if coa.test_type == "plant":
+                refusals += 1
+                findings.append(_soil_refusal(
+                    item,
+                    "This is a plant tissue test, not a soil test; the engine handles soil tests only.",
+                    {"sample": label, "refusal_code": "soil_plant_tissue",
+                     "source": source, "test_type": "plant"},
+                ))
+                continue
+            try:
+                profile = load_profile(mods, options)
+            except SoilEngineError as exc:
+                errors.append({"item_id": item["id"], "message": str(exc)})
+                continue
+            gate = verify_coa(str(csv_path), mods, coa=coa)
+            for index, sample in enumerate(coa.samples):
+                check = gate["samples"][index]
+                verify_data = {"status": check["status"], "checks": check["checks"]}
+                if check.get("failures"):
+                    verify_data["failures"] = check["failures"]
+                if check["status"] != "ok":
+                    refusals += 1
+                    failures = check.get("failures") or []
+                    detail = "; ".join(
+                        f"{failure['check']} {failure['row']}: {failure['value']} "
+                        f"should reconcile to {failure['expected']}"
+                        for failure in failures
+                    ) or "arithmetic check failed"
+                    findings.append(_soil_refusal(
+                        item,
+                        f"Arithmetic gate refused this sample: {detail}",
+                        {"sample": sample.sample_id, "source": source,
+                         "verify": verify_data},
+                    ))
+                    continue
+                try:
+                    analysis, rec = analyse_sample(mods, sample, profile, case, options)
+                    codes = list(rec.codes())
+                    finding_data = {
+                        "sample": sample.sample_id,
+                        "source": source,
+                        "verify": verify_data,
+                        "rule_codes": codes,
+                        "rule_text": code_text_map(mods, rec, profile),
+                        "program": program_summary(rec),
+                        "ideal_ppm": ideal_ppm_targets(analysis, profile),
+                    }
+                    text = (
+                        "Program computed by soilengine. "
+                        f"{len(codes)} rule code(s) fired: {', '.join(codes) or 'none'}."
+                    )
+                    if source == "vision":
+                        spots = [
+                            f"{line['product']} {line['kg_ha']:.0f} kg/ha"
+                            for line in finding_data["program"]
+                            if line.get("product")
+                        ]
+                        text += (
+                            " Transcribed from an image; the operator should spot-check "
+                            + (", ".join(spots[:4]) if spots else "every certificate figure")
+                            + "."
+                        )
+                    findings.append(_finding(item, f"Soil test — {sample.sample_id}",
+                                             text, finding_data))
+                except Exception as exc:  # noqa: BLE001 - an engine crash is an error, not a finding
+                    errors.append({
+                        "item_id": item["id"],
+                        "message": f"soilengine failed on sample {sample.sample_id!r}: {exc}",
+                    })
+    return _result(findings, errors, refusals)
+
+
 HANDLERS = {
     "augury.read": augury_read,
     "phyllomancy.analyze": phyllomancy_analyze,
     "orgstandards.query": orgstandards_query,
+    "soil.read": soil_read,
 }

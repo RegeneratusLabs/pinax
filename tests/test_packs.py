@@ -110,6 +110,22 @@ class PackTests(unittest.TestCase):
         os.environ["PINAX_DEMO_UI_URL"] = "https://field.example/demo/"
         self.assertEqual(resolve_pack(pack, self.root)["ui_url"], "https://field.example/demo/")
 
+    def test_engine_fallback_dir_is_used_when_the_default_is_absent(self):
+        pack = manifest(engine={
+            "python": "venv/bin/python", "default_dir": "missing-engine",
+            "fallback_dir": str(self.engine), "require": ["venv/bin/python"],
+        })
+        validate_pack(pack)
+        (self.pack_dir / "pack.json").write_text(json.dumps(pack))
+        loaded = load_packs(self.root / "packs")[0]
+        resolved = resolve_pack(loaded, self.root)
+        self.assertEqual(resolved["engine"], self.engine.resolve())
+        self.assertTrue(resolved["engine_present"])
+        bad = manifest(engine={"python": "venv/bin/python", "default_dir": "demo",
+                               "fallback_dir": 5})
+        with self.assertRaises(PackError):
+            validate_pack(bad)
+
     def test_launch_placeholders_expand(self):
         (self.pack_dir / "pack.json").write_text(json.dumps(manifest()))
         pack = load_packs(self.root / "packs")[0]

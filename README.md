@@ -15,19 +15,20 @@ a catalogue of readers, each brought in only when you need it.
 
 ![Pinax, with the capabilities on the shelf](docs/screenshot-hub.png)
 
-Each capability is a self-contained application: a model, a knowledge base, a
-reader. Pinax shows what is available, downloads and verifies the model
-pack when you ask, and switches a capability on only when its required files
-are actually on disk. Nothing is downloaded in the background, and model
-calls stay on this machine unless the operator explicitly allows a role in
-`PINAX_REMOTE_ROLES` and sets that provider's API-key variable (see Agents and
-[deployment.md](docs/deployment.md)).
+Each capability is a self-contained application — a model and reader, or a
+deterministic engine for soil tests. Pinax shows what is available, downloads
+and verifies model packs when you ask, and switches a capability on only when
+its required files are actually on disk. Nothing is downloaded in the
+background, and model calls stay on this machine unless the operator explicitly
+allows a role in `PINAX_REMOTE_ROLES` and sets that provider's API-key variable
+(see Agents and [deployment.md](docs/deployment.md)).
 
 | Capability | Reads | Answers | Pack |
 |---|---|---|---|
 | [AUGURY](https://github.com/RegeneratusLabs/AUGURY) | a weed or plant photograph, or a species name | the soil conditions the plant indicates — moisture, pH, fertility, structure, salinity — with citations | `packs/augury/` |
 | [Phyllomancy](https://github.com/RegeneratusLabs/phyllomancy) | a leaf photograph and a short questionnaire | a ranked differential, the mineral and soil angle, what to confirm first, and an organic/regenerative plan | `packs/phyllomancy/` |
 | [OrgStandardsBot](https://github.com/RegeneratusLabs/orgstandardsbot) | a question about an organic product, input, record or certification requirement | the requirement, its source edition and clause, and an organic or regenerative path — or an honest refusal when the excerpts do not cover it | `packs/orgstandardsbot/` |
+| [Soil test reader](https://github.com/RegeneratusLabs/soilengine) | a soil certificate — `.xlsx`, text-layer `.pdf` or operator-transcribed scan — or certificate data | one finding per sample with the deterministic amendment program, rule codes and wording, and deferrals; arithmetic-gate refusals name the row | `packs/soil/` |
 
 Each lives in the shell as an embedded view, or opens in its own tab.
 
@@ -44,10 +45,14 @@ one place: weed photos, leaf photos, soil tests, weather, satellite readings,
 notes and standards questions. Each is a typed data point kept on this machine.
 
 **Run analysis** plans stages from the agent manifests. The stage plan is shown
-before it runs: for example, weed reading (AUGURY), leaf diagnosis
-(Phyllomancy), standards Q&A (OrgStandardsBot), then field synthesis by the
-local curator. Soil tests, weather and satellite readings feed synthesis as
-evidence even without a dedicated model stage.
+before it runs: soil test reading (deterministic `soilengine`, no model slot),
+weed reading (AUGURY), leaf diagnosis (Phyllomancy), standards Q&A
+(OrgStandardsBot), then field synthesis by the local curator. Soil test
+certificates can be supplied as data or uploaded as `.xlsx`, text-layer `.pdf`
+or a scan with operator transcription notes; the engine computes the program
+and rule codes first, refuses an unreadable or arithmetically inconsistent
+sample by naming the row, and never lets the curator invent a rate. Weather and
+satellite readings feed synthesis as evidence without a dedicated stage.
 
 Each model stage runs through its engine's existing loopback HTTP API. The
 result is stored as a stage run, and a failed or refused stage does not stop
@@ -66,6 +71,8 @@ Heavy compute is a hard constraint on these devices, so Pinax runs at most one
 model bundle at any moment. Case stages, briefings and interactive readers all
 queue for the same **model slot**:
 
+- A stage with no bundle (the deterministic soil reader) takes no slot, starts
+  and stops no process, and does not evict an open reader.
 - A queued or running analysis stops any idle open reader first; while the slot
   is busy the top strip shows what is running and what is queued. Starting a
   reader while the slot is busy is refused with a clear message.
@@ -83,6 +90,17 @@ Small models report to Pinax through `agents/<id>/agent.json` and structured
 **reports** (`run`, `eval`, `error`, `note`, with optional metrics, errors and
 feedback references). Stage runs report automatically; existing engines can
 use the standalone stdlib client in `clients/pinax_report.py`.
+
+An agent manifest may also declare a **skill** — prose from a local skills tree
+(`PINAX_SKILLS_DIR`, default `<root>/skills`, e.g.
+`soil/soil-amendment-engine/SKILL.md`) that is injected into the field-report
+prompt as a `DOMAIN SKILL` block. Skills carry register and rules, never
+numbers or authority. A case may carry at most three distinct skills; more are
+refused for that case and logged. A deterministic agent carries `"model": {"family":
+"none", ...}` and omits `stage.bundle`; it needs no model slot. The repo ships
+the MIT-licensed soil skill at `skills/soil/soil-amendment-engine/SKILL.md` so
+a clean clone boots all four agents; point `PINAX_SKILLS_DIR` elsewhere to use
+a different tree. See [docs/harness.md](docs/harness.md).
 
 A **briefing** is the fleet-level synthesis. Pinax first computes the numbers
 deterministically — report counts, metric changes (only where a metric declares
@@ -159,6 +177,7 @@ dependencies). It expects the engine checkouts beside it:
 ~/projects/AUGURY/          # override with PINAX_AUGURY_DIR
 ~/projects/pest-disease/    # Phyllomancy checkout; PINAX_PHYLLOMANCY_DIR
 ~/projects/orgstandardsbot/ # OrgStandardsBot checkout; PINAX_ORGSTANDARDSBOT_DIR
+~/projects/soilengine/      # deterministic soil engine; clone from GitHub or set PINAX_SOIL_DIR
 ```
 
 ```bash
@@ -235,6 +254,13 @@ are supported by the pack format:
   streams its output into the card's job panel. The manifest still declares the
   artifact paths and hashes, and the hub verifies them on install and before
   activation.
+- **Soil test reader — deterministic, nothing to download.** The pack declares
+  no model artifacts and takes no model slot. It uses the
+  [`soilengine`](https://github.com/RegeneratusLabs/soilengine) checkout through
+  `PINAX_SOIL_DIR` (default `../soilengine`, or clone it beside Pinax) and
+  requires `soilengine/cli.py` and `profiles/default.json` to be present. Its
+  `/packs/soil/index.html` page explains the ingest rungs and arithmetic gate;
+  `soilengine` is a separate MIT project, not bundled by Pinax.
 - **OrgStandardsBot — delegated to its own installer.** The pack runs the
   engine's `scripts/download_docs.py` (downloads and sha256-verifies the
   Australian standards) and `scripts/ingest.py` (builds the clause-aware
@@ -316,6 +342,8 @@ One JSON file per capability: `packs/<id>/pack.json`.
   different HTTPS port or hostname, for example
   `PINAX_ORGSTANDARDSBOT_UI_URL=https://pinax.example.ts.net:8463/`.
 - `engine.require` paths (globs allowed) must exist before a pack can be ready.
+  `engine.fallback_dir` is an optional second location consulted only when the
+  default directory is absent; a shipped pack may leave it unset.
 - `engine` may be omitted for a **static capability**: it has no processes and
   no installer, its artifacts resolve inside its own pack directory, and its
   `ui` may point at `/packs/<id>/<file>`, which the hub serves. A no-model
@@ -405,20 +433,34 @@ Run `./scripts/check` (items 1–4) after any change; CI runs the same command
 on Python 3.10 and 3.12 with Node 20. It needs no model weights, engines or
 API keys.
 
-- `python3 -m unittest discover -s tests -v` — **153 tests** passing on this
-  checkout: model-policy/egress matrix, grounding issue codes, evaluation
+- `python3 -m unittest discover -s tests -v` — **214 tests** on this checkout
+  (engine-dependent soil cases run when `../soilengine` is cloned, and skip in
+  CI without it): model-policy/egress matrix, grounding issue codes, evaluation
   store/validator/job, benchmark runner with a fake candidate and fake judge,
   evaluation HTTP routes, pipeline/briefing/case behavior, scaffold/backup/
   startup reconciliation, pack/agent/manifest validation, HTTP security and
-  the model slot.
+  the model slot, plus the soil pack: skill resolution and injection,
+  xlsx/PDF/scan-seam ingest, the arithmetic gate, and deterministic
+  `soil.read` findings with no model slot.
 - Fake-provider tests prove the request/response contract, role gating,
   override fail-closed behavior, validation/drop stats, usage/latency metadata,
   cancellation and secret non-leakage with loopback stdlib servers.
 - `python3 -m compileall -q pinax tests clients`, `node --check web/app.js`
   and `git diff --check HEAD` pass.
 - The shipped manifests load and validate (including the prestaged 35B-A3B and
-  1B manifests); the local high argv expands `{vllm}`/`{model_dir}` and the
-  pinned Hugging Face bytes/sha256 values were read from the pinned revisions.
+  1B manifests, the soil pack and `soil-reader` agent); the local high argv
+  expands `{vllm}`/`{model_dir}` and the pinned Hugging Face bytes/sha256 values
+  were read from the pinned revisions. The MIT-licensed soil skill is vendored
+  under `skills/`, so a clean checkout boots all four agents without a host
+  symlink (`PINAX_SKILLS_DIR` can still point at another tree).
+- The deterministic soil pack runs a real `.xlsx` certificate through the hub
+  on this dev host: `soil-reading` returned `ok` with three sample findings,
+  amendment programs and rule codes, verify records, an auto-submitted
+  `soil-reader` report, no bundle/process and an empty model slot; the field
+  report was facts-only because no curator model is installed. The engine is
+  the public `soilengine` checkout (`../soilengine` by default, or
+  `PINAX_SOIL_DIR`); engine-dependent tests skip with a message when that
+  checkout is absent, so CI stays green without it.
 - The benchmark corpus has 18 synthetic scenarios (including five adversarial
   variants); validation rejects malformed scenarios before any model starts;
   the runner writes no production store entries. Committed baselines are an
@@ -491,8 +533,11 @@ evidence for this build-out.
   Keep real evidence under gitignored `eval/private/` and only commit results
   that are free of private data and secrets.
 - **Engine provisioning is not handled.** The hub wraps existing checkouts and
-  their runtimes. Cloning and building an engine, creating its venv, and
-  fetching llama.cpp are still manual.
+  their runtimes. Cloning and building an engine, creating its venv, fetching
+  llama.cpp and cloning [`soilengine`](https://github.com/RegeneratusLabs/soilengine)
+  (`PINAX_SOIL_DIR`) are still manual. Soil test ingest is deterministic for `.xlsx` and text-layer
+  `.pdf` (`pdftotext` from poppler); a scan or phone photo only works through
+  operator transcription notes in v1 — no vision path is built.
 - **No central artifact store yet.** Downloads go to the paths the engine
   expects. That keeps each app standalone but ties a pack to its checkout;
   a store with symlinks would be the portable form.
@@ -504,10 +549,11 @@ evidence for this build-out.
 - **One active reader.** Because of the model slot, the shell no longer runs two
   interactive readers at once; opening a second reader is refused while the
   first holds the slot. Stop it first, or let a queued analysis stop it.
-- **Stage adapters cover the three current engines.** A new engine needs a
-  small Python adapter plus a stage manifest; the stage handler registry is not
-  a general plugin API yet. Field reports are shown in the UI but not exported
-  to PDF or Markdown yet.
+- **Stage adapters cover the current engines.** AUGURY, Phyllomancy,
+  OrgStandardsBot and the deterministic soil reader have adapters; a new engine
+  needs a small Python adapter plus a stage manifest. The stage handler registry
+  is not a general plugin API yet. Field reports are shown in the UI but not
+  exported to PDF or Markdown yet.
 - **Curator runtime is llama.cpp-first.** Other local OpenAI-compatible servers
   can be used through a `models/` manifest, but the shipped launch path and the
   Ollama keep-alive release are tested against this machine's stack. The
@@ -549,13 +595,18 @@ pinax/
     benchmark.py    synthetic benchmark corpus runner (writes eval/results)
     scheduler.py    the single model slot (FIFO jobs + interactive reader)
     cases.py        fieldbook cases, data points and file storage
-    adapters.py     loopback handlers for AUGURY, Phyllomancy, OrgStandardsBot
+    adapters.py     loopback handlers for AUGURY, Phyllomancy, OrgStandardsBot and soil.read
+    skills.py       skill reference resolution and bounded skill text
+    soil_ingest.py  soil certificate ingest ladder: xlsx, text-layer PDF, scan seam
+    soil_engine.py  external soilengine loading, profile and program summaries
+    soil_verify.py  arithmetic gate before any amendment program
     pipeline.py     stage planning/execution and field report synthesis
     artifacts.py    artifact state, resumable verified downloads
     jobs.py         background job records the API can poll
     supervisor.py   process start / health / stop, process-group clean-up
-  packs/<id>/pack.json
-  agents/<id>/agent.json
+  packs/<id>/pack.json     includes packs/soil/ (deterministic soil reader UI)
+  agents/<id>/agent.json   includes agents/soil-reader/ with its skill reference
+  skills/soil/soil-amendment-engine/SKILL.md   vendored MIT skill text
   models/<id>/model.json   ModelBest testing model + prestaged local vLLM models + 2B GGUF
   clients/pinax_report.py
   scripts/          check and backup-data.sh
@@ -577,7 +628,9 @@ pinax/
 Pinax source code, documentation and benchmark fixtures are licensed under the
 **Apache License, Version 2.0** — see [LICENSE](LICENSE) and [NOTICE](NOTICE).
 
-AUGURY and Phyllomancy are separately Apache-2.0; OrgStandardsBot is MIT.
+AUGURY and Phyllomancy are separately Apache-2.0; OrgStandardsBot, the
+vendored soil skill and [`soilengine`](https://github.com/RegeneratusLabs/soilengine)
+are MIT. The `soilengine` checkout keeps its own licence.
 Capability repositories, model weights, standards documents and datasets carry
 their own licences (see each pack's repository and model card); this repository
 does not redistribute model weights. The self-hosted typefaces are under the

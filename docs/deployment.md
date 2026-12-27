@@ -28,6 +28,20 @@ evidence packet for curator calls; for evaluator calls the target evidence
 packet, the validated candidate blocks and deterministic metrics. Case photos
 and raw uploaded files are not part of those packets.
 
+## Engine checkouts and the deterministic soil engine
+
+Pinax wraps existing checkouts rather than bundling them. On the target box,
+put them where the pack defaults or `PINAX_<ID>_DIR` point: AUGURY
+(`PINAX_AUGURY_DIR`), Phyllomancy (`PINAX_PHYLLOMANCY_DIR`), OrgStandardsBot
+(`PINAX_ORGSTANDARDSBOT_DIR`) and the deterministic soil engine (`PINAX_SOIL_DIR`).
+The soil pack requires `soilengine/cli.py` and `profiles/default.json`; the
+shipped default is the sibling `../soilengine`, so clone
+[`soilengine`](https://github.com/RegeneratusLabs/soilengine) beside Pinax or set
+`PINAX_SOIL_DIR` to a checkout readable by the `pinax` user. The soil stage
+takes no model slot, needs no GPU and runs offline. The default skills tree is vendored at
+`<root>/skills/soil/soil-amendment-engine/SKILL.md`; set `PINAX_SKILLS_DIR` if
+you want to use a different skills checkout.
+
 ## Host preparation
 
 ```bash

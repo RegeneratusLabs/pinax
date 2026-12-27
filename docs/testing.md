@@ -11,7 +11,15 @@ engine, download model weights or contact a provider API.
 - `git` for the diff hygiene check and `.gitignore` assertions.
 
 No packages need installing for the check command. Playwright is optional,
-development-only browser tooling.
+development-only browser tooling. Soil ingest test cases import the external
+[`soilengine`](https://github.com/RegeneratusLabs/soilengine) checkout
+(`PINAX_SOIL_DIR`, default `../soilengine`) and skip with a message when it is
+not present, so CI stays green offline. Clone it beside Pinax to exercise them
+locally:
+
+```bash
+git clone https://github.com/RegeneratusLabs/soilengine.git ../soilengine
+```
 
 ## One command
 
@@ -46,6 +54,9 @@ network probes.
 | Benchmark runner, fake candidate/judge, scenario validation | `tests/test_benchmark.py` |
 | Scaffold, backup script, `.gitignore`, CI, `--root` CLI | `tests/test_ops.py` |
 | Startup reconciliation and case-report lookup | `tests/test_reconcile.py` |
+| Agent skill manifests, resolution, limits and native prompt injection | `tests/test_agents.py`, `tests/test_skill_prompt.py` |
+| Soil ingest ladder (xlsx, text-layer PDF, scan seam) and arithmetic gate | `tests/test_soil_ingest.py`, `tests/test_soil_gate.py` |
+| Deterministic `soil.read` stage, slot bypass, evidence numbers, server flow | `tests/test_soil_read.py`, `tests/test_pipeline.py`, `tests/test_server.py` |
 
 Fake-provider tests start a loopback stdlib HTTP server in the test process.
 They prove the request/response shape, role gating, secret handling and
@@ -131,6 +142,22 @@ numeric evidence, fixtures were corrected, and prompts now say to copy ids
 verbatim. The corpus score is a grounding/behaviour check, not independent
 agronomic quality.
 
+### Deterministic soil pack (run 2026-12-27 on this dev host)
+
+The soil certificate path needs no model, no network and no model slot. A
+temporary-root hub with `PINAX_SOIL_DIR` pointing at the archived
+`soilengine` checkout and an `.xlsx` certificate uploaded as the first file of a
+`soil_test` item ran `soil-reading` in 0.011 s: `ok`, three sample findings
+(North Paddock, South Block, Deep Profile), each with verify `ok` (2 checks
+applied), rule codes, program and `ideal_ppm` in `finding.data`, an
+auto-submitted `soil-reader` report, no bundle and an empty model slot; the
+field report was facts-only because no curator model is installed. The xlsx
+used the synthetic test certificate, so no private data is involved; the full
+ignored summary is `eval/private/soil-live-validation.json`. Covered
+automatically by `tests/test_soil_ingest.py`, `tests/test_soil_gate.py`,
+`tests/test_soil_read.py`, `tests/test_skill_prompt.py` and the
+pipeline/server tests.
+
 ### Real engines (run 2026-12-26 on this dev host)
 
 The three engine checkouts (`~/projects/AUGURY`, `~/projects/pest-disease`,
@@ -192,6 +219,10 @@ sanitized snapshot is `eval/baselines/real-engines-2026-12-26.json`.
   `real-engines-2026-12-26.json` records the sanitized real engine runs.
 - The browser smoke ran without engines/models; a live-engine browser flow and
   a real model review rendered in the browser were not run.
+- The soil deterministic stage ran with the external `soilengine` checkout. A
+  scan/phone photo rung remains the operator-transcription seam only; no
+  fine-tuned vision path was built, and no independent agronomic field
+  validation of a lab program was performed.
 
 ## Secret hygiene checks
 

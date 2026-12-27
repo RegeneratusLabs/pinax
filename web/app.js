@@ -138,7 +138,10 @@
     const env = cap.env
       ? `or set <code>${esc(cap.env)}</code> to its path`
       : "or put it beside this app";
-    return `<b>The engine checkout is missing.</b> Clone <a href="${esc(cap.repo || "#")}" target="_blank" rel="noopener">${esc(cap.repo || "the engine")}</a> beside this app ${env}, then reload.`;
+    if (cap.repo) {
+      return `<b>The engine checkout is missing.</b> Clone <a href="${esc(cap.repo)}" target="_blank" rel="noopener">${esc(cap.repo)}</a> beside this app ${env}, then reload.`;
+    }
+    return `<b>The engine checkout is missing.</b> Put the engine beside this app ${env}, then reload.`;
   }
 
   /* ---------- shelf cards ---------- */
@@ -902,11 +905,55 @@
     </article>`;
   }
 
+  function fmtSoilNumber(value) {
+    const n = Number(value);
+    return Number.isFinite(n) ? String(Math.round(n * 100) / 100) : String(value);
+  }
+
+  function findingExtraHTML(f) {
+    const data = f.data || {};
+    const parts = [];
+    if (Array.isArray(data.program) && data.program.length) {
+      const rows = data.program.map((line) => {
+        const kg = line.kg_ha !== undefined && line.kg_ha !== null ? `${esc(fmtSoilNumber(line.kg_ha))} kg/ha` : "—";
+        const extra = [];
+        if (line.capped) extra.push("capped");
+        if (Number(line.deferred_ppm) > 0) extra.push(`deferred ${esc(fmtSoilNumber(line.deferred_ppm))} ppm`);
+        return `<li><b>${esc(line.product || line.element || "Product")}</b> — ${kg}${extra.length ? ` (${extra.join(" · ")})` : ""}</li>`;
+      }).join("");
+      parts.push(`<details class="evidence"><summary>Amendment program — ${data.program.length} line${data.program.length === 1 ? "" : "s"}</summary><ul class="report-list">${rows}</ul></details>`);
+    }
+    if (data.rule_text && typeof data.rule_text === "object" && !Array.isArray(data.rule_text)) {
+      const entries = Object.entries(data.rule_text);
+      if (entries.length) {
+        const rows = entries.map(([code, text]) => `<li><code>${esc(code)}</code> — ${esc(text)}</li>`).join("");
+        parts.push(`<details class="evidence"><summary>Rule wording — ${entries.length} code${entries.length === 1 ? "" : "s"}</summary><ul class="report-list">${rows}</ul></details>`);
+      }
+    } else if (Array.isArray(data.rule_codes) && data.rule_codes.length) {
+      parts.push(`<p class="item-meta">Rule codes: ${esc(data.rule_codes.join(", "))}</p>`);
+    }
+    if (data.ideal_ppm && typeof data.ideal_ppm === "object" && !Array.isArray(data.ideal_ppm)) {
+      const entries = Object.entries(data.ideal_ppm);
+      if (entries.length) {
+        const rows = entries.map(([element, value]) => `<li><b>${esc(element)}</b> — ${esc(fmtSoilNumber(value))} ppm</li>`).join("");
+        parts.push(`<details class="evidence"><summary>Ideal targets — ${entries.length}</summary><ul class="report-list">${rows}</ul></details>`);
+      }
+    }
+    if (data.verify && data.verify.status) {
+      parts.push(`<p class="item-meta">Arithmetic gate: ${esc(data.verify.status)} (${esc(String(data.verify.checks ?? 0))} check${Number(data.verify.checks) === 1 ? "" : "s"})</p>`);
+    }
+    if (data.refusal_code) {
+      parts.push(`<p class="item-meta">Refusal: <code>${esc(data.refusal_code)}</code>${data.where ? ` at ${esc(String(data.where))}` : ""}</p>`);
+    }
+    return parts.join("");
+  }
+
   function runHTML(run) {
     if (!run) return "";
     const findings = (run.findings || []).map((f) => `<div class="finding">
         <b>${esc(f.title || "Finding")}</b>
         <p>${esc(f.text || "")}</p>
+        ${findingExtraHTML(f)}
       </div>`).join("");
     const errors = (run.errors || []).map((e) => `<div class="finding"><b>Item error</b><p>${esc(e.message || "")}</p></div>`).join("");
     return `<article class="result-run">
@@ -1042,8 +1089,9 @@
         <label class="field"><span>Nitrate</span><input name="nitrate" type="number" step="any"></label>
         <label class="field"><span>Phosphorus</span><input name="phosphorus" type="number" step="any"></label>
         <label class="field"><span>Potassium</span><input name="potassium" type="number" step="any"></label>
-        <label class="field"><span>Lab / method</span><input name="lab" maxlength="120"></label>`;
-      if (fileHint) fileHint.textContent = "Lab report (optional)";
+        <label class="field"><span>Lab / method</span><input name="lab" maxlength="120"></label>
+        <p class="panel-note wide">Attach the lab certificate as <b>.xlsx</b> or a text-layer <b>.pdf</b>; a scan or photo needs the operator transcription as canonical CSV in the notes. Numeric fields alone are kept as evidence and produce a refusal finding (no certificate).</p>`;
+      if (fileHint) fileHint.textContent = "Soil certificate (.xlsx or text-layer .pdf); scan needs transcription CSV in notes";
     } else if (kind === "weather") {
       html = `<label class="field"><span>Period</span><input name="period" placeholder="last 14 days"></label>
         <label class="field"><span>Rainfall (mm)</span><input name="rainfall_mm" type="number" step="any"></label>
