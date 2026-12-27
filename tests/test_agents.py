@@ -148,6 +148,19 @@ class RootSkillsTreeTests(unittest.TestCase):
         self.assertTrue(path.is_file())
         self.assertIn("Never calculate these numbers yourself", path.read_text(encoding="utf-8"))
 
+    def test_shipped_skill_folder_is_pinax_first_and_documented_for_other_harnesses(self):
+        root = Path(__file__).resolve().parent.parent
+        folder = root / "skills" / "soil" / "soil-amendment-engine"
+        for name in ("SKILL.md", "README.md", "LICENSE"):
+            self.assertTrue((folder / name).is_file(), name)
+        skill = (folder / "SKILL.md").read_text(encoding="utf-8")
+        self.assertIn("Pinax first", skill)
+        self.assertIn("another agent harness", skill.lower())
+        readme = (folder / "README.md").read_text(encoding="utf-8")
+        self.assertIn("soilengine.cli", readme)
+        self.assertIn("Pinax-first", readme)
+        self.assertTrue((root / "skills" / "README.md").is_file())
+
 
 if __name__ == "__main__":
     unittest.main()
